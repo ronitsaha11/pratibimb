@@ -66,14 +66,38 @@ export function roleOf(element: Element): string {
  * `apps/demo/src/pageAdapter.ts` uses, deliberately: the two sides must read one page the same way.
  *
  * Never a value, never an `href`, never the inner text of an arbitrary node.
+ *
+ * `textContent` ALONE BREAKS THAT PROMISE, because some controls keep their value there: a `<textarea>`
+ * holds its initial text, a `<select>` every option, an editable region whatever was typed. So such a
+ * control is never named by its own text, and a label wrapped around one is read without it.
  */
 export function nameOf(element: Element): string {
   const labelled = (element as HTMLInputElement).labels?.[0];
-  if (labelled?.textContent) return labelled.textContent.trim().slice(0, 60);
+  const label = labelled ? textWithoutValues(labelled).trim() : "";
+  if (label) return label.slice(0, 60);
   const aria = element.getAttribute("aria-label");
   if (aria) return aria.trim().slice(0, 60);
-  if (element.tagName === "INPUT") return "";
-  return (element.textContent ?? "").trim().slice(0, 60);
+  if (holdsValueAsText(element)) return "";
+  return textWithoutValues(element).trim().slice(0, 60);
+}
+
+/** Does this element keep a page value where `textContent` would find it? */
+export function holdsValueAsText(element: Element): boolean {
+  if (["INPUT", "TEXTAREA", "SELECT", "OUTPUT"].includes(element.tagName)) return true;
+  const editable = element.getAttribute("contenteditable");
+  if (editable !== null && editable.toLowerCase() !== "false") return true;
+  const role = element.getAttribute("role");
+  return role === "textbox" || role === "searchbox" || role === "combobox" || role === "listbox" || role === "spinbutton";
+}
+
+/** `textContent`, leaving out every control inside that holds a value as text. */
+export function textWithoutValues(element: Element): string {
+  let text = "";
+  for (const child of Array.from(element.childNodes)) {
+    if (child.nodeType === 3) text += child.nodeValue ?? "";
+    else if (child.nodeType === 1 && !holdsValueAsText(child as Element)) text += textWithoutValues(child as Element);
+  }
+  return text;
 }
 
 /**

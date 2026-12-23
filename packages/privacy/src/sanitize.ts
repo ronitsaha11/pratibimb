@@ -40,7 +40,7 @@ import {
 
 import { TIER_OF, type PiiClass } from "./classes.js";
 import { classifyObserved, type Classification, type ObservedField } from "./classify.js";
-import { classMarker, scrubGoal, scrubText } from "./embedded.js";
+import { classMarker, classifyText, scrubGoal, scrubText } from "./embedded.js";
 import { fieldRoleOf, hintFor } from "./hints.js";
 import {
   markDraft,
@@ -233,6 +233,24 @@ export function classifyObservation(
     if (classification.valueClass !== "UNKNOWN") detectors.push("D2");
 
     if (piiClass === "UNKNOWN") {
+      // Free text with a value somewhere inside it: "My number is …" in a remarks box. The text is not
+      // one value, so there is nothing to restore and no reference. The field is marked as holding
+      // something private, so it is neither described as empty nor offered for filling.
+      const inside = classifyText(field.value, today);
+      if (inside !== "UNKNOWN") {
+        redactions.push({
+          token: "",
+          class: inside,
+          tier: TIER_OF[inside],
+          ...(bbox ? { bbox } : {}),
+          method: "masked_no_token",
+          detectors: ["D2"],
+          hint,
+          targetId: field.id,
+        });
+        classified.push({ ...summaryOf(field, classification), outcome: "MASKED_NO_TOKEN", ref: null });
+        continue;
+      }
       classified.push({ ...summaryOf(field, classification), outcome: "NOT_SENSITIVE", ref: null });
       continue;
     }

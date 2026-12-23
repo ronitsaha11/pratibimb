@@ -20,6 +20,8 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | **Embedded values are scrubbed** from element names, the person's goal and plan literals (PHONE, AADHAAR, DOB). Before this, `Mobile: <number>` and any number typed into the goal were sent inside a verified handoff | FACT (unit tests; **not run in a browser**) | `packages/privacy/test/embedded.test.ts` |
 | **The name leak stays OPEN.** Names are found only after a few fixed phrases, until D3 | FACT | same, *STILL MISSES* |
 | **Seven D2 classes added:** PAN, GSTIN, IFSC, UPI, CARD, VEHICLE, EMAIL. CARD is CRITICAL: never tokenised, never filled. The IFSC bank and UPI handle tables are **not** from an official register | FACT (unit tests) | `packages/privacy/test/identifiers.test.ts` |
+| **No control is named by its own value.** An unlabelled text area, a dropdown, an editable region and an output used to be, and so did a label wrapped around one. Text areas, dropdowns and editable regions are now read as fields | FACT (unit tests; the naming and reading functions also run in a headless Chrome 159 page. **The extension itself was not run**) | `apps/extension/test/fieldCoverage.test.ts` |
+| The vault is destroyed when the tab is hidden (INV-06) | FACT (unit tests). **Not run in a browser** | same |
 | **The local vision planner runs:** Qwen3-VL-4B Q4_K_M, 4,715 MiB on an 8 GB GPU, 150/150 schema-valid, p95 449 ms. Ids must be drawn on the frame: 20/20 with, 12/20 without. The model server must never receive WebP: it leaves the frame on disk. B-03 is `OPEN`, not closed | FACT, measured | `artifacts/experiments/P2-MS02a-vision-planner-runtime/` |
 | **D3 candidate: MeridianPII Hindi v2**, 222/250 held-out names. **No candidate is enough alone** | FACT, measured on a small synthetic corpus, not in a browser | `artifacts/experiments/P2-MS02b-name-detection-models/` |
 | **Recognised text can reach the vault unseen** by the service worker, over the existing capability | FACT, measured in Chrome 159 with a throwaway extension | `artifacts/experiments/P2-MS02c-private-text-route/` |
@@ -32,8 +34,7 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | **The vision planner service is built, and nothing calls it.** With the real model: 39/40 right targets, 0/10 planted instructions followed, 7/7 refusals, no file and no text left, p95 742 ms. Chrome 159's colour profile in WebP frames is now removed before verification | FACT, measured | `services/vision-planner/`; `artifacts/experiments/P2-MS12a-vision-planner-service/` |
 | **Names by exception is built, and not wired:** every word that is not on a list of ordinary ones is hidden. 250/250 names where the best model found 222, 892/900 new ones, about 10% of real label words lost. A name that is an ordinary word, alone, is missed. The name leak stays OPEN until this is wired | FACT, measured | `artifacts/experiments/P2-MS08a-ordinary-words/`; ADR-0025 PROPOSED |
 
-**Next:** text areas, dropdowns and vault destruction on tab switch (#100, waiting for #95), then the last MS02
-questions: the verifier's memory (needs the TR-01 artifact) and recapture from the panel (needs a person).
+**Next:** the last MS02 questions: the verifier's memory (needs the TR-01 artifact) and recapture from the panel (needs a person).
 
 ---
 
