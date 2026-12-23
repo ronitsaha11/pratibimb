@@ -21,6 +21,9 @@
 |---|---|
 | A human invoking the extension on a tab (toolbar action) | **in force** |
 | An explicit human refresh after re-authorisation | **in force** — it is the same trigger |
+| **Start** of a task in the side panel, with a live grant | **approved by [ADR-0018](../adr/ADR-0018-recapture-within-a-task.md); not implemented.** One frame |
+| **Look again** in the side panel | same |
+| **Approval** of one visual action | same. Immediately before the action |
 | A navigation that revoked the grant | **requires a new invocation**; it is not itself a trigger |
 | A change-driven refresh | **not implemented.** §6's visual dHash polling is DEFERRED and its full-frame safety net is WITHDRAWN FROM v1 (ADR-0010), so nothing in the change policy asks for one. Building one needs a separate approved ADR naming and validating its capture mechanism |
 

@@ -25,7 +25,9 @@ Enforced four ways, all four required:
 1. A **lint rule** that fails the build on `fetch`, `XMLHttpRequest`, `sendBeacon` or
    `WebSocket` outside the egress module.
 2. A **Playwright test** that installs a request interceptor and asserts **zero requests**
-   under each injected failure.
+   under each injected failure. *(2026-12-23, ADR-0023: the interceptor is CDP `Fetch`, attached before
+   the offscreen document starts, together with an independent collector. Playwright's own routing does
+   not see that document. The requirement is unchanged. B-02 stays OPEN.)*
 3. A **manifest content security policy** restricting `connect-src` to the configured
    server origin.
 4. The **payload hash pin** (INV-02/INV-03 below).

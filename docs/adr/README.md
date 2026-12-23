@@ -10,7 +10,7 @@
 
 ## Recorded ADRs
 
-**Count: 6 approved/accepted (ADR-0001, 0002, 0009, 0010, 0013, 0014), 1 partially approved (ADR-0012), 8 proposed (ADR-0003–0008, 0011, 0015).**
+**Count: 6 approved/accepted (ADR-0001, 0002, 0009, 0010, 0013, 0014), 1 partially approved (ADR-0012), 8 proposed (ADR-0003–0008, 0011, 0015), and 8 Phase 2 records approved by the merge that adds them (ADR-0016–0023).**
 
 | ID | Title | Status | Date | Supersedes |
 |---|---|---|---|---|
@@ -29,6 +29,14 @@
 | [ADR-0013](ADR-0013-extension-pages-csp-v2.md) | Extension-pages CSP v2: every fetch directive closed by default; the product pinned to the reasoner endpoint (M13) | **ACCEPTED 2026-10-01 (owner-directed, M13 brief) — implemented; amends ADR-0001 §7 (v1 → v2). F-M13-1 (top-level navigation, outside CSP) OPEN** | 2026-10-01 | ADR-0001 §7 (amends) |
 | [ADR-0014](ADR-0014-panel-consent-with-masked-preview.md) | Just-in-time, one-time consent in the extension's side panel, with a masked local preview (M19) | **ACCEPTED 2026-10-23 (owner-directed, M19 brief) — implemented; local consent UI only; no TTL added (ADR-0008 §5 untouched); masks beyond a validated mobile's last two digits NOT adopted** | 2026-10-23 | — |
 | [ADR-0015](ADR-0015-phase-1-local-structure-only-architecture.md) | Phase 1 architecture: local perception, structure-only handoff, local loopback reasoner; vision-language reasoning deferred to Phase 2 (M23.3) | **PROPOSED — AWAITING OWNER APPROVAL.** Records the owner's phased direction (M23.2), the source-traced Phase 1 architecture, and (M23.6) the owner-selected OD-P and OD-R (DOM-only Phase 1; implementation not authorised); supersedes and amends nothing; authorises no implementation, Phase 2 work or frame egress | 2026-11-03 | — |
+| [ADR-0016](ADR-0016-phase-2-scope-and-visual-build.md) | Phase 2 scope, and a third build kind that keeps visual capability out of the Phase 1 product | **PROPOSED — approved by the merge that adds it; not implemented.** T1 stays BLOCKED (B-07). Enables no frame egress | 2026-12-23 | — |
+| [ADR-0017](ADR-0017-on-device-ocr-and-the-vault-route.md) | On-device text recognition: where it runs, how text reaches the vault, and when recovered text counts as a leak | **PROPOSED — approved by the merge that adds it; not implemented.** Direction decided by co-owner slazyverse, 2026-12-23. Amends `visual-only-text-policy.md`. Adopts no model | 2026-12-23 | — |
+| [ADR-0018](ADR-0018-recapture-within-a-task.md) | When a frame may be taken again within one task, and what makes a frame unusable | **PROPOSED — approved by the merge that adds it; not implemented.** Amends `capture-policy.md`. **Not approval for autonomous capture** | 2026-12-23 | — |
+| [ADR-0019](ADR-0019-mask-by-default.md) | Mask by default: an outgoing frame starts fully covered and only proven regions are revealed | **PROPOSED — approved by the merge that adds it; not implemented.** Manifest v1.3 drafted, applied with its code | 2026-12-23 | — |
+| [ADR-0020](ADR-0020-visual-targets-from-recognised-text.md) | Visual targets from recognised text | **PROPOSED — approved by the merge that adds it; not implemented.** Not a `UIElementDetector`; B-07 unchanged | 2026-12-23 | — |
+| [ADR-0021](ADR-0021-phase-2-action-grammar.md) | The Phase 2 action grammar | **PROPOSED — approved by the merge that adds it; not implemented.** Nothing outside the frozen allowlist; `zoom_request` deferred | 2026-12-23 | — |
+| [ADR-0022](ADR-0022-local-vision-planner-runtime.md) | The vision planner on llama.cpp behind a validating loopback service | **PROPOSED — approved by the merge that adds it; not implemented.** Amends constitution §5 for Phase 2 local use. Adopts no model; **B-03 stays BLOCKED** | 2026-12-23 | — |
+| [ADR-0023](ADR-0023-egress-interception-method.md) | Invariant E mechanism 2: early CDP attachment plus an independent collector (B-02-2) | **PROPOSED — approved by the merge that adds it; not implemented.** **B-02 stays OPEN** | 2026-12-23 | — |
 
 > **ADR-0001 covers issues #17 and #5 in one decision**, because S-02a-2a-4 measured that
 > the CSP directive and the `connect-src` egress pin live in the same manifest and constrain

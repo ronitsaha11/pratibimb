@@ -5,6 +5,23 @@
 
 ---
 
+## Phase 2 track — baseline records (2026-12-23)
+
+Runs beside Phase 1 and changes nothing in it. Phase 1 acceptance and pull request #95 are unaffected.
+
+| Claim | Label | Evidence |
+|---|---|---|
+| Eight Phase 2 records are written, ADR-0016 to ADR-0023. **In force from their merge. Nothing is implemented** | FACT | `docs/adr/README.md` |
+| On-device text recognition is allowed for two uses, decided by the co-owner slazyverse | FACT | `docs/adr/ADR-0017-on-device-ocr-and-the-vault-route.md` |
+| B-02 stays OPEN, B-03 and B-07 stay BLOCKED. T1 is not evaluated and not replaced | FACT | `agentos/blockers.md` |
+| Production frame egress stays impossible. No model was downloaded or run | FACT | — |
+| At `498d841` on workstation 3 (Ryzen 7 7700X, Windows 11): typecheck passes, 3,145 tests pass, 36 skipped | FACT, measured | `npm run typecheck`, `npx vitest run` |
+
+**Next:** rule-based text privacy in `packages/privacy` (D2 classes and embedded values). It needs no model,
+no download and no extension change.
+
+---
+
 ## Snapshot
 
 | Field | Value |
