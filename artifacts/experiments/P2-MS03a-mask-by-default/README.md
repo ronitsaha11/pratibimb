@@ -33,6 +33,10 @@ None is left, on every kind of content in ADR-0019 §2.2, at every display scale
   `devicePixelRatio` reports. Browser zoom itself was not driven.
 - **Four sabotage runs**, each removing one protection. Each must leak.
 
+## Environment
+
+Workstation 3, Windows 11, Chrome 159.0.8154.113 headless, Node 26.13.1. 2026-12-24.
+
 ## Expected result
 
 96 of 96 clean, and 4 of 4 sabotage runs leaking.
