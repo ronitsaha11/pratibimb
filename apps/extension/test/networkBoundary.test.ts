@@ -47,6 +47,7 @@ type Reason = "EGRESS_AUTHORITY" | "PACKAGED_RESOURCE" | "PINNED_LOADER" | "TEST
 const ALLOWED: Record<string, { readonly reason: Reason; readonly matches: readonly string[] } | { readonly reason: "TEST_BUILD_ONLY"; readonly wholeFile: true }> = {
   "packages/egress/src/guard.ts": { reason: "EGRESS_AUTHORITY", matches: ["fetch("] },
   "packages/egress/src/frame.ts": { reason: "EGRESS_AUTHORITY", matches: ["fetch("] },
+  "packages/egress/src/readBackSend.ts": { reason: "EGRESS_AUTHORITY", matches: ["fetch("] },
   "apps/extension/host/offscreen/main.ts": { reason: "PACKAGED_RESOURCE", matches: ["fetch(", "fetch("] },
   "apps/extension/host/tr01-worker.ts": { reason: "PACKAGED_RESOURCE", matches: ["importScripts", "importScripts"] },
   "packages/security/src/modelPin.ts": { reason: "PINNED_LOADER", matches: [".fetch"] },
