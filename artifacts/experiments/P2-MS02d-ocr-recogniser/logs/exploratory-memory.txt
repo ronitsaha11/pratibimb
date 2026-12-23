@@ -1,0 +1,1 @@
+default | after load 35 MB | width 320: 35 | width 480: 35 | width 640: 35 | width 960: 42 | after 200 varied widths: 42 | after 100 more at one width: 42
