@@ -6,7 +6,7 @@ status: PROPOSED — approved by the merge of the pull request that adds it
 owner: browser-engineer · privacy-security-engineer
 proposed_by: Phase 2 technical lead (slazyverse)
 created: 2026-12-23
-modified: 2026-12-23
+modified: 2026-12-24
 amends_on_approval: "docs/architecture/manifest-schema.md (v1.3 `visual_targets[]`; applied with the code that emits it)"
 related_adr: ["ADR-0005", "ADR-0006", "ADR-0007", "ADR-0008", "ADR-0017", "ADR-0018", "ADR-0019"]
 related_invariants: ["INV-07", "INV-12", "INV-13", "INV-14", "INV-24"]
@@ -50,6 +50,11 @@ visual_targets[]: { "id": "v3", "kind": "visual_text", "label": "Submit", "bbox"
 
 `label` is **the list's entry, never the recognised string**. It cannot carry page text. Confidence and
 unmatched text are not sent. The planner answers with an `id`. It never supplies coordinates.
+
+**Amendment, 2026-12-24 (P2-MS02a).** Each target's `id` is also **drawn on the frame**, beside its target,
+after the fill and before encoding. Without it the model named the right box 12 times of 20; with it, 20 of
+20. An id is made up by the client, so it carries nothing from the page. It is drawn only over covered
+pixels, never over a revealed label, and the verifier knows it as it knows its own mask labels.
 
 ### 2.4 Before a click
 
