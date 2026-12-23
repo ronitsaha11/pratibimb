@@ -104,6 +104,33 @@ export function fillOpaque(frame: RgbaFrame, rects: readonly PixelRect[]): { rea
 }
 
 /**
+ * MASK BY DEFAULT (ADR-0019): fill every pixel that is in NO reveal rectangle, IN PLACE.
+ *
+ * The complement of `fillOpaque`, with the same rules: validated before anything is written, no second
+ * raw copy, and with no rectangles the whole frame is filled. Returns how many pixels stay visible.
+ */
+export function fillAllExcept(frame: RgbaFrame, reveals: readonly PixelRect[]): { readonly revealedPixels: number } {
+  assertRgbaFrame(frame);
+  for (const r of reveals) assertPixelRect(r);
+  let revealedPixels = 0;
+  for (let y = 0; y < frame.height; y += 1) {
+    const spans = reveals
+      .filter((r) => y >= r.y && y < r.y + r.h)
+      .map((r) => [Math.max(0, r.x), Math.min(frame.width, r.x + r.w)] as const)
+      .filter(([from, to]) => to > from)
+      .sort((a, b) => a[0] - b[0]);
+    let at = 0;
+    for (const [from, to] of spans) {
+      if (from > at) fillRows(frame.rgba, frame.width, at, y, from, y + 1);
+      revealedPixels += Math.max(0, to - Math.max(at, from));
+      at = Math.max(at, to);
+    }
+    if (at < frame.width) fillRows(frame.rgba, frame.width, at, y, frame.width, y + 1);
+  }
+  return { revealedPixels };
+}
+
+/**
  * Overwrite the WHOLE frame with the fill. For a frame that must not leave in any form — a REFUSED
  * plan — so that no raw pixels survive in a buffer somebody still holds.
  */

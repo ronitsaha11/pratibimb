@@ -148,6 +148,65 @@ export function checkDecodedMask(input: { readonly sanitized: RgbaFrame; readonl
   };
 }
 
+/**
+ * How far beside a REVEAL the codec may smear the revealed pixels, in px. ONE CHROMA TRANSFORM BLOCK:
+ * VP8 halves the colour planes and transforms them in 4×4 blocks, so an edge inside a block can spread
+ * over 8 luma pixels. Measured on Chrome 159 at q62: more than the tolerance up to 7 px away.
+ *
+ * WIDER THAN A MASK'S INSET, AND SAFE FOR A DIFFERENT REASON. What smears is the revealed word, which is
+ * public. What it smears over was the fill, exactly, which `checkDecodedCover` establishes first.
+ */
+export const LABEL_BLEED_PX = 8;
+
+/** What a default-covered frame looked like after the round trip. */
+export interface DecodedCoverCheck {
+  readonly held: boolean;
+  readonly dimensionsMatch: boolean;
+  readonly tolerance: number;
+  readonly bleedPx: number;
+  /** Pixels outside every reveal that were not EXACTLY the fill before encoding. The first gate: 0. */
+  readonly barePixels: number;
+  /** Largest decoded deviation from the fill farther than `bleedPx` from every reveal; the second gate. */
+  readonly coveredMax: number;
+  /** Largest deviation within `bleedPx` of a reveal, where the codec bleeds; reported only. */
+  readonly edgeMax: number;
+}
+
+/**
+ * Is a frame covered by default, and does it still hold after the round trip? Pure.
+ *
+ * `covered` is the frame that was encoded, `decoded` what its bytes decode to. Every pixel is judged,
+ * not only those a mask list names: outside the reveals `covered` must be the fill exactly, and
+ * `decoded` must be the fill within tolerance, except in the strip where a reveal smears.
+ */
+export function checkDecodedCover(input: { readonly covered: RgbaFrame; readonly decoded: RgbaFrame; readonly reveals: readonly PixelRect[] }): DecodedCoverCheck {
+  const { covered, decoded, reveals } = input;
+  assertRgbaFrame(covered);
+  assertRgbaFrame(decoded);
+  const base = { tolerance: WEBP_MASK_TOLERANCE, bleedPx: LABEL_BLEED_PX };
+  if (decoded.width !== covered.width || decoded.height !== covered.height) return { held: false, dimensionsMatch: false, ...base, barePixels: 0, coveredMax: 255, edgeMax: 255 };
+  const zone = new Uint8Array(decoded.width * decoded.height);
+  const mark = (r: PixelRect, grow: number, value: number): void => {
+    const c = clipToFrame({ x: r.x - grow, y: r.y - grow, w: r.w + 2 * grow, h: r.h + 2 * grow }, decoded.width, decoded.height);
+    if (c) for (let y = c.y; y < c.y + c.h; y += 1) zone.fill(value, y * decoded.width + c.x, y * decoded.width + c.x + c.w);
+  };
+  for (const r of reveals) mark(r, LABEL_BLEED_PX, 1);
+  for (const r of reveals) mark(r, 0, 2);
+  const offFill = (rgba: RgbaFrame["rgba"], o: number): number =>
+    Math.max(Math.abs((rgba[o] as number) - MASK_FILL.r), Math.abs((rgba[o + 1] as number) - MASK_FILL.g), Math.abs((rgba[o + 2] as number) - MASK_FILL.b), Math.abs((rgba[o + 3] as number) - MASK_FILL.a));
+  let barePixels = 0;
+  let coveredMax = 0;
+  let edgeMax = 0;
+  for (let p = 0; p < zone.length; p += 1) {
+    if (zone[p] === 2) continue;
+    if (offFill(covered.rgba, p * 4) !== 0) barePixels += 1;
+    const off = offFill(decoded.rgba, p * 4);
+    if (zone[p] === 1) edgeMax = Math.max(edgeMax, off);
+    else coveredMax = Math.max(coveredMax, off);
+  }
+  return { held: barePixels === 0 && coveredMax <= WEBP_MASK_TOLERANCE, dimensionsMatch: true, ...base, barePixels, coveredMax, edgeMax };
+}
+
 /** `RIFF····WEBP`: the container signature. Anything else is not a WebP, whatever it is labelled. */
 export const hasWebpSignature = (bytes: Uint8Array): boolean =>
   bytes.length >= 12 &&
