@@ -200,6 +200,42 @@ export function cssToCapturePixelRect(
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
+/**
+ * CSS box → the integer capture-pixel rectangle wholly INSIDE it. The opposite of the function above,
+ * for the opposite purpose: a region that is REVEALED may only shrink. `null` when no whole pixel fits.
+ *
+ * STRICTER ABOUT GEOMETRY THAN A MASK HAS TO BE. `assertGeometryConsistent` lets the two axes disagree
+ * by 1%, which is 15 px across a wide screen: exactly a scroll bar counted on one side and not on the
+ * other. Shifting a mask by that is caught by its margin. Shifting a reveal by it uncovers the
+ * neighbour. So here the frame must be the viewport to within `REVEAL_SLACK_PX`, or this refuses.
+ */
+export function cssToCapturePixelRectInside(
+  b: CssBox,
+  g: CaptureGeometry
+): { readonly x: number; readonly y: number; readonly w: number; readonly h: number } | null {
+  if (![b.x, b.y, b.w, b.h].every(Number.isFinite) || b.w <= 0 || b.h <= 0) {
+    throw new PerceptionError(
+      `Reveal box is not a finite, positive rectangle: (${b.x}, ${b.y}, ${b.w}, ${b.h}).`,
+      "COORDINATE_TRANSFORM_AMBIGUOUS"
+    );
+  }
+  assertGeometryConsistent(g);
+  const kx = g.captureSize.w / g.viewportCss.w;
+  const ky = g.captureSize.h / g.viewportCss.h;
+  if (Math.abs(kx - ky) * Math.max(g.viewportCss.w, g.viewportCss.h) > REVEAL_SLACK_PX) {
+    throw new PerceptionError("The capture is not the viewport closely enough to reveal a region of it.", "CAPTURE_DIMENSION_MISMATCH");
+  }
+  const x0 = Math.max(0, Math.ceil(b.x * kx));
+  const y0 = Math.max(0, Math.ceil(b.y * ky));
+  const x1 = Math.min(g.captureSize.w, Math.floor((b.x + b.w) * kx));
+  const y1 = Math.min(g.captureSize.h, Math.floor((b.y + b.h) * ky));
+  if (x1 <= x0 || y1 <= y0) return null;
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+
+/** The browser rounds a fractional viewport and a fractional capture by up to a pixel each. */
+const REVEAL_SLACK_PX = 2;
+
 // ─────────────────────────── css ⇄ document ─────────────────────────────
 
 /**

@@ -224,6 +224,7 @@ export {
   MASK_FILL,
   PixelMaskError,
   assertRgbaFrame,
+  fillAllExcept,
   fillOpaque,
   wipeFrame,
   type PixelRect,
@@ -231,14 +232,31 @@ export {
 } from "./pixelRedaction.js";
 
 /**
+ * ADR-0019 — mask by default: the fixed word list, and the plan that says which words' own rectangles
+ * may be revealed. Everything else in the frame stays covered.
+ */
+export { ACTION_WORDS, LISTED_WORDS, isActionWord, isRevealWord, revealWordFor, type ActionWord, type RevealWord } from "./revealWords.js";
+export {
+  planReveals,
+  type FrameReading,
+  type NothingRevealedReason,
+  type Reveal,
+  type RevealCandidate,
+  type RevealPlan,
+  type WithheldReason,
+} from "./defaultMask.js";
+
+/**
  * M10.7 — the masked-frame artifact: the decoded-mask check (steps 1–2 of the frozen verifier) and
  * the MASK-VERIFIED attestation egress asks for. Pixels, geometry and digests; no browser codec.
  */
 export {
   MASK_INTERIOR_INSET_PX,
+  LABEL_BLEED_PX,
   WEBP_MASK_TOLERANCE,
   WEBP_QUALITY,
   attestMaskedFrame,
+  checkDecodedCover,
   checkDecodedMask,
   hasWebpSignature,
   isMaskVerifiedFrame,
@@ -246,11 +264,31 @@ export {
   type AttestInput,
   type AttestOutcome,
   type AttestRefusalCode,
+  type DecodedCoverCheck,
   type DecodedMaskCheck,
   type DecodedMaskRect,
   type MaskedFrameManifest,
   type MaskVerifiedFrame,
 } from "./maskedArtifact.js";
+
+/**
+ * ADR-0024 — the read-back verifier for a frame covered by default. What it passes is registered here and
+ * is NOT accepted by egress.
+ */
+export { survives } from "./survival.js";
+export {
+  READ_BACK,
+  confirmsLabel,
+  isReadBackFrame,
+  verifyByReadingBack,
+  type BlockReason,
+  type ReadBackFrame,
+  type ReadBackOutcome,
+  type ReadBackPorts,
+  type ReadBackReport,
+  type ShownRegion,
+  type SurvivorReason,
+} from "./readBack.js";
 
 /**
  * M12 — the redaction manifest v1.2 (owner-approved): strict parser, canonical serializer, and the
@@ -272,3 +310,29 @@ export {
   type VisualMaskReason,
   type VisualMaskV12,
 } from "./manifestV12.js";
+
+/** ADR-0019 §4 — the manifest v1.3: v1.2 plus what describes a frame covered by default. */
+export {
+  MANIFEST_VERSION_V13,
+  MAX_SHOWN_LABELS,
+  MAX_VISUAL_TARGETS,
+  buildManifestV13,
+  parseManifest,
+  parseManifestV13,
+  withoutFrame,
+  type BuildManifestV13Outcome,
+  type Manifest,
+  type ManifestParseV13,
+  type ManifestV13,
+  type RevealV13,
+  type VisualTargetV13,
+} from "./manifestV13.js";
+
+/** ADR-0021 §4 — which options of a dropdown a planner may be offered. */
+export { MAX_OPTIONS, offerOptions, type OfferedOption, type OptionOffer } from "./options.js";
+
+/** One still picture and no metadata: what the read-back verifier accepts and egress admits. */
+export { isPlainWebp, plainWebp } from "./plainWebp.js";
+
+/** Names by exception: every word that is not an ordinary interface word is hidden (P2-MS08a). Not wired. */
+export { HIDDEN_WORDS, screenWords, type ScreenedText } from "./ordinaryWords.js";

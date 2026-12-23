@@ -31,6 +31,7 @@
 import { TIER_OF, isTokenisable, type PiiClass, type Tier } from "./classes.js";
 import { REVEAL } from "./internal.js";
 import { containsSecret } from "./normalise.js";
+import { survives } from "./survival.js";
 import { OrdinalCounter, formatToken, parseToken } from "./tokens.js";
 
 export interface VaultSessionContext {
@@ -190,6 +191,20 @@ export class Vault {
       if (entry.value === literal || containsSecret(literal, entry.value)) {
         return { held: true, piiClass: entry.piiClass };
       }
+    }
+    return { held: false };
+  }
+
+  /**
+   * Is a held value readable in text that was RECOVERED FROM AN IMAGE? (ADR-0017 §2.6)
+   *
+   * Looser than `holdsLiteral`, on purpose, and only for the verifier. A destroyed vault cannot know, so
+   * it throws rather than answer "no": to a verifier, "no" from an empty vault would read as "clean".
+   */
+  holdsSurvivor(recovered: string): { readonly held: true; readonly piiClass: PiiClass } | { readonly held: false } {
+    if (this.#destroyed) throw new Error("the vault is destroyed; it cannot say what survived.");
+    for (const entry of this.#entries.values()) {
+      if (survives(recovered, entry.value, entry.piiClass) || containsSecret(recovered, entry.value)) return { held: true, piiClass: entry.piiClass };
     }
     return { held: false };
   }

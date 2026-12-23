@@ -24,8 +24,17 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | The vault is destroyed when the tab is hidden (INV-06) | FACT (unit tests). **Not run in a browser** | same |
 | **The local vision planner runs:** Qwen3-VL-4B Q4_K_M, 4,715 MiB on an 8 GB GPU, 150/150 schema-valid, p95 449 ms. Ids must be drawn on the frame: 20/20 with, 12/20 without. The model server must never receive WebP: it leaves the frame on disk. B-03 is `OPEN`, not closed | FACT, measured | `artifacts/experiments/P2-MS02a-vision-planner-runtime/` |
 | **D3 candidate: MeridianPII Hindi v2**, 222/250 held-out names. **No candidate is enough alone** | FACT, measured on a small synthetic corpus, not in a browser | `artifacts/experiments/P2-MS02b-name-detection-models/` |
+| **Recognised text can reach the vault unseen** by the service worker, over the existing capability | FACT, measured in Chrome 159 with a throwaway extension | `artifacts/experiments/P2-MS02c-private-text-route/` |
+| **The recogniser reads card-style lines:** 177/180 exact with boxes given; ADR-0017's leak limits recognised 300/300 | FACT, measured, not in a browser | `artifacts/experiments/P2-MS02d-ocr-recogniser/` |
+| **Mask by default is built, and not wired:** every pixel is covered unless a listed label is proven safe. 0 private pixels left on 12 synthetic pages at 8 scales; each of 4 removed protections leaked | FACT, measured in Chrome 159 | `artifacts/experiments/P2-MS03a-mask-by-default/` |
+| **The read-back verifier is built, and egress does not accept it:** 0 of 72 planted values survived, 288/288 labels kept on new frames after one fix, a blind reader always blocks. Slow: up to 3 s a frame | FACT, measured, recogniser in Node | `artifacts/experiments/P2-MS11a-read-back-verifier/`; ADR-0024 PROPOSED |
+| **The text reader runs in Chrome and Firefox on Windows**, 648/648 lines identical to Node in four cells. A 24-label frame takes 234 ms on Chrome WebGPU and 639 to 682 ms on WASM, against a mark of 500. Not adopted, not wired | FACT, measured | `artifacts/experiments/P2-MS07a-in-browser-text-reader/` |
+| **Manifest v1.3 is built** and describes a covered, verified frame. Every label comes from the fixed list. Nothing sends one | FACT (source, tests) | `packages/privacy/src/manifestV13.ts`; `docs/architecture/manifest-schema.md` |
+| **`select` and `scroll` are in the plan grammar and validator, off by default.** Nothing executes them, and the default parser refuses both by name | FACT (source, tests) | `packages/plan/src/schema.ts`; ADR-0021 |
+| **The vision planner service is built, and nothing calls it.** With the real model: 39/40 right targets, 0/10 planted instructions followed, 7/7 refusals, no file and no text left, p95 742 ms. Chrome 159's colour profile in WebP frames is now removed before verification | FACT, measured | `services/vision-planner/`; `artifacts/experiments/P2-MS12a-vision-planner-service/` |
+| **Names by exception is built, and not wired:** every word that is not on a list of ordinary ones is hidden. 250/250 names where the best model found 222, 892/900 new ones, about 10% of real label words lost. A name that is an ordinary word, alone, is missed. The name leak stays OPEN until this is wired | FACT, measured | `artifacts/experiments/P2-MS08a-ordinary-words/`; ADR-0025 PROPOSED |
 
-**Next:** the remaining MS02 questions: the private route for recognised text, the verifier's memory, and recapture from the panel.
+**Next:** the last MS02 questions: the verifier's memory (needs the TR-01 artifact) and recapture from the panel (needs a person).
 
 ---
 
