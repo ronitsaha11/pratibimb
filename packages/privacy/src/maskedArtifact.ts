@@ -149,14 +149,15 @@ export function checkDecodedMask(input: { readonly sanitized: RgbaFrame; readonl
 }
 
 /**
- * How far beside a REVEAL the codec may smear the revealed pixels, in px. ONE CHROMA TRANSFORM BLOCK:
- * VP8 halves the colour planes and transforms them in 4×4 blocks, so an edge inside a block can spread
- * over 8 luma pixels. Measured on Chrome 159 at q62: more than the tolerance up to 7 px away.
+ * How far beside a REVEAL the codec may smear the revealed pixels, in px. ONE VP8 MACROBLOCK, the unit
+ * the codec predicts and filters in. Measured on Chrome 159 at q62 over 240 frames of coloured labels:
+ * at most 10 levels at 8 px, and 3 levels beyond 16. An earlier value of 8 px blocked an honest frame
+ * (P2-MS11a, first run).
  *
  * WIDER THAN A MASK'S INSET, AND SAFE FOR A DIFFERENT REASON. What smears is the revealed word, which is
  * public. What it smears over was the fill, exactly, which `checkDecodedCover` establishes first.
  */
-export const LABEL_BLEED_PX = 8;
+export const LABEL_BLEED_PX = 16;
 
 /** What a default-covered frame looked like after the round trip. */
 export interface DecodedCoverCheck {
