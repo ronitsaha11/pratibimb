@@ -5,13 +5,13 @@
  * family members is not. So every option is checked before it is offered, and one that fails is LEFT OUT:
  * not masked, not renamed. Its index is never offered, so it cannot be chosen.
  *
- * A NAME IN AN OPTION IS NOT RECOGNISED IN GENERAL. D3 does not exist. What stands in is the demo-safe name
- * shape, which also withholds "Tamil Nadu" and misses "Ramesh" on its own. Both are known, and the second
- * is the open name leak.
+ * NAMES are found by exception (`screenWords`): an option holding any word that is not an ordinary one is left
+ * out. So "Tamil Nadu" is offered and "Ramesh" is not. What stays open is a name that is an ordinary word.
  *
  * Returns the counts of what was withheld, never the text of it (INV-21).
  */
 import { classifyText } from "./embedded.js";
+import { screenWords } from "./ordinaryWords.js";
 import type { LiteralOracle } from "./vaultView.js";
 
 /** A longer list is a search box in disguise. Nothing in it is offered. */
@@ -36,7 +36,9 @@ export function offerOptions(readings: readonly { readonly text: string; readonl
   for (const [index, reading] of readings.entries()) {
     const label = reading.text.replace(/\s+/g, " ").trim();
     if (reading.disabled || label === "") continue;
-    if (label.length > MAX_OPTION_LENGTH || classifyText(label, today) !== "UNKNOWN" || vault.holdsLiteral(label).held) withheld += 1;
+    const rule = classifyText(label, today);
+    // The demo-safe name shape fits any two capitalised words. Here the word list decides about names.
+    if (label.length > MAX_OPTION_LENGTH || (rule !== "UNKNOWN" && rule !== "NAME") || screenWords(label).hidden || vault.holdsLiteral(label).held) withheld += 1;
     else offered.push({ index, label });
   }
   return { offered, withheld };

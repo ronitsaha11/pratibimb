@@ -35,6 +35,8 @@ function isOrdinary(raw: string): boolean {
   return ENDINGS.some((e) => {
     if (!word.endsWith(e)) return false;
     const stem = word.slice(0, -e.length);
+    // "saved" is save + d. "Rashid" is not rashi + d (P2-MS08a, first run).
+    if (e === "d" && !stem.endsWith("e")) return false;
     return stem.length >= 3 && (WORDS.has(stem) || (e === "ing" && WORDS.has(`${stem}e`)));
   });
 }

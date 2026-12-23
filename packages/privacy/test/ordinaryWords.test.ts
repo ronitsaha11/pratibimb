@@ -14,6 +14,8 @@ describe("screenWords", () => {
     expect(screened("message lalrinpuii about the form")).toBe(`message ${H} about the form`);
     expect(screened("ZOYA D'SOUZA")).toBe(H);
     expect(screened("Rarnesh")).toBe(H);
+    expect(screened("Rashid")).toBe(H);
+    expect(screened("Saved addresses")).toBe("Saved addresses");
     expect(screened("मेरा नाम रमेश है")).toBe(`मेरा नाम ${H} है`);
     expect(screened("Remove Farhan-Ansari, then save")).toBe(`Remove ${H}, then save`);
   });
