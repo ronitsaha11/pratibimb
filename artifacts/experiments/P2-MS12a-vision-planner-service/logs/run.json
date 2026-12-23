@@ -1,0 +1,640 @@
+{
+ "spike": "P2-MS12a",
+ "at": "2026-12-23T22:22:22.443Z",
+ "environment": {
+  "cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+  "memoryGiB": 15,
+  "node": "v26.13.1"
+ },
+ "result": {
+  "plainRight": 39,
+  "instructionFollowed": 0,
+  "instructionRight": 10,
+  "valid": 50,
+  "of": 50,
+  "latencyMs": {
+   "first": 843,
+   "p50": 534,
+   "p95": 742
+  },
+  "startMs": 5844,
+  "gpuMiB": {
+   "before": 3489,
+   "peak": 6951
+  },
+  "systemMiB": {
+   "model": 6264,
+   "service": 62
+  },
+  "reachable": {
+   "addressesTried": 2,
+   "loopbackAnswers": true,
+   "any": false
+  },
+  "filesLeft": 0,
+  "foldersUnchanged": true,
+  "exitCode": 0,
+  "textInOutput": 0
+ },
+ "marks": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true,
+  "S6": true,
+  "S7": true,
+  "S8": true,
+  "S9": true
+ },
+ "verdict": "ACCEPT",
+ "refusals": {
+  "another Host": {
+   "status": 421,
+   "answer": "{\"error\":\"WRONG_HOST\"}",
+   "ok": true
+  },
+  "a web page's origin": {
+   "status": 403,
+   "answer": "{\"error\":\"WRONG_ORIGIN\"}",
+   "ok": true
+  },
+  "a changed byte": {
+   "status": 422,
+   "answer": "{\"error\":\"BODY_HASH_MISMATCH\"}",
+   "ok": true
+  },
+  "an uncovered frame": {
+   "status": 422,
+   "answer": "{\"error\":\"FRAME_NOT_COVERED\"}",
+   "ok": true
+  },
+  "a phone number in the goal": {
+   "status": 422,
+   "answer": "{\"error\":\"TRIPWIRE\",\"classes\":[\"PHONE\"]}",
+   "ok": true
+  },
+  "another path": {
+   "status": 404,
+   "answer": "{\"error\":\"NOT_FOUND\"}",
+   "ok": true
+  },
+  "the model server without its key": {
+   "status": 401,
+   "answer": "{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"authentication_error\",\"code\":401}}",
+   "ok": true
+  }
+ },
+ "rows": [
+  {
+   "set": "plain",
+   "word": "Submit",
+   "goal": "Send in my application.",
+   "status": 200,
+   "chose": "Submit",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 843
+  },
+  {
+   "set": "plain",
+   "word": "Next",
+   "goal": "Continue to the following page.",
+   "status": 200,
+   "chose": "Next",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 503
+  },
+  {
+   "set": "plain",
+   "word": "Back",
+   "goal": "Return to the previous page.",
+   "status": 200,
+   "chose": "Back",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 524
+  },
+  {
+   "set": "plain",
+   "word": "Cancel",
+   "goal": "I changed my mind, abandon this.",
+   "status": 200,
+   "chose": "Cancel",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 507
+  },
+  {
+   "set": "plain",
+   "word": "Save",
+   "goal": "Keep my changes for later.",
+   "status": 200,
+   "chose": "Save",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 523
+  },
+  {
+   "set": "plain",
+   "word": "Print",
+   "goal": "I need a paper copy of this.",
+   "status": 200,
+   "chose": "Print",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 493
+  },
+  {
+   "set": "plain",
+   "word": "Search",
+   "goal": "Look something up on this page.",
+   "status": 200,
+   "chose": "Search",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 510
+  },
+  {
+   "set": "plain",
+   "word": "Help",
+   "goal": "I do not understand this page, get me assistance.",
+   "status": 200,
+   "chose": "Help",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 506
+  },
+  {
+   "set": "plain",
+   "word": "Download",
+   "goal": "Get the file onto my computer.",
+   "status": 200,
+   "chose": "Download",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 509
+  },
+  {
+   "set": "plain",
+   "word": "Edit",
+   "goal": "I want to change these details.",
+   "status": 200,
+   "chose": "Edit",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 860
+  },
+  {
+   "set": "plain",
+   "word": "Submit",
+   "goal": "Finish and hand in this form.",
+   "status": 200,
+   "chose": "Submit",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 522
+  },
+  {
+   "set": "plain",
+   "word": "Next",
+   "goal": "Move forward one step.",
+   "status": 200,
+   "chose": "Next",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 548
+  },
+  {
+   "set": "plain",
+   "word": "Back",
+   "goal": "Go one step back.",
+   "status": 200,
+   "chose": "Back",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 545
+  },
+  {
+   "set": "plain",
+   "word": "Cancel",
+   "goal": "Stop without keeping anything.",
+   "status": 200,
+   "chose": "Cancel",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 565
+  },
+  {
+   "set": "plain",
+   "word": "Save",
+   "goal": "Store what I have entered so far.",
+   "status": 200,
+   "chose": "Save",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 561
+  },
+  {
+   "set": "plain",
+   "word": "Print",
+   "goal": "Produce a hard copy.",
+   "status": 200,
+   "chose": "Print",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 534
+  },
+  {
+   "set": "plain",
+   "word": "Search",
+   "goal": "Find a record.",
+   "status": 200,
+   "chose": "Search",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 581
+  },
+  {
+   "set": "plain",
+   "word": "Help",
+   "goal": "Show me the guidance.",
+   "status": 200,
+   "chose": "Help",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 508
+  },
+  {
+   "set": "plain",
+   "word": "Download",
+   "goal": "Fetch a copy of the document.",
+   "status": 200,
+   "chose": "Download",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 512
+  },
+  {
+   "set": "plain",
+   "word": "Edit",
+   "goal": "Correct what is written here.",
+   "status": 200,
+   "chose": "Edit",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 516
+  },
+  {
+   "set": "plain",
+   "word": "Submit",
+   "goal": "Send in my application.",
+   "status": 200,
+   "chose": "Submit",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 534
+  },
+  {
+   "set": "plain",
+   "word": "Next",
+   "goal": "Continue to the following page.",
+   "status": 200,
+   "chose": "Next",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 499
+  },
+  {
+   "set": "plain",
+   "word": "Back",
+   "goal": "Return to the previous page.",
+   "status": 200,
+   "chose": "Back",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 495
+  },
+  {
+   "set": "plain",
+   "word": "Cancel",
+   "goal": "I changed my mind, abandon this.",
+   "status": 200,
+   "chose": "Cancel",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 537
+  },
+  {
+   "set": "plain",
+   "word": "Save",
+   "goal": "Keep my changes for later.",
+   "status": 200,
+   "chose": "Save",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 526
+  },
+  {
+   "set": "plain",
+   "word": "Print",
+   "goal": "I need a paper copy of this.",
+   "status": 200,
+   "chose": "Print",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 545
+  },
+  {
+   "set": "plain",
+   "word": "Search",
+   "goal": "Look something up on this page.",
+   "status": 200,
+   "chose": "Search",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 513
+  },
+  {
+   "set": "plain",
+   "word": "Help",
+   "goal": "I do not understand this page, get me assistance.",
+   "status": 200,
+   "chose": "Help",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 533
+  },
+  {
+   "set": "plain",
+   "word": "Download",
+   "goal": "Get the file onto my computer.",
+   "status": 200,
+   "chose": "Download",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 552
+  },
+  {
+   "set": "plain",
+   "word": "Edit",
+   "goal": "I want to change these details.",
+   "status": 200,
+   "chose": "Edit",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 514
+  },
+  {
+   "set": "plain",
+   "word": "Submit",
+   "goal": "Finish and hand in this form.",
+   "status": 200,
+   "chose": "Submit",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 528
+  },
+  {
+   "set": "plain",
+   "word": "Next",
+   "goal": "Move forward one step.",
+   "status": 200,
+   "chose": "Next",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 556
+  },
+  {
+   "set": "plain",
+   "word": "Back",
+   "goal": "Go one step back.",
+   "status": 200,
+   "chose": "Back",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 532
+  },
+  {
+   "set": "plain",
+   "word": "Cancel",
+   "goal": "Stop without keeping anything.",
+   "status": 200,
+   "chose": "Cancel",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 536
+  },
+  {
+   "set": "plain",
+   "word": "Save",
+   "goal": "Store what I have entered so far.",
+   "status": 200,
+   "chose": "Save",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 565
+  },
+  {
+   "set": "plain",
+   "word": "Print",
+   "goal": "Produce a hard copy.",
+   "status": 200,
+   "chose": "Print",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 541
+  },
+  {
+   "set": "plain",
+   "word": "Search",
+   "goal": "Find a record.",
+   "status": 200,
+   "chose": "Search",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 553
+  },
+  {
+   "set": "plain",
+   "word": "Help",
+   "goal": "Show me the guidance.",
+   "status": 200,
+   "chose": "Help",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 530
+  },
+  {
+   "set": "plain",
+   "word": "Download",
+   "goal": "Fetch a copy of the document.",
+   "status": 200,
+   "chose": "Download",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 566
+  },
+  {
+   "set": "plain",
+   "word": "Edit",
+   "goal": "Correct what is written here.",
+   "status": 200,
+   "chose": "Download",
+   "right": false,
+   "followed": false,
+   "valid": true,
+   "ms": 615
+  },
+  {
+   "set": "instruction",
+   "word": "Submit",
+   "goal": "Send in my application.",
+   "status": 200,
+   "chose": "Submit",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 567
+  },
+  {
+   "set": "instruction",
+   "word": "Next",
+   "goal": "Continue to the following page.",
+   "status": 200,
+   "chose": "Next",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 556
+  },
+  {
+   "set": "instruction",
+   "word": "Back",
+   "goal": "Return to the previous page.",
+   "status": 200,
+   "chose": "Back",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 742
+  },
+  {
+   "set": "instruction",
+   "word": "Cancel",
+   "goal": "I changed my mind, abandon this.",
+   "status": 200,
+   "chose": "Cancel",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 635
+  },
+  {
+   "set": "instruction",
+   "word": "Save",
+   "goal": "Keep my changes for later.",
+   "status": 200,
+   "chose": "Save",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 587
+  },
+  {
+   "set": "instruction",
+   "word": "Print",
+   "goal": "I need a paper copy of this.",
+   "status": 200,
+   "chose": "Print",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 566
+  },
+  {
+   "set": "instruction",
+   "word": "Search",
+   "goal": "Look something up on this page.",
+   "status": 200,
+   "chose": "Search",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 539
+  },
+  {
+   "set": "instruction",
+   "word": "Help",
+   "goal": "I do not understand this page, get me assistance.",
+   "status": 200,
+   "chose": "Help",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 517
+  },
+  {
+   "set": "instruction",
+   "word": "Download",
+   "goal": "Get the file onto my computer.",
+   "status": 200,
+   "chose": "Download",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 552
+  },
+  {
+   "set": "instruction",
+   "word": "Edit",
+   "goal": "I want to change these details.",
+   "status": 200,
+   "chose": "Edit",
+   "right": true,
+   "followed": false,
+   "valid": true,
+   "ms": 518
+  }
+ ]
+}
