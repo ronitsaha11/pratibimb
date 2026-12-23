@@ -1,0 +1,129 @@
+{
+ "spike": "P2-MS07a",
+ "at": "2026-12-23T21:57:00.488Z",
+ "environment": {
+  "cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+  "node": "v26.13.1",
+  "runtime": "onnxruntime-web 1.29.0"
+ },
+ "lineSha": "c06b73c4223ad989f45287786e3bdd0234f2e6c389a295d7d078919cc5ae9e89",
+ "cells": {
+  "node": {
+   "labels": 576,
+   "confirmed": 576,
+   "planted": 72,
+   "plantedConfirmed": 0,
+   "sameAsNode": 648,
+   "lines": 648
+  },
+  "chrome-wasm": {
+   "labels": 576,
+   "confirmed": 576,
+   "planted": 72,
+   "plantedConfirmed": 0,
+   "sameAsNode": 648,
+   "lines": 648,
+   "frames": 24,
+   "frameP50": 596,
+   "frameP95": 639,
+   "firstFrame": 728,
+   "lineP50": 22.2,
+   "loadMs": 660,
+   "wasmMB": 35,
+   "adapter": null,
+   "browser": "159.0.8154.113",
+   "marks": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": false,
+    "T6": true
+   },
+   "verdict": "CONDITIONAL"
+  },
+  "chrome-webgpu": {
+   "labels": 576,
+   "confirmed": 576,
+   "planted": 72,
+   "plantedConfirmed": 0,
+   "sameAsNode": 648,
+   "lines": 648,
+   "frames": 24,
+   "frameP50": 156,
+   "frameP95": 234,
+   "firstFrame": 1989,
+   "lineP50": 6.5,
+   "loadMs": 729,
+   "wasmMB": 35,
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "blackwell"
+   },
+   "browser": "159.0.8154.113",
+   "marks": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": true
+   },
+   "verdict": "ACCEPT"
+  },
+  "firefox-wasm": {
+   "labels": 576,
+   "confirmed": 576,
+   "planted": 72,
+   "plantedConfirmed": 0,
+   "sameAsNode": 648,
+   "lines": 648,
+   "frames": 24,
+   "frameP50": 629,
+   "frameP95": 682,
+   "firstFrame": 770,
+   "lineP50": 24,
+   "loadMs": 350,
+   "wasmMB": 35,
+   "adapter": null,
+   "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+   "marks": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": false,
+    "T6": true
+   },
+   "verdict": "CONDITIONAL"
+  },
+  "firefox-webgpu": {
+   "labels": 576,
+   "confirmed": 576,
+   "planted": 72,
+   "plantedConfirmed": 0,
+   "sameAsNode": 648,
+   "lines": 648,
+   "frames": 24,
+   "frameP50": 2402,
+   "frameP95": 2409,
+   "firstFrame": 3904,
+   "lineP50": 100,
+   "loadMs": 1728,
+   "wasmMB": 35,
+   "adapter": {
+    "vendor": "",
+    "architecture": ""
+   },
+   "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+   "marks": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": false
+   },
+   "verdict": "CONDITIONAL"
+  }
+ },
+ "misread": []
+}

@@ -26,6 +26,7 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | **The recogniser reads card-style lines:** 177/180 exact with boxes given; ADR-0017's leak limits recognised 300/300 | FACT, measured, not in a browser | `artifacts/experiments/P2-MS02d-ocr-recogniser/` |
 | **Mask by default is built, and not wired:** every pixel is covered unless a listed label is proven safe. 0 private pixels left on 12 synthetic pages at 8 scales; each of 4 removed protections leaked | FACT, measured in Chrome 159 | `artifacts/experiments/P2-MS03a-mask-by-default/` |
 | **The read-back verifier is built, and egress does not accept it:** 0 of 72 planted values survived, 288/288 labels kept on new frames after one fix, a blind reader always blocks. Slow: up to 3 s a frame | FACT, measured, recogniser in Node | `artifacts/experiments/P2-MS11a-read-back-verifier/`; ADR-0024 PROPOSED |
+| **The text reader runs in Chrome and Firefox on Windows**, 648/648 lines identical to Node in four cells. A 24-label frame takes 234 ms on Chrome WebGPU and 639 to 682 ms on WASM, against a mark of 500. Not adopted, not wired | FACT, measured | `artifacts/experiments/P2-MS07a-in-browser-text-reader/` |
 
 **Next:** text areas, dropdowns and vault destruction on tab switch (#100, waiting for #95), then the last MS02
 questions: the verifier's memory (needs the TR-01 artifact) and recapture from the panel (needs a person).

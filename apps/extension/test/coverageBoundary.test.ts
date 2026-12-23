@@ -56,6 +56,7 @@ const EXERCISED_BY_TESTS = [
   "host-lib/task-desk.ts",
   "host-lib/task-panel.ts",
   "host-lib/text-perception.ts",
+  "host-lib/text-reader.ts",
   "host-lib/tr01-host.ts",
   "host-lib/tr01-pin.ts",
   "host-lib/tr01-protocol.ts",
