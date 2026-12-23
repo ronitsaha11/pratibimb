@@ -127,7 +127,7 @@ Substitution requires an ADR.
 | Layer | Choice |
 |---|---|
 | API | **FastAPI + Pydantic v2** — the typed contract, and the source of truth for the client's generated types. Schema validation on both inbound and outbound payloads. |
-| Inference | **vLLM**, OpenAI-compatible, **guided JSON decoding** |
+| Inference | **vLLM**, OpenAI-compatible, **guided JSON decoding**. **Amended 2026-12-23 by ADR-0022, for Phase 2 local use:** llama.cpp on the user's machine, behind the FastAPI + Pydantic service, with schema-constrained output. vLLM remains the choice for a larger host. Not implemented; B-03 BLOCKED |
 | Model | **Qwen3-VL-4B-Instruct** default; **Qwen3-VL-8B-Instruct** as the benchmarked upgrade |
 | Session state | **In-process dictionary for v1.** Redis is deferred until horizontal scale is actually needed — **Redis is not part of v1** |
 | Deployment | **Docker Compose + CUDA**, fully offline-deployable per the brief |

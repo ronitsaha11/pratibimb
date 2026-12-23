@@ -6,6 +6,13 @@
 > detector is adopted, and no frame leaves the client today, so nothing in the product applies this
 > policy yet. Nothing here claims a recall figure.
 
+> **AMENDED 2026-12-23 by [ADR-0017](../adr/ADR-0017-on-device-ocr-and-the-vault-route.md)**, decided by
+> the co-owner slazyverse, in force from its merge. On-device text recognition is allowed for two uses only:
+> the verifier's re-read of an already masked frame, and extraction of a value into the vault. **Everything
+> below still governs any text that is not read, or not read with confidence.** Recognised text may cross
+> between extension realms only through ADR-0017's one-use capability, and never leaves the device.
+> Nothing is implemented by this note.
+
 ## The policy, in one line
 
 **A text region the detector finds inside a visual-only area is fully redacted, unread.**

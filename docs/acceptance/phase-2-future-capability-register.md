@@ -5,6 +5,21 @@
 > - **Approvals needed:** each needs a separately approved Phase 2 architecture proposal, a security review, and the applicable legal and owner approvals before any implementation or execution.
 > - **What this register is:** a record, not a plan. It authorises nothing, and it does not lift any blocker.
 
+## Amendment, 2026-12-23 — ADR-0016
+
+[ADR-0016](../adr/ADR-0016-phase-2-scope-and-visual-build.md), in force from its merge, moves these entries to
+`AUTHORISED`. The original rows below are kept as written.
+
+| ID | Authorised for | Still not permitted |
+|---|---|---|
+| P2-01, P2-03, P2-04 | a local vision planner on loopback (ADR-0022) | a remote origin; model adoption before QG-03 |
+| P2-02 | design and implementation of the frame path (ADR-0019, ADR-0023) | **any production frame egress** before QG-04, B-02 and ADR-0012's conditions |
+| P2-05 | measurement on synthetic pages | UI-detector accuracy (B-07) |
+| P2-06 | the tripwire in the loopback service | logging of any text |
+| P2-08 | capture, faces, TR-01 and recognition in the **visual build only** (ADR-0016 to ADR-0018) | T1, which stays BLOCKED |
+
+**P2-07** (offline local VLM) stays `FUTURE — NOT AUTHORISED`.
+
 ## Status vocabulary
 
 | Status | Meaning |
