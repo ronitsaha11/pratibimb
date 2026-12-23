@@ -192,6 +192,18 @@ describe("the front", () => {
     expect(testFront).toContain('import { tripwire } from "../../../scripts/reasoner/tripwire.mjs";');
     expect(tripwire("<PII:PHONE:1> and 9000000001").map((t) => t.class)).toEqual(["PHONE"]);
   });
+
+  it.each(["9000000001", "90000 00001", "+91 90000 00001", "+91-9000-000-001", "0091 9000000001", "09000000001", "Tel9000000001"])("the tripwire sees a mobile number written as %j", (text) => {
+    expect(tripwire(JSON.stringify({ goal: `Call ${text} now` })).map((t) => t.class)).toContain("PHONE");
+  });
+
+  it.each(["19000000001", "90000000012345678", "5000000001", "[320,240,300,32]", "<PII:PHONE:1>", "9000,000001"])("and not in %j", (text) => {
+    expect(tripwire(JSON.stringify({ goal: text })).map((t) => t.class)).not.toContain("PHONE");
+  });
+
+  it.each(["2345 6789 0124", "2345-6789-0124", "234567890124"])("and an Aadhaar-shaped number written as %j", (text) => {
+    expect(tripwire(`{"goal":"${text}"}`).map((t) => t.class)).toContain("AADHAAR");
+  });
 });
 
 describe("pin verification refuses what is not pinned", () => {
