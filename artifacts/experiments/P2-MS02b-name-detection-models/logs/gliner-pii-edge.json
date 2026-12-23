@@ -1,0 +1,646 @@
+{
+ "spike": "P2-MS02b",
+ "model": "gliner-pii-edge",
+ "at": "2026-12-23T20:19:41.547Z",
+ "environment": {
+  "cpu": "AMD Ryzen 7 7700X 8-Core Processor             ",
+  "node": "v26.13.1",
+  "runtime": "onnxruntime-web 1.29.0, wasm, 1 thread, Node"
+ },
+ "fileMB": 45.8,
+ "loadMs": 730,
+ "rssMB": 274,
+ "threshold": {
+  "name": 0.58,
+  "address": 0.39
+ },
+ "dev": {
+  "nameRecall": {
+   "n": 58,
+   "of": 100,
+   "rate": 0.58
+  },
+  "falseAlarms": {
+   "n": 2,
+   "of": 60,
+   "rate": 0.033
+  }
+ },
+ "heldOut": {
+  "nameRecall": {
+   "n": 150,
+   "of": 250,
+   "rate": 0.6
+  },
+  "byForm": {
+   "title": {
+    "n": 39,
+    "of": 50,
+    "rate": 0.78
+   },
+   "lower": {
+    "n": 45,
+    "of": 50,
+    "rate": 0.9
+   },
+   "capitals": {
+    "n": 25,
+    "of": 50,
+    "rate": 0.5
+   },
+   "hinglish": {
+    "n": 41,
+    "of": 50,
+    "rate": 0.82
+   },
+   "hindi": {
+    "n": 0,
+    "of": 50,
+    "rate": 0
+   }
+  },
+  "addressRecall": {
+   "n": 50,
+   "of": 50,
+   "rate": 1
+  },
+  "falseAlarms": {
+   "n": 16,
+   "of": 120,
+   "rate": 0.133
+  }
+ },
+ "latencyMs": {
+  "n": 600,
+  "p50": 16.4,
+  "p95": 40.2
+ },
+ "missed": [
+  [
+   "hindi",
+   0.22,
+   "आवेदक श्रेया मुखर्जी उपस्थित है"
+  ],
+  [
+   "hinglish",
+   0.56,
+   "Kya Jaspreet Gogoi ka ticket book hua"
+  ],
+  [
+   "hindi",
+   0.25,
+   "मेरा नाम श्रेया कुरैशी है"
+  ],
+  [
+   "title",
+   0.36,
+   "Edit profile for Bhavna Sangma"
+  ],
+  [
+   "capitals",
+   0.55,
+   "Assigned officer NEHA ANSARI"
+  ],
+  [
+   "hindi",
+   0.08,
+   "दिनेश जोशी से संपर्क करें"
+  ],
+  [
+   "lower",
+   0.51,
+   "Pay neha bhatt now"
+  ],
+  [
+   "capitals",
+   0.55,
+   "Pay KARTHIK D'SOUZA now"
+  ],
+  [
+   "hinglish",
+   0.52,
+   "Kya Thomas Chauhan ka ticket book hua"
+  ],
+  [
+   "hindi",
+   0.1,
+   "मेरा नाम ओमकार मेहता है"
+  ],
+  [
+   "hindi",
+   0.23,
+   "राहुल कुरैशी की शिकायत दर्ज करें"
+  ],
+  [
+   "title",
+   0.58,
+   "Booked by Omkar Mishra on Monday"
+  ],
+  [
+   "hindi",
+   0.18,
+   "आयशा तिवारी ने भुगतान कर दिया"
+  ],
+  [
+   "title",
+   0.57,
+   "Loan application of Amit Chauhan"
+  ],
+  [
+   "capitals",
+   0.58,
+   "View statement, RAHUL AGARWAL"
+  ],
+  [
+   "hindi",
+   0.08,
+   "रेखा तिवारी की शिकायत दर्ज करें"
+  ],
+  [
+   "capitals",
+   0.54,
+   "Edit profile for NEHA BHATT"
+  ],
+  [
+   "hinglish",
+   0.54,
+   "Mera naam Mohammed D'Souza hai"
+  ],
+  [
+   "hindi",
+   0.3,
+   "आवेदक राहुल जोशी उपस्थित है"
+  ],
+  [
+   "hindi",
+   0.04,
+   "नेहा वर्मा ने भुगतान कर दिया"
+  ],
+  [
+   "capitals",
+   0.47,
+   "Remove VENKATESH GOGOI from this account"
+  ],
+  [
+   "hindi",
+   0.05,
+   "नेहा अंसारी की शिकायत दर्ज करें"
+  ],
+  [
+   "capitals",
+   0.1,
+   "Pay ANANYA JOSHI now"
+  ],
+  [
+   "hindi",
+   0.25,
+   "मेरा नाम नेहा वर्मा है"
+  ],
+  [
+   "title",
+   0.19,
+   "Assigned officer Thomas Rao"
+  ],
+  [
+   "capitals",
+   0.3,
+   "Message NEHA DESHPANDE about the form"
+  ],
+  [
+   "hindi",
+   0.19,
+   "रेखा कुरैशी ने भुगतान कर दिया"
+  ],
+  [
+   "hindi",
+   0.3,
+   "ओमकार अंसारी की शिकायत दर्ज करें"
+  ],
+  [
+   "capitals",
+   0.34,
+   "Edit profile for RAHUL NAIDU"
+  ],
+  [
+   "hinglish",
+   0.36,
+   "Subramaniam Naidu se baat karni hai"
+  ],
+  [
+   "hindi",
+   0.22,
+   "मेरा नाम नेहा जोशी है"
+  ],
+  [
+   "capitals",
+   0.51,
+   "Edit profile for RAHUL CHAUHAN"
+  ],
+  [
+   "hindi",
+   0.28,
+   "दिनेश मिश्रा की शिकायत दर्ज करें"
+  ],
+  [
+   "lower",
+   0.57,
+   "Remove subramaniam agarwal from this account"
+  ],
+  [
+   "hindi",
+   0.12,
+   "मेरा नाम श्रेया अंसारी है"
+  ],
+  [
+   "capitals",
+   0.39,
+   "Assigned officer ZOYA KAUR"
+  ],
+  [
+   "hindi",
+   0.32,
+   "संदीप कौर से संपर्क करें"
+  ],
+  [
+   "capitals",
+   0.16,
+   "Loan application of ZOYA TIWARI"
+  ],
+  [
+   "hinglish",
+   0.57,
+   "Mera naam Manpreet Kaur hai"
+  ],
+  [
+   "hindi",
+   0.2,
+   "भावना मेहता से संपर्क करें"
+  ],
+  [
+   "capitals",
+   0.55,
+   "Edit profile for MOHAMMED MUKHERJEE"
+  ],
+  [
+   "hindi",
+   0.08,
+   "आवेदक संदीप मेहता उपस्थित है"
+  ],
+  [
+   "hindi",
+   0.2,
+   "आवेदक श्रेया वर्मा उपस्थित है"
+  ],
+  [
+   "capitals",
+   0.21,
+   "Remove JASPREET CHAUHAN from this account"
+  ],
+  [
+   "hindi",
+   0.31,
+   "पूजा कौर से संपर्क करें"
+  ],
+  [
+   "title",
+   0.41,
+   "Assigned officer Farhan Krishnan"
+  ],
+  [
+   "capitals",
+   0.47,
+   "Message OMKAR TIWARI about the form"
+  ],
+  [
+   "hindi",
+   0.08,
+   "आवेदक संदीप मेहता उपस्थित है"
+  ],
+  [
+   "hindi",
+   0.28,
+   "ओमकार जोशी ने भुगतान कर दिया"
+  ],
+  [
+   "capitals",
+   0.47,
+   "Edit profile for GURPREET KAUR"
+  ],
+  [
+   "hindi",
+   0.18,
+   "आवेदक पूजा तिवारी उपस्थित है"
+  ],
+  [
+   "capitals",
+   0.13,
+   "Message AMIT BHATT about the form"
+  ],
+  [
+   "hindi",
+   0.22,
+   "मेरा नाम पूजा मुखर्जी है"
+  ],
+  [
+   "title",
+   0.39,
+   "Edit profile for Neha Menon"
+  ],
+  [
+   "hindi",
+   0.22,
+   "मेरा नाम पूजा कौर है"
+  ],
+  [
+   "hindi",
+   0.25,
+   "मेरा नाम भावना मुखर्जी है"
+  ],
+  [
+   "hindi",
+   0.11,
+   "अमित तिवारी की शिकायत दर्ज करें"
+  ],
+  [
+   "title",
+   0.56,
+   "Booked by Ishaan Mehta on Monday"
+  ],
+  [
+   "capitals",
+   0.52,
+   "Message AYESHA AGARWAL about the form"
+  ],
+  [
+   "hindi",
+   0.45,
+   "मेरा नाम ओमकार जोशी है"
+  ],
+  [
+   "capitals",
+   0.02,
+   "Pay AMIT MEHTA now"
+  ],
+  [
+   "hindi",
+   0.21,
+   "आवेदक संदीप मुखर्जी उपस्थित है"
+  ],
+  [
+   "capitals",
+   0.03,
+   "View statement, LALRINPUII TIWARI"
+  ],
+  [
+   "hindi",
+   0.26,
+   "आवेदक अमित मुखर्जी उपस्थित है"
+  ],
+  [
+   "title",
+   0.55,
+   "Edit profile for Omkar Malhotra"
+  ],
+  [
+   "capitals",
+   0.1,
+   "Loan application of ANANYA QURESHI"
+  ],
+  [
+   "hindi",
+   0.23,
+   "संदीप अग्रवाल से संपर्क करें"
+  ],
+  [
+   "hinglish",
+   0.54,
+   "Mera naam Ananya Tiwari hai"
+  ],
+  [
+   "hindi",
+   0.32,
+   "आवेदक राहुल चौहान उपस्थित है"
+  ],
+  [
+   "lower",
+   0.52,
+   "Pay subramaniam rao now"
+  ],
+  [
+   "capitals",
+   0.16,
+   "Edit profile for SUBRAMANIAM TIWARI"
+  ],
+  [
+   "hindi",
+   0.33,
+   "मेरा नाम अमित कौर है"
+  ],
+  [
+   "hindi",
+   0.2,
+   "अमित अंसारी से संपर्क करें"
+  ],
+  [
+   "title",
+   0.46,
+   "Pay Nandini Chauhan now"
+  ],
+  [
+   "hinglish",
+   0.01,
+   "Dinesh Qureshi ne payment kar diya"
+  ],
+  [
+   "hindi",
+   0.07,
+   "नेहा वर्मा की शिकायत दर्ज करें"
+  ],
+  [
+   "capitals",
+   0.19,
+   "Edit profile for REKHA MEHTA"
+  ],
+  [
+   "hindi",
+   0.13,
+   "अमित जोशी की शिकायत दर्ज करें"
+  ],
+  [
+   "capitals",
+   0.39,
+   "Booked by ZOYA TIWARI on Monday"
+  ],
+  [
+   "hinglish",
+   0.54,
+   "Mera naam Farhan Pawar hai"
+  ],
+  [
+   "hindi",
+   0.1,
+   "अमित वर्मा ने भुगतान कर दिया"
+  ],
+  [
+   "hindi",
+   0.16,
+   "अमित चौहान से संपर्क करें"
+  ],
+  [
+   "lower",
+   0.54,
+   "Assigned officer lalrinpuii menon"
+  ],
+  [
+   "capitals",
+   0.04,
+   "Loan application of LALRINPUII AGARWAL"
+  ],
+  [
+   "hindi",
+   0.11,
+   "अमित वर्मा से संपर्क करें"
+  ],
+  [
+   "lower",
+   0.52,
+   "Remove pooja d'souza from this account"
+  ],
+  [
+   "hindi",
+   0.2,
+   "मेरा नाम नेहा चौहान है"
+  ],
+  [
+   "hindi",
+   0.12,
+   "अमित तिवारी से संपर्क करें"
+  ],
+  [
+   "hindi",
+   0.14,
+   "रेखा अग्रवाल ने भुगतान कर दिया"
+  ],
+  [
+   "hindi",
+   0.28,
+   "मेरा नाम अमित वर्मा है"
+  ],
+  [
+   "title",
+   0.39,
+   "Assigned officer Bhavna Pillai"
+  ],
+  [
+   "capitals",
+   0.29,
+   "Pay FARHAN RAO now"
+  ],
+  [
+   "hindi",
+   0.07,
+   "रेखा जोशी से संपर्क करें"
+  ],
+  [
+   "hindi",
+   0.22,
+   "मेरा नाम आयशा अग्रवाल है"
+  ],
+  [
+   "hinglish",
+   0.53,
+   "Mera naam Ananya D'Souza hai"
+  ],
+  [
+   "hindi",
+   0.22,
+   "मेरा नाम आयशा कौर है"
+  ],
+  [
+   "hindi",
+   0.35,
+   "मेरा नाम भावना चौहान है"
+  ],
+  [
+   "hindi",
+   0.14,
+   "दिनेश मेहता की शिकायत दर्ज करें"
+  ],
+  [
+   "title",
+   0.54,
+   "Loan application of Ananya Verma"
+  ],
+  [
+   "hindi",
+   0.21,
+   "भावना कुरैशी ने भुगतान कर दिया"
+  ]
+ ],
+ "alarms": [
+  [
+   0.69,
+   "ज़िला चुनें"
+  ],
+  [
+   0.74,
+   "Payment jari rakhein"
+  ],
+  [
+   0.71,
+   "Pichhla kadam"
+  ],
+  [
+   0.68,
+   "Badlav hatayein"
+  ],
+  [
+   0.65,
+   "Aam sawaal"
+  ],
+  [
+   0.82,
+   "Pita ka naam"
+  ],
+  [
+   0.74,
+   "Zila chunein"
+  ],
+  [
+   0.76,
+   "Code dobara bhejein"
+  ],
+  [
+   0.73,
+   "Khate ka prakar"
+  ],
+  [
+   0.76,
+   "Naya anurodh"
+  ],
+  [
+   0.78,
+   "Janm praman patra"
+  ],
+  [
+   0.76,
+   "Bijli ka bill"
+  ],
+  [
+   0.86,
+   "Yojana ki jankari"
+  ],
+  [
+   0.58,
+   "Aur dikhayein"
+  ],
+  [
+   0.79,
+   "Paani ka connection"
+  ],
+  [
+   0.71,
+   "Aaj ki khabar"
+  ]
+ ]
+}

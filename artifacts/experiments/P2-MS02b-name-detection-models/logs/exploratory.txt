@@ -1,0 +1,8 @@
+MeridianPII, highest score any true name reaches: 0.52
+union recall 239/250 {
+  title: '49/50',
+  lower: '46/50',
+  capitals: '44/50',
+  hinglish: '50/50',
+  hindi: '50/50'
+} false alarms 18/120

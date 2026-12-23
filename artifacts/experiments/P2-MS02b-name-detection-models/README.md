@@ -1,7 +1,8 @@
 ---
 id: P2-MS02b
 title: "Which small model best finds Indian names and addresses, on the browser's WASM runtime?"
-status: PRE-REGISTERED
+status: recorded
+verdict: CONDITIONAL
 date: 2026-12-24
 related_adr: ["ADR-0016 §2.1 (D3 choice is open)", "ADR-0019"]
 ---
@@ -56,3 +57,70 @@ MeridianPII is best on Hindi and Hinglish, and close to the GLiNER models on Eng
 
 **Selection rule.** Among models meeting N1, N4 and N5, the highest held-out name recall. A tie within two
 points goes to the smaller file. If none meets N4, none is selected.
+
+## Environment
+
+Workstation 3: AMD Ryzen 7 7700X, 15 GB RAM, Windows 11, Node 26.13.1, ONNX Runtime Web 1.29.0 (WASM, one
+thread). 2026-12-24. The registered text above is commit `4270978`; the first score came after it.
+
+## Expected result
+
+As the hypothesis: MeridianPII best on Hindi and Hinglish, near the GLiNER models on English, none at 98%.
+
+## Actual result — measured, held-out half
+
+| | GLiNER edge | GLiNER small | **MeridianPII** |
+|---|---|---|---|
+| threshold, from development data | 0.58 | 0.68 | 0.35 |
+| **names found, all words** | 150/250 (60.0%) | 134/250 (53.6%) | **222/250 (88.8%)** |
+| Title Case | 39/50 | 36/50 | 49/50 |
+| lower case | **45/50** | 42/50 | 33/50 |
+| CAPITALS | 25/50 | 21/50 | 40/50 |
+| Hinglish | 41/50 | 35/50 | **50/50** |
+| Hindi | 0/50 | 0/50 | **50/50** |
+| addresses found | 50/50 | 46/50 | 48/50 |
+| false alarms on clean labels | 16/120 (13.3%) | 10/120 (8.3%) | 8/120 (6.7%) |
+| p50 / p95 per text | 16.4 / 40.2 ms | 28.6 / 66.4 ms | 9.8 / 19.7 ms |
+
+| Mark | GLiNER edge | GLiNER small | MeridianPII |
+|---|---|---|---|
+| N1 runs | met | met | met |
+| N2 ≥ 98%, enough alone | **not met** | **not met** | **not met** |
+| N3 ≥ 90%, useful layer | **not met** | **not met** | **not met** (88.8%) |
+| N4 false alarms ≤ 10% | **not met** | met | met |
+| N5 p95 ≤ 100 ms | met | met | met |
+
+The three processes ran side by side, so the times are if anything pessimistic.
+
+## Conclusion
+
+- **MeridianPII is selected by the registered rule** as the D3 candidate for QG-03. It missed N3 by 1.2
+  points, and the mark was not moved.
+- **No candidate may be relied on alone.** This supports masking by default (ADR-0019): a name the model
+  misses must already be covered.
+- Its weakness is letter case: 33/50 in lower case and 40/50 in capitals.
+- The GLiNER models found no Hindi name at all.
+
+## Exploratory, after the result was seen — not a claim
+
+- **Scoring a Title Case copy as well fails.** Ordinary labels then look like names, and the threshold rises
+  above every true name. The model's scores are compressed: no true name scores above 0.52.
+- **MeridianPII or GLiNER edge, whichever fires:** 239/250 (95.6%), with 18/120 (15.0%) false alarms. That
+  costs a second model and more over-masking. It would need its own registered run on new data.
+
+## Limits
+
+- **The corpus is small, synthetic and written by the author of the test.** 250 names from 25 given names
+  and 25 surnames in Latin script, and 12 and 12 in Devanagari. Hindi 50/50 means 50 of these 50.
+- Node is not a browser. **No feasibility cell is filled.** Peak heap was not measured.
+- The licences were read from the model cards at the pinned revisions. No repository has a LICENSE file.
+  MeridianPII is CC BY 4.0 and needs attribution.
+- The JavaScript tokenisers were checked by round trip, not against the original library.
+
+## Reproducibility
+
+```
+python -I scripts/models/fetch-pinned.py artifacts/experiments/P2-MS02b-name-detection-models/harness/pins.json
+node artifacts/experiments/P2-MS02b-name-detection-models/harness/run.mjs
+node artifacts/experiments/P2-MS02b-name-detection-models/harness/explore-union.mjs
+```

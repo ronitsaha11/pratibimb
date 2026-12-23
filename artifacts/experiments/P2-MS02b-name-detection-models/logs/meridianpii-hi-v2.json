@@ -1,0 +1,254 @@
+{
+ "spike": "P2-MS02b",
+ "model": "meridianpii-hi-v2",
+ "at": "2026-12-23T20:19:36.417Z",
+ "environment": {
+  "cpu": "AMD Ryzen 7 7700X 8-Core Processor             ",
+  "node": "v26.13.1",
+  "runtime": "onnxruntime-web 1.29.0, wasm, 1 thread, Node"
+ },
+ "fileMB": 58,
+ "loadMs": 577,
+ "rssMB": 329,
+ "threshold": {
+  "name": 0.35,
+  "address": 0.22
+ },
+ "dev": {
+  "nameRecall": {
+   "n": 90,
+   "of": 100,
+   "rate": 0.9
+  },
+  "falseAlarms": {
+   "n": 3,
+   "of": 60,
+   "rate": 0.05
+  }
+ },
+ "heldOut": {
+  "nameRecall": {
+   "n": 222,
+   "of": 250,
+   "rate": 0.888
+  },
+  "byForm": {
+   "title": {
+    "n": 49,
+    "of": 50,
+    "rate": 0.98
+   },
+   "lower": {
+    "n": 33,
+    "of": 50,
+    "rate": 0.66
+   },
+   "capitals": {
+    "n": 40,
+    "of": 50,
+    "rate": 0.8
+   },
+   "hinglish": {
+    "n": 50,
+    "of": 50,
+    "rate": 1
+   },
+   "hindi": {
+    "n": 50,
+    "of": 50,
+    "rate": 1
+   }
+  },
+  "addressRecall": {
+   "n": 48,
+   "of": 50,
+   "rate": 0.96
+  },
+  "falseAlarms": {
+   "n": 8,
+   "of": 120,
+   "rate": 0.067
+  }
+ },
+ "latencyMs": {
+  "n": 600,
+  "p50": 9.8,
+  "p95": 19.7
+ },
+ "missed": [
+  [
+   "capitals",
+   0.29,
+   "Remove THOMAS PAWAR from this account"
+  ],
+  [
+   "lower",
+   0.05,
+   "Pay ishaan mehta now"
+  ],
+  [
+   "lower",
+   0.03,
+   "Pay neha bhatt now"
+  ],
+  [
+   "capitals",
+   0.14,
+   "Pay KARTHIK D'SOUZA now"
+  ],
+  [
+   "lower",
+   0.09,
+   "Edit profile for zoya chauhan"
+  ],
+  [
+   "lower",
+   0.29,
+   "Edit profile for nandini mishra"
+  ],
+  [
+   "capitals",
+   0.1,
+   "Pay ANANYA JOSHI now"
+  ],
+  [
+   "lower",
+   0.04,
+   "Pay neha chatterjee now"
+  ],
+  [
+   "lower",
+   0.03,
+   "View statement, subramaniam pillai"
+  ],
+  [
+   "capitals",
+   0.22,
+   "Pay MOHAMMED PILLAI now"
+  ],
+  [
+   "lower",
+   0.03,
+   "Edit profile for neha rao"
+  ],
+  [
+   "lower",
+   0.03,
+   "Remove shreya kaur from this account"
+  ],
+  [
+   "lower",
+   0.09,
+   "Pay lalrinpuii malhotra now"
+  ],
+  [
+   "capitals",
+   0.04,
+   "Pay THOMAS ANSARI now"
+  ],
+  [
+   "capitals",
+   0.12,
+   "Pay AMIT MEHTA now"
+  ],
+  [
+   "capitals",
+   0.14,
+   "View statement, LALRINPUII TIWARI"
+  ],
+  [
+   "lower",
+   0.03,
+   "Pay subramaniam rao now"
+  ],
+  [
+   "title",
+   0.1,
+   "Pay Nandini Chauhan now"
+  ],
+  [
+   "lower",
+   0.05,
+   "Message nandini sandhu about the form"
+  ],
+  [
+   "lower",
+   0.05,
+   "View statement, jaspreet chauhan"
+  ],
+  [
+   "lower",
+   0.25,
+   "Assigned officer lalrinpuii menon"
+  ],
+  [
+   "capitals",
+   0.19,
+   "Loan application of LALRINPUII AGARWAL"
+  ],
+  [
+   "lower",
+   0.04,
+   "Remove pooja d'souza from this account"
+  ],
+  [
+   "lower",
+   0.08,
+   "Edit profile for thomas chauhan"
+  ],
+  [
+   "capitals",
+   0.04,
+   "Pay FARHAN RAO now"
+  ],
+  [
+   "capitals",
+   0.05,
+   "Pay POOJA MENON now"
+  ],
+  [
+   "lower",
+   0.04,
+   "Remove farhan bhatt from this account"
+  ],
+  [
+   "lower",
+   0.03,
+   "Loan application of venkatesh rao"
+  ]
+ ],
+ "alarms": [
+  [
+   0.45,
+   "Annexure B"
+  ],
+  [
+   0.4,
+   "Pita ka naam"
+  ],
+  [
+   0.42,
+   "Khate ka prakar"
+  ],
+  [
+   0.54,
+   "Naya anurodh"
+  ],
+  [
+   0.46,
+   "Bijli ka bill"
+  ],
+  [
+   0.52,
+   "Yojana ki jankari"
+  ],
+  [
+   0.45,
+   "Paani ka connection"
+  ],
+  [
+   0.5,
+   "Seva ko rate karein"
+  ]
+ ]
+}
