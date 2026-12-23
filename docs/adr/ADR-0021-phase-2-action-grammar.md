@@ -50,7 +50,7 @@ carry them out: the page side waits for the visual build. Three points were sett
 - **One action a turn, whatever its kind.** Choosing a state can replace the list of districts.
 - **A dropdown whose present choice is private is not changed by a plan.**
 - **An option that looks private is not offered,** so its index is refused. Until D3 exists this also withholds
-  harmless two-word options such as *Tamil Nadu*, and misses a name that stands alone.
+  harmless two-word options such as *Tamil Nadu*, and misses a name that stands alone. **Both are closed by ADR-0025.**
 
 ### 2.1 Literals
 

@@ -20,8 +20,10 @@ describe("offerOptions", () => {
     expect(offerOptions(list(...Array.from({ length: MAX_OPTIONS + 1 }, () => "Goa")), vault())).toEqual({ offered: [], withheld: MAX_OPTIONS + 1 });
     expect(offerOptions(list("x".repeat(81)), vault())).toEqual({ offered: [], withheld: 1 });
   });
-  it("KNOWN LIMITS, held here so they cannot change unseen: a two-word state is withheld, a lone name is not", () => {
-    expect(offerOptions(list("Tamil Nadu"), vault())).toEqual({ offered: [], withheld: 1 });
-    expect(offerOptions(list("Ramesh"), vault()).offered).toHaveLength(1);
+  it("offers a two-word state and withholds a lone name", () => {
+    expect(offerOptions(list("Tamil Nadu", "Ramesh", "Lakshmi Iyer", "West Bengal"), vault())).toEqual({ offered: [{ index: 0, label: "Tamil Nadu" }, { index: 3, label: "West Bengal" }], withheld: 2 });
+  });
+  it("KNOWN LIMIT, held here so it cannot change unseen: a name that is an ordinary word is offered", () => {
+    expect(offerOptions(list("Bill"), vault()).offered).toHaveLength(1);
   });
 });
