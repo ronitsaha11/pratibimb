@@ -52,14 +52,38 @@ export interface DoneStep {
   readonly op: "done";
 }
 
-export type PlanStep = InsertStep | ClickStep | DoneStep;
+/**
+ * Choose one option of a dropdown (ADR-0021). The option is named by its INDEX among those the client
+ * offered. There is no field for its text, so a plan cannot carry a value here.
+ */
+export interface SelectStep {
+  readonly op: "select";
+  readonly target: string;
+  readonly option: number;
+}
 
-/** A step that names an element: everything except `done`. */
-export type TargetedStep = InsertStep | ClickStep;
+/** Move the page by at most one viewport (ADR-0021). Names no element. */
+export interface ScrollStep {
+  readonly op: "scroll";
+  readonly direction: "up" | "down";
+  /** How far, as a part of the viewport: more than 0, at most 1. */
+  readonly viewports: number;
+}
+
+export type PlanStep = InsertStep | ClickStep | DoneStep | SelectStep | ScrollStep;
+
+/** A step that names an element: everything except `done` and `scroll`. */
+export type TargetedStep = InsertStep | ClickStep | SelectStep;
 
 /** The operations this client will consider. Anything else is refused by name. */
 export const PLAN_OPERATIONS = ["insert", "click", "done"] as const;
-export type PlanOperation = (typeof PLAN_OPERATIONS)[number];
+/**
+ * What the Phase 2 visual build will consider (ADR-0021). NOBODY PASSES THIS YET: `parsePlan` without it
+ * refuses `select` and `scroll` by name, as before, because nothing can carry them out.
+ * `confirm` and `zoom_request` are in neither list. A model may not approve anything.
+ */
+export const PHASE_2_OPERATIONS = [...PLAN_OPERATIONS, "select", "scroll"] as const;
+export type PlanOperation = (typeof PHASE_2_OPERATIONS)[number];
 
 /**
  * Where a plan claims to have come from.
@@ -96,6 +120,10 @@ export type ParseRefusalCause =
   | "INSERT_NOT_BOTH"
   | "DONE_NOT_ALONE"
   | "DONE_TAKES_NO_TARGET"
+  | "SELECT_NEEDS_OPTION_INDEX"
+  | "SCROLL_MALFORMED"
+  | "SCROLL_TAKES_NO_TARGET"
+  | "SCROLL_NOT_ALONE"
   | "MISSING_PROVENANCE";
 
 export type ParseOutcome =
@@ -127,7 +155,7 @@ const isNonEmptyString = (v: unknown): v is string => typeof v === "string" && v
  * questions for `validatePlan` — this function establishes that there is something well formed to
  * ask them about.
  */
-export function parsePlan(raw: unknown): ParseOutcome {
+export function parsePlan(raw: unknown, operations: readonly PlanOperation[] = PLAN_OPERATIONS): ParseOutcome {
   if (!isObject(raw)) return { ok: false, cause: "NOT_AN_OBJECT" };
   if (raw.planVersion !== "1") return { ok: false, cause: "UNSUPPORTED_PLAN_VERSION" };
   if (!Array.isArray(raw.steps)) return { ok: false, cause: "STEPS_NOT_AN_ARRAY" };
@@ -147,8 +175,8 @@ export function parsePlan(raw: unknown): ParseOutcome {
   const steps: PlanStep[] = [];
   for (const [index, candidate] of raw.steps.entries()) {
     if (!isObject(candidate)) return { ok: false, cause: "STEP_NOT_AN_OBJECT", at: index };
-    const op = candidate.op;
-    if (op !== "insert" && op !== "click" && op !== "done") return { ok: false, cause: "UNSUPPORTED_OPERATION", at: index };
+    const op = candidate.op as PlanOperation;
+    if (!operations.includes(op)) return { ok: false, cause: "UNSUPPORTED_OPERATION", at: index };
     if (op === "done") {
       if (raw.steps.length !== 1) return { ok: false, cause: "DONE_NOT_ALONE", at: index };
       // A `done` that names an element is a claim about that element the client cannot interpret.
@@ -156,10 +184,26 @@ export function parsePlan(raw: unknown): ParseOutcome {
       steps.push({ op });
       continue;
     }
+    if (op === "scroll") {
+      // Whatever follows a scroll was planned against a page that is no longer where it was (ADR-0018).
+      if (raw.steps.length !== 1) return { ok: false, cause: "SCROLL_NOT_ALONE", at: index };
+      if (candidate.target !== undefined) return { ok: false, cause: "SCROLL_TAKES_NO_TARGET", at: index };
+      const { direction, viewports } = candidate;
+      if ((direction !== "up" && direction !== "down") || typeof viewports !== "number" || !(viewports > 0 && viewports <= 1)) return { ok: false, cause: "SCROLL_MALFORMED", at: index };
+      steps.push({ op, direction, viewports });
+      continue;
+    }
     if (!isNonEmptyString(candidate.target)) return { ok: false, cause: "MALFORMED_TARGET", at: index };
 
     if (op === "click") {
       steps.push({ op, target: candidate.target });
+      continue;
+    }
+
+    if (op === "select") {
+      const { option } = candidate;
+      if (typeof option !== "number" || !Number.isInteger(option) || option < 0) return { ok: false, cause: "SELECT_NEEDS_OPTION_INDEX", at: index };
+      steps.push({ op, target: candidate.target, option });
       continue;
     }
 

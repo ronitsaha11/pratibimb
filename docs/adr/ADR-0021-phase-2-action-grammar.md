@@ -6,7 +6,7 @@ status: PROPOSED — approved by the merge of the pull request that adds it
 owner: pratibimb-architect
 proposed_by: Phase 2 technical lead (slazyverse)
 created: 2026-12-23
-modified: 2026-12-23
+modified: 2026-12-24
 amends_on_approval: "none. docs/architecture/action-schema.md already allows every action here; `zoom_request` is deferred, not removed"
 related_adr: ["ADR-0005", "ADR-0006", "ADR-0008", "ADR-0014", "ADR-0018", "ADR-0020"]
 related_invariants: ["INV-08 to INV-10", "INV-12 to INV-20"]
@@ -42,6 +42,15 @@ name, so a submit button named *Continue* passes it (ADR-0006 records this).
 | `wait` | added only when a recorded task needs it. Bounded, once per turn |
 | `confirm` | stays outside the model's grammar. A model may never approve |
 | `zoom_request` | **deferred**, as a recorded difference from the dossier |
+
+**Update, 2026-12-24.** `select` and `scroll` are in the plan grammar and the validator, under
+`PHASE_2_OPERATIONS`. **Nothing passes that list yet,** so both are still refused by name, and nothing can
+carry them out: the page side waits for the visual build. Three points were settled:
+
+- **One action a turn, whatever its kind.** Choosing a state can replace the list of districts.
+- **A dropdown whose present choice is private is not changed by a plan.**
+- **An option that looks private is not offered,** so its index is refused. Until D3 exists this also withholds
+  harmless two-word options such as *Tamil Nadu*, and misses a name that stands alone.
 
 ### 2.1 Literals
 

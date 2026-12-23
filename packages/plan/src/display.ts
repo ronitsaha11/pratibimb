@@ -18,7 +18,7 @@
  */
 import { type LiteralOracle, type PiiClass } from "@pratibimb/privacy";
 
-import { type Plan } from "./schema.js";
+import { type Plan, type ScrollStep, type SelectStep } from "./schema.js";
 
 export interface SafeInsertStep {
   readonly op: "insert";
@@ -39,7 +39,11 @@ export interface SafeDoneStep {
   readonly op: "done";
 }
 
-export type SafeStep = SafeInsertStep | SafeClickStep | SafeDoneStep;
+/** An index, a direction and a distance hold no text, so these two are shown as they are. */
+export type SafeSelectStep = SelectStep;
+export type SafeScrollStep = ScrollStep;
+
+export type SafeStep = SafeInsertStep | SafeClickStep | SafeDoneStep | SafeSelectStep | SafeScrollStep;
 
 export interface SafePlan {
   readonly planVersion: "1";
@@ -66,6 +70,8 @@ export function redactPlan(plan: Plan, vault: LiteralOracle): SafePlan {
     ...(plan.goal === undefined ? {} : { goal: plan.goal }),
     steps: plan.steps.map((step): SafeStep => {
       if (step.op === "done") return { op: "done" };
+      if (step.op === "select") return { op: "select", target: step.target, option: step.option };
+      if (step.op === "scroll") return { op: "scroll", direction: step.direction, viewports: step.viewports };
       if (step.op === "click") return { op: "click", target: step.target };
       if (step.literal !== undefined) {
         const held = vault.holdsLiteral(step.literal);
