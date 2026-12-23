@@ -41,6 +41,7 @@ row is still `UNKNOWN` and nothing has been run for it.
 | SmolVLM (offline path) | `UNKNOWN` | `UNKNOWN` | `UNKNOWN` | `UNKNOWN` |
 | **Text-region candidate TR-01** — `PP-OCRv4_mobile_det` @ `3cc09f3a` | **`ACCEPT`** ⁴ | **`ACCEPT`** ⁴ | **`CONDITIONAL`** ⁴ ⁵ | **`ACCEPT`** ⁴ → M8.2a **`ACCEPT`** ⁷ |
 | **Text-region candidate TR-02** — `PP-OCRv3_mobile_det` @ `58f4e5b1` | **`ACCEPT`** ⁴ | **`ACCEPT`** ⁴ | **`CONDITIONAL`** ⁴ ⁵ | **`CONDITIONAL`** ⁴ ⁶ → M8.2a **`ACCEPT`** ⁷ |
+| **Text recogniser candidate** — `en_PP-OCRv5_mobile_rec` @ `3fafbc3b` ([P2-MS07a](../../artifacts/experiments/P2-MS07a-in-browser-text-reader/README.md)) | **`ACCEPT`** | **`CONDITIONAL`** (speed) | **`CONDITIONAL`** (speed) | **`UNKNOWN`** (Windows: `CONDITIONAL`, speed) |
 
 ¹ **Unbranded Chromium 151.0.7922.34 on WINDOWS**, not branded Chrome — Chrome 152 refuses
 `--load-extension`. WebGPU ran on the **Intel `gen-12lp` integrated adapter**; the RTX 5050

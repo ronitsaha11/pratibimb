@@ -1,7 +1,8 @@
 ---
 id: P2-MS07a
 title: "Does the text recogniser run in all four browser cells, read the same, and read fast enough for the verifier?"
-status: PRE-REGISTERED
+status: recorded
+verdict: ACCEPT on Chrome WebGPU, CONDITIONAL on the other three
 date: 2026-12-24
 related_adr: ["ADR-0017", "ADR-0024"]
 ---
@@ -47,3 +48,56 @@ measured here,** so the model is not adopted whatever the result.
 ## Expected result
 
 ACCEPT on both WebAssembly cells, CONDITIONAL on WebGPU because of T5.
+
+## Environment
+
+Workstation 3: AMD Ryzen 7 7700X, NVIDIA RTX 5060, Windows 11, Node 26.13.1, Chrome 159.0.8154.113, Firefox
+162.0. 2026-12-24. The registered text is commit `990005a`.
+
+## Actual result — measured
+
+| | Chrome WebGPU | Chrome WASM | Firefox WebGPU | Firefox WASM |
+|---|---|---|---|---|
+| T1 loads and finishes | yes | yes | yes | yes |
+| T2 honest labels confirmed, of 576 | 576 | 576 | 576 | 576 |
+| T3 planted values confirmed, of 72 | **0** | **0** | **0** | **0** |
+| T4 lines identical to Node, of 648 | 648 | 648 | 648 | 648 |
+| T5 24-label frame, p50 / p95 | 156 / **234 ms** | 596 / **639 ms** | 2,402 / **2,409 ms** | 629 / **682 ms** |
+| T6 WebAssembly memory | — | 35 MB | — | 35 MB |
+| first frame | 1,989 ms | 728 ms | 3,904 ms | 770 ms |
+| verdict | **ACCEPT** | **CONDITIONAL** (T5) | **CONDITIONAL** (T5) | **CONDITIONAL** (T5) |
+
+**Reading is the same everywhere. Only speed differs.** The registered expectation had it the wrong way round:
+WebAssembly missed the time mark, and Chrome's WebGPU met it.
+
+## What changed in the harness after registration
+
+Playwright's own Firefox build is not on this machine, and the one that is there does not start. The Firefox
+cells were measured in a regular Firefox with a throwaway profile, which posts its result to the local server.
+The lines, the worker, the code and the marks are the registered ones.
+
+## Conclusion
+
+- Padding by 16 px instead of to 320 costs no accuracy on these lines.
+- **WebAssembly is the path to plan for.** It is 28 to 36% over the mark, not unusable. Firefox's WebGPU takes
+  100 ms a line whatever its width, and should not be chosen.
+- **UNKNOWN:** whether two workers would halve the WebAssembly time. Not measured.
+
+## Limits
+
+- **Firefox on Linux was not measured,** and it is the cell the adoption rules name. The model is **not adopted**.
+- One machine. The p95 is over 24 frames. The first frame of each cell includes compilation.
+- WebGPU memory was not measured. The Firefox adapter did not say which device it is.
+- Rendered labels only, as in P2-MS11a.
+- A web worker of a local page, not the extension's worker under its content security policy.
+
+## Reproducibility
+
+```
+python -I scripts/models/fetch-pinned.py artifacts/experiments/P2-MS02b-name-detection-models/harness/pins.json
+npm run typecheck
+H=artifacts/experiments/P2-MS07a-in-browser-text-reader/harness/run.mjs
+node $H lines && node $H node && node $H chrome-wasm && node $H chrome-webgpu
+FIREFOX_PATH=<firefox> node $H firefox-wasm && FIREFOX_PATH=<firefox> node $H firefox-webgpu
+node $H report
+```
