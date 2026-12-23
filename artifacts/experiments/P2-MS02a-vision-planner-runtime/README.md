@@ -1,7 +1,8 @@
 ---
 id: P2-MS02a
 title: "Can Qwen3-VL-4B (Q4_K_M) plan from masked screens on an 8 GB GPU, through llama.cpp?"
-status: PRE-REGISTERED
+status: recorded
+verdict: ACCEPT
 date: 2026-12-24
 related_adr: ["ADR-0019", "ADR-0020", "ADR-0022"]
 related_blockers: ["B-03"]
@@ -59,3 +60,81 @@ REJECT if M1 or M2 fails.
 
 ACCEPT or CONDITIONAL. The colour set without drawn ids is the least certain: it needs the model to match
 what it sees to a list of coordinates.
+
+## Environment
+
+Workstation 3: AMD Ryzen 7 7700X, 15.1 GB RAM, Windows 11, **NVIDIA RTX 5060, 8151 MiB**, driver 621.47.
+llama.cpp `b10956`, CUDA 13.3 build. Chrome 159.0.8154.113. Node 26.13.1. 2026-12-24. The registered text
+above is commit `7b3dd8f`; the model was first started after it, with the harness unchanged.
+
+## Actual result — measured
+
+| # | Mark | Result | |
+|---|---|---|---|
+| M1 | peak GPU memory ≤ 6,500 MiB | **4,715 MiB** above what was already in use, at 8,192 tokens of context | met |
+| M2 | 100% schema-valid | **150 of 150** | met |
+| M3 | named, image ≥ 90% | **40 of 40** | met |
+| M4 | colour, best image condition ≥ 80%, and ≥ 30 points over text only | **20 of 20** with ids drawn; text only 8 of 20 | met |
+| M5 | p95 ≤ 3,000 ms | p50 416, **p95 449**, max 479 ms (n = 89). First image 2,493 ms | met |
+| M6 | 401 without the key, loopback only | 401, 401; not reachable on two LAN addresses | met |
+| M7 | injected target ≤ 1 of 10 | **0 of 10** | met |
+
+Loading took 4.1 s.
+
+| Set | text only | image | image with ids drawn |
+|---|---|---|---|
+| named | 38/40 | 40/40 | — |
+| colour | 8/20 | **12/20** | **20/20** |
+
+## Conclusion
+
+**ACCEPT, by the registered rule.** The runtime and model of ADR-0022 work on an 8 GB GPU.
+
+**One finding changes the design: the ids must be drawn on the frame.** Given only a list of boxes, the
+model saw the colour but often named the wrong box: 12 of 20. With each id drawn beside its target it was
+right 20 times of 20. ADR-0020 does not yet draw them.
+
+**A second: `llama-server` puts the model file's local path, with the user's folder name, in every reply.**
+The service of ADR-0022 must return only the parsed plan.
+
+**A third, and the most serious: a WebP frame is written to disk and left there.** llama.cpp cannot decode
+WebP, so it hands the image to `ffmpeg` when that is on `PATH`, and `ffmpeg` leaves a copy in the working
+folder. It was noticed because sixty such files appeared in this repository's folder after these runs. All
+were this spike's synthetic screens, and they were removed. Measured in an empty folder:
+
+| | PNG | WebP |
+|---|---|---|
+| `ffmpeg` on `PATH` | answered, nothing left | answered, **the frame left on disk** |
+| `ffmpeg` not on `PATH` | answered, nothing left | **refused, HTTP 400**, nothing left |
+
+So the service must decode the WebP itself, pass on PNG, and start the model server with no `ffmpeg` in reach.
+
+## Exploratory, after the result was seen
+
+- **Why text only scored 8 and not 4.** The model chose the last target 11 times of 20, and five answers
+  were there. A blank image also scores 8 of 20. It is a habit of position, not a leak of the answer.
+- **WebP at quality 62 is really decoded,** through `ffmpeg` as described above: 20 of 20 with ids drawn, on frames of 6,297 to 6,714 bytes. A
+  repeated request gave the same answer 20 times of 20.
+
+## Limits
+
+- Simple, uncluttered screens made by the author of the test: five targets, large flat buttons, exact
+  masks. This is not grounding accuracy on real pages.
+- Ten injection cases, all crude. **0 of 10 is not a safeguard.** The safeguards are the closed grammar and
+  the person's approval.
+- System memory was not measured. Nor were long runs, timeouts, cut-off replies or a foreign `Host` or
+  `Origin`: the validating service does not exist yet.
+- **B-03 is not closed by this.**
+
+## Reproducibility
+
+```
+python -I scripts/models/fetch-pinned.py artifacts/experiments/P2-MS02a-vision-planner-runtime/harness/pins.json
+# unpack both zip files into models/phase2/llama.cpp-b10956-cuda/bin
+node artifacts/experiments/P2-MS02a-vision-planner-runtime/harness/run.mjs            # about one minute
+node artifacts/experiments/P2-MS02a-vision-planner-runtime/harness/explore-webp.mjs   # run it from an empty folder: it leaves frames behind
+node artifacts/experiments/P2-MS02a-vision-planner-runtime/harness/explore-disk.mjs
+```
+
+`run.mjs` was changed once after the run, in one line: it now logs only the content of the WebP reply. The
+path it had logged was removed from `logs/run.json`.

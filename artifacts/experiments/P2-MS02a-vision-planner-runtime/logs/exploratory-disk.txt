@@ -1,0 +1,4 @@
+ffmpeg on PATH      png   HTTP 200  files left on disk: 0
+ffmpeg on PATH      webp  HTTP 200  files left on disk: 1
+ffmpeg not on PATH  png   HTTP 200  files left on disk: 0
+ffmpeg not on PATH  webp  HTTP 400  files left on disk: 0

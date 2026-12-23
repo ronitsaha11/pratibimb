@@ -119,7 +119,7 @@ try {
   const record = {
     spike: "P2-MS02a", at: new Date().toISOString(), environment: { os: process.platform, cpu: cpus()[0].model, ramGB: +(totalmem() / 2 ** 30).toFixed(1), node: process.version, chrome, gpu: spawnSync("nvidia-smi", ["--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"], { encoding: "utf8" }).stdout.trim() },
     loadMs, gpu, auth: { noKey, badKey, lanAddressesTried: lan.length, lanReachable }, latency: { coldImageMs: coldMs, warmN: warm.length, p50: rank(50), p95: rank(95), max: warm.at(-1) },
-    valid: { of: rows.length, valid: rows.filter((r) => r.valid).length }, score, webp: { status: webpReply.status, reply: webpReply.text.replace(/\s+/g, " ").slice(0, 160) }, marks, rows,
+    valid: { of: rows.length, valid: rows.filter((r) => r.valid).length }, score, webp: { status: webpReply.status, content: (() => { try { return JSON.parse(webpReply.text).choices[0].message.content; } catch { return null; } })() }, marks, rows,
   };
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, "run.json"), JSON.stringify(record, null, 1) + "\n");

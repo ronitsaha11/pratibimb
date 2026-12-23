@@ -1,0 +1,1 @@
+WebP q62, ids drawn: 20/20 correct. Blank WebP of the same size: 8/20. Same answer when repeated: 20/20. Frame size 6297-6714 B.
