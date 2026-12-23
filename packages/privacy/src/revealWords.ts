@@ -25,6 +25,10 @@ const WORDS = [
   "Male", "Female", "Other", "Required", "Optional",
 ] as const;
 
+/** The whole list, for the planner service, which keeps its own copy and is held equal to it by a test. */
+export const LISTED_WORDS: readonly string[] = WORDS;
+export const ACTION_WORDS: readonly string[] = ACTIONS;
+
 export type RevealWord = (typeof WORDS)[number];
 
 const BY_KEY: ReadonlyMap<string, RevealWord> = new Map(WORDS.map((word) => [word.toLowerCase(), word]));

@@ -21,8 +21,9 @@
  * No text leaves: an outcome carries counts, codes, words of our own list, and digests (INV-21).
  */
 import { classifyText } from "./embedded.js";
-import { checkDecodedCover, hasWebpSignature, sha256HexOfBytes, type DecodedCoverCheck } from "./maskedArtifact.js";
+import { checkDecodedCover, sha256HexOfBytes, type DecodedCoverCheck } from "./maskedArtifact.js";
 import { assertRgbaFrame, fillAllExcept, wipeFrame, type PixelRect, type RgbaFrame } from "./pixelRedaction.js";
+import { isPlainWebp } from "./plainWebp.js";
 import { isRevealWord, type RevealWord } from "./revealWords.js";
 import { editDistance } from "./survival.js";
 import type { HeldLiteral } from "./vaultView.js";
@@ -39,7 +40,7 @@ export interface ShownRegion {
 }
 
 export interface ReadBackPorts {
-  /** WebP, and what those bytes decode to. */
+  /** A PLAIN WebP (`plainWebp`), and what exactly those bytes decode to. */
   readonly encode: (frame: RgbaFrame) => Promise<{ readonly bytes: Uint8Array; readonly decoded: RgbaFrame }>;
   /** The recogniser: one string per region, in order. It sees the decoded frame and nothing else. */
   readonly read: (decoded: RgbaFrame, regions: readonly PixelRect[]) => Promise<readonly string[]>;
@@ -145,7 +146,8 @@ export async function verifyByReadingBack(input: { readonly frame: RgbaFrame; re
       const encoded = await inTime(ports.encode(frame), limit);
       bytes = encoded.bytes.slice();
       decoded = encoded.decoded;
-      if (!hasWebpSignature(bytes)) return block("ENCODE_FAILED");
+      // A profile or any other extra chunk would be refused at the door, or carry something through it.
+      if (!isPlainWebp(bytes)) return block("ENCODE_FAILED");
     } catch {
       return block("ENCODE_FAILED");
     }
