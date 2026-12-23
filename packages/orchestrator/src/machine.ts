@@ -666,7 +666,8 @@ export async function runTask(ports: ClientPorts, options: RunOptions): Promise<
       client,
       {
         handoff: handoff!,
-        goal: options.goal,
+        // The scrubbed goal. No reasoner, present or future, is handed the person's raw text.
+        goal: handoff!.goal,
         requestId: options.requestId,
         sessionId: options.sessionId,
         origin: options.origin,

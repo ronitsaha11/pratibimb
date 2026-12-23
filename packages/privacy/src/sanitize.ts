@@ -26,7 +26,9 @@
  *
  * ELEMENT NAMES ARE SCRUBBED TOO. An accessible name is structural text the server needs — "Mobile
  * number" — but a page can put a value in a label, and a label is text this package would otherwise
- * forward verbatim. Any name holding a detected value is replaced by a class marker before assembly.
+ * forward verbatim. Any value found in a name, alone or inside a longer label, is replaced by a class
+ * marker before assembly. THE GOAL IS SCRUBBED THE SAME WAY: it is the person's own text, and a person
+ * may well type a number into it.
  */
 import {
   manifestVisibility,
@@ -37,7 +39,8 @@ import {
 } from "@pratibimb/perception";
 
 import { TIER_OF, type PiiClass } from "./classes.js";
-import { classifyObserved, classifyValue, type Classification, type ObservedField } from "./classify.js";
+import { classifyObserved, type Classification, type ObservedField } from "./classify.js";
+import { classMarker, scrubGoal, scrubText } from "./embedded.js";
 import { fieldRoleOf, hintFor } from "./hints.js";
 import {
   markDraft,
@@ -163,9 +166,6 @@ export type SanitizeOutcome =
     }
   | { readonly ok: false; readonly refused: SanitizeRefusalCause; readonly report?: SanitizeReport };
 
-/** A label that held a value is replaced by what it was, not by what it said. */
-const classMarker = (piiClass: PiiClass): string => `⟨redacted:${piiClass}⟩`;
-
 const projectNode = (node: ElementNode, name: string): SanitizedElement => {
   const { visible, offscreen } = manifestVisibility(node.evidence);
   const base = {
@@ -285,12 +285,9 @@ export function classifyObservation(
       scrubbedElementNames += 1;
       return projectNode(node, classMarker(heldValue.piiClass));
     }
-    const nameClass = classifyValue(node.name, today);
-    if (nameClass !== "UNKNOWN") {
-      scrubbedElementNames += 1;
-      return projectNode(node, classMarker(nameClass));
-    }
-    return projectNode(node, node.name);
+    const scrubbed = scrubText(node.name, today);
+    if (scrubbed.piiClass !== "UNKNOWN") scrubbedElementNames += 1;
+    return projectNode(node, scrubbed.text);
   });
 
   const report: SanitizeReport = { classified, scrubbedElementNames };
@@ -332,7 +329,7 @@ export function buildHandoffDraft(parts: HandoffParts, goal: string, ctx: Assemb
             const source = ctx.sourceById?.[element.id];
             return source === undefined || source === element.source ? element : { ...element, source };
           }),
-    goal,
+    goal: scrubGoal(goal, new Date(ctx.now ?? Date.now())).text,
     redactions: parts.redactions,
     request: { requestId: ctx.requestId, sessionId: ctx.sessionId, issuedAt: ctx.now ?? Date.now() },
     verified: false,
