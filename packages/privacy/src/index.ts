@@ -333,3 +333,6 @@ export { MAX_OPTIONS, offerOptions, type OfferedOption, type OptionOffer } from 
 
 /** One still picture and no metadata: what the read-back verifier accepts and egress admits. */
 export { isPlainWebp, plainWebp } from "./plainWebp.js";
+
+/** Names by exception: every word that is not an ordinary interface word is hidden (P2-MS08a). Not wired. */
+export { HIDDEN_WORDS, screenWords, type ScreenedText } from "./ordinaryWords.js";
