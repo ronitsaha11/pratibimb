@@ -1,0 +1,107 @@
+{
+  "comment": "P2-MS02b. Licences from the model card at the revision; none of these repositories has a LICENSE file. GLiNER PII edge and small: Apache-2.0. MeridianPII: CC BY 4.0, attribution required. The PP-OCRv5 recogniser is fetched here for the later verifier spike.",
+  "files": [
+    {
+      "path": "phase2/gliner-pii-edge/onnx/model_quint8.onnx",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-edge-v1.0/resolve/ac1f99e7bb9fd595cc04bec15e608072971a3c0b/onnx/model_quint8.onnx",
+      "bytes": 45820894,
+      "sha256": "988acb03456b26e2d9f2521016d820310c2ed64deb4a846297d3289f0c2eb7e4"
+    },
+    {
+      "path": "phase2/gliner-pii-edge/gliner_config.json",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-edge-v1.0/resolve/ac1f99e7bb9fd595cc04bec15e608072971a3c0b/gliner_config.json",
+      "bytes": 4316,
+      "git_blob": "e0b4aa970b5006c2920b369718880c00c61e7b20"
+    },
+    {
+      "path": "phase2/gliner-pii-edge/tokenizer.json",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-edge-v1.0/resolve/ac1f99e7bb9fd595cc04bec15e608072971a3c0b/tokenizer.json",
+      "bytes": 3583593,
+      "git_blob": "b625701e5c22e413f28b394f2aa8388273b735c8"
+    },
+    {
+      "path": "phase2/gliner-pii-edge/tokenizer_config.json",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-edge-v1.0/resolve/ac1f99e7bb9fd595cc04bec15e608072971a3c0b/tokenizer_config.json",
+      "bytes": 21214,
+      "git_blob": "943fdbd40c3411b09907c7dc770049154b261553"
+    },
+    {
+      "path": "phase2/gliner-pii-edge/special_tokens_map.json",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-edge-v1.0/resolve/ac1f99e7bb9fd595cc04bec15e608072971a3c0b/special_tokens_map.json",
+      "bytes": 694,
+      "git_blob": "6bf65ea14185a88eef7e24b41c86a953a58dcbad"
+    },
+    {
+      "path": "phase2/gliner-pii-small/onnx/model_quint8.onnx",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-small-v1.0/resolve/d21aad5b4a7ec82b3d0970fd1ac74a12c087d85e/onnx/model_quint8.onnx",
+      "bytes": 82680500,
+      "sha256": "891589426ee96f2748b16439f44fad8c3f97e198e002a6637e58dee989500216"
+    },
+    {
+      "path": "phase2/gliner-pii-small/gliner_config.json",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-small-v1.0/resolve/d21aad5b4a7ec82b3d0970fd1ac74a12c087d85e/gliner_config.json",
+      "bytes": 4316,
+      "git_blob": "0a64fc99ae077e8bbb9b082bce538c07f5420319"
+    },
+    {
+      "path": "phase2/gliner-pii-small/tokenizer.json",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-small-v1.0/resolve/d21aad5b4a7ec82b3d0970fd1ac74a12c087d85e/tokenizer.json",
+      "bytes": 3583593,
+      "git_blob": "b625701e5c22e413f28b394f2aa8388273b735c8"
+    },
+    {
+      "path": "phase2/gliner-pii-small/tokenizer_config.json",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-small-v1.0/resolve/d21aad5b4a7ec82b3d0970fd1ac74a12c087d85e/tokenizer_config.json",
+      "bytes": 21214,
+      "git_blob": "943fdbd40c3411b09907c7dc770049154b261553"
+    },
+    {
+      "path": "phase2/gliner-pii-small/special_tokens_map.json",
+      "url": "https://huggingface.co/knowledgator/gliner-pii-small-v1.0/resolve/d21aad5b4a7ec82b3d0970fd1ac74a12c087d85e/special_tokens_map.json",
+      "bytes": 694,
+      "git_blob": "6bf65ea14185a88eef7e24b41c86a953a58dcbad"
+    },
+    {
+      "path": "phase2/meridianpii-hi-v2/onnx/model_quantized.onnx",
+      "url": "https://huggingface.co/plingampally/meridianpii-hi-v2/resolve/ac84119732a1a1e75392fbc9b49a3a1f430e668e/onnx/model_quantized.onnx",
+      "bytes": 58024582,
+      "sha256": "0a60415537461aed8e7380da01d051f23e962a1c540129a94ba4f3925e26be56"
+    },
+    {
+      "path": "phase2/meridianpii-hi-v2/config.json",
+      "url": "https://huggingface.co/plingampally/meridianpii-hi-v2/resolve/ac84119732a1a1e75392fbc9b49a3a1f430e668e/config.json",
+      "bytes": 2379,
+      "git_blob": "f7b209efe6a5d0c74fea3264e0002b74e26b4525"
+    },
+    {
+      "path": "phase2/meridianpii-hi-v2/tokenizer.json",
+      "url": "https://huggingface.co/plingampally/meridianpii-hi-v2/resolve/ac84119732a1a1e75392fbc9b49a3a1f430e668e/tokenizer.json",
+      "bytes": 6435393,
+      "git_blob": "ef0034362fc7bf22a569271a52616b0e5b7199df"
+    },
+    {
+      "path": "phase2/meridianpii-hi-v2/tokenizer_config.json",
+      "url": "https://huggingface.co/plingampally/meridianpii-hi-v2/resolve/ac84119732a1a1e75392fbc9b49a3a1f430e668e/tokenizer_config.json",
+      "bytes": 1229,
+      "git_blob": "75725a40c9129956422a0d4c40eac5bb97ef458b"
+    },
+    {
+      "path": "phase2/meridianpii-hi-v2/special_tokens_map.json",
+      "url": "https://huggingface.co/plingampally/meridianpii-hi-v2/resolve/ac84119732a1a1e75392fbc9b49a3a1f430e668e/special_tokens_map.json",
+      "bytes": 279,
+      "git_blob": "68171d1ff68b731a33d119708476692c094a466b"
+    },
+    {
+      "path": "phase2/en-ppocrv5-mobile-rec/inference.onnx",
+      "url": "https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx/resolve/3fafbc3b5dcf93dd72add9f48368be8a3a2cd33b/inference.onnx",
+      "bytes": 7848423,
+      "sha256": "b5f833dfc5d0eb71da397b4efa06ebeee9b431b690a47d6af40d77d8eabc557f"
+    },
+    {
+      "path": "phase2/en-ppocrv5-mobile-rec/inference.yml",
+      "url": "https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx/resolve/3fafbc3b5dcf93dd72add9f48368be8a3a2cd33b/inference.yml",
+      "bytes": 3964,
+      "git_blob": "91a401a7220881921c249b92852a96f9dbf2132a"
+    }
+  ]
+}
