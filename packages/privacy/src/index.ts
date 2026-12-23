@@ -272,6 +272,25 @@ export {
 } from "./maskedArtifact.js";
 
 /**
+ * ADR-0024 — the read-back verifier for a frame covered by default. What it passes is registered here and
+ * is NOT accepted by egress.
+ */
+export { survives } from "./survival.js";
+export {
+  READ_BACK,
+  confirmsLabel,
+  isReadBackFrame,
+  verifyByReadingBack,
+  type BlockReason,
+  type ReadBackFrame,
+  type ReadBackOutcome,
+  type ReadBackPorts,
+  type ReadBackReport,
+  type ShownRegion,
+  type SurvivorReason,
+} from "./readBack.js";
+
+/**
  * M12 — the redaction manifest v1.2 (owner-approved): strict parser, canonical serializer, and the
  * builder from a verified handoff (+ an attested frame). Pure.
  */

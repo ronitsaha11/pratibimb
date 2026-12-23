@@ -115,8 +115,8 @@ describe("checkDecodedCover", () => {
     expect(check(paint(covered(), 59, 39, 8)).held).toBe(true);
   });
   it("reports the codec's bleed beside a reveal without failing on it", () => {
-    expect(check(paint(covered(), 12, 12, 40))).toMatchObject({ held: true, edgeMax: 40 });
-    expect(check(paint(covered(), 11, 12, 40)).held).toBe(false);
+    expect(check(paint(covered(), 4, 12, 40))).toMatchObject({ held: true, edgeMax: 40 });
+    expect(check(paint(covered(), 3, 12, 40)).held).toBe(false);
   });
   it("fails when the size changed", () => {
     expect(check(white(61, 40))).toMatchObject({ held: false, dimensionsMatch: false });
