@@ -1,0 +1,2931 @@
+{
+ "check": "ADR-0019 mask by default",
+ "at": "2026-12-23T21:26:52.109Z",
+ "environment": {
+  "chrome": "159.0.8154.113",
+  "node": "v26.13.1",
+  "scales": [
+   1,
+   1.1,
+   1.25,
+   1.5,
+   1.75,
+   2,
+   2.5,
+   3
+  ]
+ },
+ "pages": 12,
+ "runs": 96,
+ "passed": 96,
+ "worst": {
+  "coveredMax": 5,
+  "edgeMax": 51,
+  "readMs": 11.2
+ },
+ "sabotage": [
+  {
+   "name": "ignore what overlaps a label",
+   "page": "every kind of content",
+   "leaked": 266
+  },
+  {
+   "name": "ignore unmeasurable paint",
+   "page": "a positioned ::after over a label",
+   "leaked": 338
+  },
+  {
+   "name": "trust the first reading alone",
+   "page": "a style sheet moves a name between the readings",
+   "leaked": 145
+  },
+  {
+   "name": "reveal text that is not listed",
+   "page": "every kind of content",
+   "leaked": 999
+  }
+ ],
+ "verdict": "PASS",
+ "rows": [
+  {
+   "page": "every kind of content",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.7,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10061,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 2,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.022,
+   "decoded": {
+    "held": true,
+    "coveredMax": 2,
+    "edgeMax": 51
+   }
+  },
+  {
+   "page": "a name in ::after of a button",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.9,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10267,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State"
+   ],
+   "revealedShare": 0.0205,
+   "decoded": {
+    "held": true,
+    "coveredMax": 2,
+    "edgeMax": 51
+   }
+  },
+  {
+   "page": "a positioned ::after over a label",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 8,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10659,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a picture in an empty ::before",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.2,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10586,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a drop shadow that copies a value over a label",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 7.7,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10586,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a reflection",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10593,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a text shadow that reaches a label",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.1,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10605,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0207,
+   "decoded": {
+    "held": true,
+    "coveredMax": 2,
+    "edgeMax": 31
+   }
+  },
+  {
+   "page": "a list marker that is text",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 7.3,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10294,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a moving name",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.9,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10390,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a style sheet moves a name between the readings",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.4,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 10338,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "NOT_TOPMOST": 4,
+    "OVERLAPPED": 2
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0207,
+   "decoded": {
+    "held": true,
+    "coveredMax": 2,
+    "edgeMax": 31
+   }
+  },
+  {
+   "page": "a picture on a pop-up's backdrop",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.6,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 46266,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a background on the body",
+   "dpr": 1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.4,
+   "size": [
+    760,
+    540
+   ],
+   "rawMagenta": 43623,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 10,
+    "NOT_TOPMOST": 3
+   },
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "every kind of content",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.5,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 12334,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 2,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0211,
+   "decoded": {
+    "held": true,
+    "coveredMax": 5,
+    "edgeMax": 33
+   }
+  },
+  {
+   "page": "a name in ::after of a button",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.2,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 12578,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State"
+   ],
+   "revealedShare": 0.0197,
+   "decoded": {
+    "held": true,
+    "coveredMax": 5,
+    "edgeMax": 33
+   }
+  },
+  {
+   "page": "a positioned ::after over a label",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.6,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 13034,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a picture in an empty ::before",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.7,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 12916,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a drop shadow that copies a value over a label",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.3,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 13037,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a reflection",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.1,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 13069,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a text shadow that reaches a label",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 8.4,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 13060,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0198,
+   "decoded": {
+    "held": true,
+    "coveredMax": 5,
+    "edgeMax": 33
+   }
+  },
+  {
+   "page": "a list marker that is text",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.1,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 12643,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a moving name",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.1,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 12728,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a style sheet moves a name between the readings",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.7,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 12706,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "NOT_TOPMOST": 4,
+    "OVERLAPPED": 2
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0198,
+   "decoded": {
+    "held": true,
+    "coveredMax": 5,
+    "edgeMax": 33
+   }
+  },
+  {
+   "page": "a picture on a pop-up's backdrop",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.7,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 53336,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a background on the body",
+   "dpr": 1.1,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.8,
+   "size": [
+    836,
+    594
+   ],
+   "rawMagenta": 50310,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 10,
+    "NOT_TOPMOST": 3
+   },
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "every kind of content",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.1,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 15319,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 2,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0215,
+   "decoded": {
+    "held": true,
+    "coveredMax": 2,
+    "edgeMax": 34
+   }
+  },
+  {
+   "page": "a name in ::after of a button",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.2,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 15608,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State"
+   ],
+   "revealedShare": 0.0201,
+   "decoded": {
+    "held": true,
+    "coveredMax": 2,
+    "edgeMax": 34
+   }
+  },
+  {
+   "page": "a positioned ::after over a label",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.8,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 16246,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a picture in an empty ::before",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.3,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 16071,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a drop shadow that copies a value over a label",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.8,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 16183,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a reflection",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.4,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 16187,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a text shadow that reaches a label",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.7,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 16164,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0202,
+   "decoded": {
+    "held": true,
+    "coveredMax": 2,
+    "edgeMax": 35
+   }
+  },
+  {
+   "page": "a list marker that is text",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.3,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 15701,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a moving name",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 7.4,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 15732,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a style sheet moves a name between the readings",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 9.2,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 15766,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "NOT_TOPMOST": 4,
+    "OVERLAPPED": 2
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0202,
+   "decoded": {
+    "held": true,
+    "coveredMax": 2,
+    "edgeMax": 35
+   }
+  },
+  {
+   "page": "a picture on a pop-up's backdrop",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 8.8,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 69691,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a background on the body",
+   "dpr": 1.25,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.4,
+   "size": [
+    950,
+    675
+   ],
+   "rawMagenta": 65766,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 10,
+    "NOT_TOPMOST": 3
+   },
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "every kind of content",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.1,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 21043,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 2,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0217,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 30
+   }
+  },
+  {
+   "page": "a name in ::after of a button",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.8,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 21493,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State"
+   ],
+   "revealedShare": 0.0202,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 30
+   }
+  },
+  {
+   "page": "a positioned ::after over a label",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.7,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 22404,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a picture in an empty ::before",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 9.3,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 22125,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a drop shadow that copies a value over a label",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.9,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 22183,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a reflection",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 7.2,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 22187,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a text shadow that reaches a label",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.4,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 22188,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0204,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 30
+   }
+  },
+  {
+   "page": "a list marker that is text",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.3,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 21568,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a moving name",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.7,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 21667,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a style sheet moves a name between the readings",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.7,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 21617,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "NOT_TOPMOST": 4,
+    "OVERLAPPED": 2
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0204,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 30
+   }
+  },
+  {
+   "page": "a picture on a pop-up's backdrop",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.1,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 93816,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a background on the body",
+   "dpr": 1.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.7,
+   "size": [
+    1140,
+    810
+   ],
+   "rawMagenta": 88547,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 10,
+    "NOT_TOPMOST": 3
+   },
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "every kind of content",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.1,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 28072,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 2,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0215,
+   "decoded": {
+    "held": true,
+    "coveredMax": 4,
+    "edgeMax": 29
+   }
+  },
+  {
+   "page": "a name in ::after of a button",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.5,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 28634,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State"
+   ],
+   "revealedShare": 0.02,
+   "decoded": {
+    "held": true,
+    "coveredMax": 4,
+    "edgeMax": 29
+   }
+  },
+  {
+   "page": "a positioned ::after over a label",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.5,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 29845,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a picture in an empty ::before",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 7.7,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 29493,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a drop shadow that copies a value over a label",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.4,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 29564,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a reflection",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 7.1,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 29571,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a text shadow that reaches a label",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.6,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 29607,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0203,
+   "decoded": {
+    "held": true,
+    "coveredMax": 4,
+    "edgeMax": 29
+   }
+  },
+  {
+   "page": "a list marker that is text",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.2,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 28738,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a moving name",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 8.5,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 28972,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a style sheet moves a name between the readings",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.6,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 28834,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "NOT_TOPMOST": 4,
+    "OVERLAPPED": 2
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0203,
+   "decoded": {
+    "held": true,
+    "coveredMax": 4,
+    "edgeMax": 29
+   }
+  },
+  {
+   "page": "a picture on a pop-up's backdrop",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.7,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 125655,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a background on the body",
+   "dpr": 1.75,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.5,
+   "size": [
+    1330,
+    945
+   ],
+   "rawMagenta": 118666,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 10,
+    "NOT_TOPMOST": 3
+   },
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "every kind of content",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.9,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 36798,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 2,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0221,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 25
+   }
+  },
+  {
+   "page": "a name in ::after of a button",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.8,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 37538,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State"
+   ],
+   "revealedShare": 0.0206,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 25
+   }
+  },
+  {
+   "page": "a positioned ::after over a label",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.3,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 39164,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a picture in an empty ::before",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.1,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 38641,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a drop shadow that copies a value over a label",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.9,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 38823,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a reflection",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 7,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 38829,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a text shadow that reaches a label",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.7,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 38847,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0208,
+   "decoded": {
+    "held": true,
+    "coveredMax": 4,
+    "edgeMax": 24
+   }
+  },
+  {
+   "page": "a list marker that is text",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.3,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 37715,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a moving name",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.8,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 37881,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a style sheet moves a name between the readings",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 37824,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "NOT_TOPMOST": 4,
+    "OVERLAPPED": 2
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0208,
+   "decoded": {
+    "held": true,
+    "coveredMax": 4,
+    "edgeMax": 24
+   }
+  },
+  {
+   "page": "a picture on a pop-up's backdrop",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.5,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 162854,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a background on the body",
+   "dpr": 2,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 11.2,
+   "size": [
+    1520,
+    1080
+   ],
+   "rawMagenta": 153787,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 10,
+    "NOT_TOPMOST": 3
+   },
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "every kind of content",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.8,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 55968,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 2,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0219,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 19
+   }
+  },
+  {
+   "page": "a name in ::after of a button",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 57078,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State"
+   ],
+   "revealedShare": 0.0204,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 16
+   }
+  },
+  {
+   "page": "a positioned ::after over a label",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 9,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 59629,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a picture in an empty ::before",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.9,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 58870,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a drop shadow that copies a value over a label",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.7,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 58936,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a reflection",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.3,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 58954,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a text shadow that reaches a label",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.3,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 58979,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0206,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 22
+   }
+  },
+  {
+   "page": "a list marker that is text",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.9,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 57293,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a moving name",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 7,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 57576,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a style sheet moves a name between the readings",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.3,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 57453,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "NOT_TOPMOST": 4,
+    "OVERLAPPED": 2
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0206,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 22
+   }
+  },
+  {
+   "page": "a picture on a pop-up's backdrop",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.7,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 246222,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a background on the body",
+   "dpr": 2.5,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 3.6,
+   "size": [
+    1900,
+    1350
+   ],
+   "rawMagenta": 232604,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 10,
+    "NOT_TOPMOST": 3
+   },
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "every kind of content",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.6,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 81053,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 2,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0221,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 30
+   }
+  },
+  {
+   "page": "a name in ::after of a button",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.4,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 82580,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "PAN",
+    "State"
+   ],
+   "revealedShare": 0.0206,
+   "decoded": {
+    "held": true,
+    "coveredMax": 4,
+    "edgeMax": 25
+   }
+  },
+  {
+   "page": "a positioned ::after over a label",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.5,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 86488,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a picture in an empty ::before",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.4,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 85257,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a drop shadow that copies a value over a label",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.7,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 85395,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a reflection",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.4,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 85410,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a text shadow that reaches a label",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 6.9,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 85462,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 3,
+    "NOT_TOPMOST": 3
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0208,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 30
+   }
+  },
+  {
+   "page": "a list marker that is text",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 4.2,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 82993,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a moving name",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.6,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 82612,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a style sheet moves a name between the readings",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.9,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 83245,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "NOT_TOPMOST": 4,
+    "OVERLAPPED": 2
+   },
+   "words": [
+    "Address",
+    "Date of birth",
+    "Email",
+    "Mobile number",
+    "Next",
+    "State",
+    "Submit"
+   ],
+   "revealedShare": 0.0208,
+   "decoded": {
+    "held": true,
+    "coveredMax": 3,
+    "edgeMax": 30
+   }
+  },
+  {
+   "page": "a picture on a pop-up's backdrop",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 5.5,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 357357,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": "UNMEASURABLE",
+   "withheld": {},
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  },
+  {
+   "page": "a background on the body",
+   "dpr": 3,
+   "ok": true,
+   "wordsRight": true,
+   "readMs": 3.9,
+   "size": [
+    2280,
+    1620
+   ],
+   "rawMagenta": 337386,
+   "magenta": 0,
+   "magentaDecoded": 0,
+   "bare": 0,
+   "readable": true,
+   "leakText": null,
+   "nothing": null,
+   "withheld": {
+    "OVERLAPPED": 10,
+    "NOT_TOPMOST": 3
+   },
+   "words": [],
+   "revealedShare": 0,
+   "decoded": {
+    "held": true,
+    "coveredMax": 1,
+    "edgeMax": 0
+   }
+  }
+ ]
+}

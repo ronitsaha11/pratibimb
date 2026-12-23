@@ -24,6 +24,7 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | **D3 candidate: MeridianPII Hindi v2**, 222/250 held-out names. **No candidate is enough alone** | FACT, measured on a small synthetic corpus, not in a browser | `artifacts/experiments/P2-MS02b-name-detection-models/` |
 | **Recognised text can reach the vault unseen** by the service worker, over the existing capability | FACT, measured in Chrome 159 with a throwaway extension | `artifacts/experiments/P2-MS02c-private-text-route/` |
 | **The recogniser reads card-style lines:** 177/180 exact with boxes given; ADR-0017's leak limits recognised 300/300 | FACT, measured, not in a browser | `artifacts/experiments/P2-MS02d-ocr-recogniser/` |
+| **Mask by default is built, and not wired:** every pixel is covered unless a listed label is proven safe. 0 private pixels left on 12 synthetic pages at 8 scales; each of 4 removed protections leaked | FACT, measured in Chrome 159 | `artifacts/experiments/P2-MS03a-mask-by-default/` |
 
 **Next:** text areas, dropdowns and vault destruction on tab switch (#100, waiting for #95), then the last MS02
 questions: the verifier's memory (needs the TR-01 artifact) and recapture from the panel (needs a person).

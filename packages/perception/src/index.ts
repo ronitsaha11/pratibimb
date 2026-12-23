@@ -24,7 +24,7 @@ export {
 export {
   type Size, type ScrollOffset, type CaptureGeometry, type Containment,
   scaleToCss, assertGeometryConsistent,
-  deviceToCss, cssToDevice, captureToCss, cssToCapture, cssToCapturePixelRect,
+  deviceToCss, cssToDevice, captureToCss, cssToCapture, cssToCapturePixelRect, cssToCapturePixelRectInside,
   cssToDocument, documentToCss,
   classifyContainment, clipToViewport,
 } from "./coordinates.js";

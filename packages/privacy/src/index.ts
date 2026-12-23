@@ -224,6 +224,7 @@ export {
   MASK_FILL,
   PixelMaskError,
   assertRgbaFrame,
+  fillAllExcept,
   fillOpaque,
   wipeFrame,
   type PixelRect,
@@ -231,14 +232,31 @@ export {
 } from "./pixelRedaction.js";
 
 /**
+ * ADR-0019 — mask by default: the fixed word list, and the plan that says which words' own rectangles
+ * may be revealed. Everything else in the frame stays covered.
+ */
+export { isRevealWord, revealWordFor, type RevealWord } from "./revealWords.js";
+export {
+  planReveals,
+  type FrameReading,
+  type NothingRevealedReason,
+  type Reveal,
+  type RevealCandidate,
+  type RevealPlan,
+  type WithheldReason,
+} from "./defaultMask.js";
+
+/**
  * M10.7 — the masked-frame artifact: the decoded-mask check (steps 1–2 of the frozen verifier) and
  * the MASK-VERIFIED attestation egress asks for. Pixels, geometry and digests; no browser codec.
  */
 export {
   MASK_INTERIOR_INSET_PX,
+  LABEL_BLEED_PX,
   WEBP_MASK_TOLERANCE,
   WEBP_QUALITY,
   attestMaskedFrame,
+  checkDecodedCover,
   checkDecodedMask,
   hasWebpSignature,
   isMaskVerifiedFrame,
@@ -246,6 +264,7 @@ export {
   type AttestInput,
   type AttestOutcome,
   type AttestRefusalCode,
+  type DecodedCoverCheck,
   type DecodedMaskCheck,
   type DecodedMaskRect,
   type MaskedFrameManifest,
