@@ -25,6 +25,7 @@
  */
 import { mostProtective, protectionRank, type PiiClass } from "./classes.js";
 import { classifyValue } from "./classify.js";
+import { isEmail, isGstin, isIfsc, isIfscShaped, isPan, isPaymentCard, isUpiId, isVehicleRegistration } from "./identifiers.js";
 import { isAadhaarNumber, isDateOfBirth, normaliseIndianMobile } from "./validators.js";
 
 /** Where a detected value sits, and what it is. Half-open: `[start, end)` in UTF-16 units. */
@@ -65,8 +66,8 @@ const asciiDigit = (ch: string): string | null => {
 /** What may stand between two groups of one number: spacing, hyphens, dots, brackets, zero-width marks. */
 const SEPARATORS = /^[\s().\-\u00ad\u2010-\u2015\u2212\u200b-\u200d\u2060\ufeff]{1,3}$/;
 
-/** No supported number is longer than fourteen digits, so no candidate needs more. */
-const MAX_DIGITS = 14;
+/** No supported number is longer than a nineteen-digit card, so no candidate needs more. */
+const MAX_DIGITS = 19;
 
 interface DigitGroup {
   readonly start: number;
@@ -108,12 +109,43 @@ function numberSpans(text: string): PiiSpan[] {
       digits += group.digits;
       if (digits.length > MAX_DIGITS) break;
       const start = plus ? from.start - 1 : from.start;
+      if (isPaymentCard(digits)) spans.push({ start: from.start, end: group.end, piiClass: "CARD" });
       if (isAadhaarNumber(digits)) spans.push({ start: from.start, end: group.end, piiClass: "AADHAAR" });
       if (normaliseIndianMobile(plus ? `+${digits}` : digits) !== null) spans.push({ start, end: group.end, piiClass: "PHONE" });
     }
   }
   return spans;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+// Identifiers made of letters and digits
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+
+const START = String.raw`(?<![\p{L}\p{N}])`;
+const END = String.raw`(?![\p{L}\p{N}])`;
+
+/**
+ * Where a candidate may sit, and the validator that decides. A form with spaces in it must be in
+ * capitals: "Route 1234 B" is a bus, "ABCPE 1234 F" is not.
+ */
+const SHAPES: readonly (readonly [PiiClass, RegExp, (candidate: string) => boolean])[] = [
+  ["GSTIN", new RegExp(`${START}[0-9]{2}[a-z]{5}[0-9]{4}[a-z][0-9a-z]z[0-9a-z]${END}`, "giu"), isGstin],
+  ["PAN", new RegExp(`${START}[a-z]{5}[0-9]{4}[a-z]${END}`, "giu"), isPan],
+  ["PAN", new RegExp(`${START}[A-Z]{5}[ -]?[0-9]{4}[ -]?[A-Z]${END}`, "gu"), isPan],
+  ["IFSC", new RegExp(`${START}[a-z]{4}0[a-z0-9]{6}${END}`, "giu"), isIfsc],
+  // Beside the word itself, structure is enough: the bank table is known to be incomplete.
+  ["IFSC", new RegExp(`(?<=\\bifsc(?: code)?[\\s:.-]{0,4})[a-z]{4}0[a-z0-9]{6}${END}`, "giu"), isIfscShaped],
+  ["VEHICLE", new RegExp(`${START}[a-z]{2}[0-9]{1,2}[a-z]{1,3}[0-9]{4}${END}`, "giu"), isVehicleRegistration],
+  ["VEHICLE", new RegExp(`${START}[A-Z]{2}[ -]?[0-9]{1,2}[ -]?[A-Z]{1,3}[ -]?[0-9]{4}${END}`, "gu"), isVehicleRegistration],
+  ["VEHICLE", new RegExp(`${START}[0-9]{2}[ -]?BH[ -]?[0-9]{4}[ -]?[A-Z]{1,2}${END}`, "gu"), isVehicleRegistration],
+  ["EMAIL", /[\p{L}\p{N}._%+-]{1,64}@(?:[\p{L}\p{N}-]{1,63}\.){1,4}\p{L}{2,24}/gu, isEmail],
+  ["UPI", /[\p{L}\p{N}._-]{2,64}@[a-z]{2,20}(?![\p{L}\p{N}@-]|\.[\p{L}\p{N}])/giu, isUpiId],
+];
+
+const identifierSpans = (text: string): PiiSpan[] =>
+  SHAPES.flatMap(([piiClass, pattern, valid]) =>
+    [...text.matchAll(pattern)].filter((match) => valid(match[0])).map((match) => ({ start: match.index, end: match.index + match[0].length, piiClass }))
+  );
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 // Dates of birth
@@ -187,7 +219,7 @@ function nameSpans(text: string): PiiSpan[] {
  * rule, applied to positions. Dropping the shorter of two would leave characters of one uncovered.
  */
 export function findPii(text: string, today: Date = new Date()): readonly PiiSpan[] {
-  const found = [...numberSpans(text), ...birthDateSpans(text, today), ...nameSpans(text)].sort((a, b) => a.start - b.start || b.end - a.end);
+  const found = [...numberSpans(text), ...identifierSpans(text), ...birthDateSpans(text, today), ...nameSpans(text)].sort((a, b) => a.start - b.start || b.end - a.end);
   const joined: PiiSpan[] = [];
   for (const span of found) {
     const previous = joined[joined.length - 1];

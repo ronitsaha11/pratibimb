@@ -72,6 +72,13 @@ export const CATEGORY_OF: Readonly<Record<PiiClass, string>> = {
   DOB: "date of birth",
   AADHAAR: "Aadhaar number",
   OTP: "one-time code",
+  PAN: "PAN",
+  GSTIN: "GSTIN",
+  IFSC: "bank branch code (IFSC)",
+  UPI: "UPI ID",
+  CARD: "payment card number",
+  VEHICLE: "vehicle registration number",
+  EMAIL: "email address",
   UNKNOWN: "stored value",
 };
 

@@ -210,12 +210,16 @@ describe("a generated corpus, with its denominators", () => {
     expect(hits).toBe(0);
   });
 
-  it("lookalikes: a checksum lets about one random 12-digit number in ten through, and no other length", () => {
+  it("lookalikes: a checksum lets about one random number in ten through, at the lengths that have one", () => {
     let twelve = 0;
     let others = 0;
     for (let i = 0; i < 1000; i += 1) if (classifyText(`Order ${2 + next(4)}${digits(11)}`, TODAY) !== "UNKNOWN") twelve += 1;
-    for (let i = 0; i < 1000; i += 1) if (classifyText(`Order ${1 + next(5)}${digits(pick([7, 8, 14, 15, 17]))}`, TODAY) !== "UNKNOWN") others += 1;
+    for (let i = 0; i < 1000; i += 1) if (classifyText(`Order ${1 + next(5)}${digits(pick([7, 8, 16]))}`, TODAY) !== "UNKNOWN") others += 1;
+    let sixteen = 0;
+    for (let i = 0; i < 1000; i += 1) if (classifyText(`Order 4${digits(15)}`, TODAY) !== "UNKNOWN") sixteen += 1;
     expect(others).toBe(0);
+    expect(sixteen).toBeGreaterThan(60);
+    expect(sixteen).toBeLessThan(140);
     expect(twelve).toBeGreaterThan(60);
     expect(twelve).toBeLessThan(140);
   });

@@ -7,9 +7,8 @@
  * written, a well-formed instance of this class?" — and nothing else: it does not decide policy, and
  * a `false` never means "safe to transmit", only "not an instance of this class".
  *
- * SCOPE, STATED RATHER THAN IMPLIED. The prototype scope is PHONE, AADHAAR, DOB, NAME and OTP. Luhn,
- * PAN, IFSC and GSTIN are named in the frozen union table and are **not implemented here**, because
- * no class in this scope needs them and unused validation surface is a liability, not a feature.
+ * SCOPE, STATED RATHER THAN IMPLIED. This file covers PHONE, AADHAAR, DOB, NAME and OTP. The other
+ * identifiers of the frozen union table are in `identifiers.ts`.
  *
  * NOTHING IN THIS FILE LOGS, THROWS WITH, OR RETURNS THE VALUE IT WAS GIVEN (INV-21).
  */

@@ -201,6 +201,24 @@ describe("the front", () => {
     expect(tripwire(JSON.stringify({ goal: text })).map((t) => t.class)).not.toContain("PHONE");
   });
 
+  it.each([
+    ["PAN", "PAN ABCPE1234F"],
+    ["EMAIL", "mail ramesh@example.in"],
+    ["CARD", "card 4000 0012 3400 0002"],
+  ])("sees a %s-shaped value", (cls, text) => {
+    expect(tripwire(JSON.stringify({ goal: text })).map((t) => t.class)).toContain(cls);
+  });
+
+  it("stays silent on an ordinary sanitized request", () => {
+    const body = {
+      goal: "Register with my email",
+      fields: [{ id: "#email", name: "Email", empty: false }],
+      buttons: [{ id: "#go", name: "Call ⟨redacted:PHONE⟩", enabled: true }],
+      references: [{ token: "<PII:EMAIL:1>", class: "EMAIL", hint: { len: 17, kind: "alphanumeric", field_role: "email" } }],
+    };
+    expect(tripwire(JSON.stringify(body))).toEqual([]);
+  });
+
   it.each(["2345 6789 0124", "2345-6789-0124", "234567890124"])("and an Aadhaar-shaped number written as %j", (text) => {
     expect(tripwire(`{"goal":"${text}"}`).map((t) => t.class)).toContain("AADHAAR");
   });

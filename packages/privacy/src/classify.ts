@@ -30,6 +30,7 @@ import {
   type FieldClass,
   type PiiClass,
 } from "./classes.js";
+import { isEmail, isGstin, isIfsc, isPan, isPaymentCard, isUpiId, isVehicleRegistration } from "./identifiers.js";
 import { isAadhaarNumber, isDateOfBirth, isDemoSafeName, isIndianMobile } from "./validators.js";
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -55,12 +56,14 @@ const AUTOCOMPLETE: Readonly<Record<string, FieldClass>> = {
   "bday-month": "DOB",
   "bday-year": "DOB",
   "one-time-code": "OTP",
+  email: "EMAIL",
+  "cc-number": "CARD",
+  "cc-csc": "CARD",
 };
 
 /** Autocomplete tokens that name something else. Their presence forbids a class guess. */
 const AUTOCOMPLETE_OTHER = new Set([
   "username",
-  "email",
   "current-password",
   "new-password",
   "given-name",
@@ -68,8 +71,8 @@ const AUTOCOMPLETE_OTHER = new Set([
   "organization",
 ]);
 
-const TYPE: Readonly<Record<string, FieldClass>> = { tel: "PHONE", date: "DOB" };
-const TYPE_OTHER = new Set(["password", "email", "hidden"]);
+const TYPE: Readonly<Record<string, FieldClass>> = { tel: "PHONE", date: "DOB", email: "EMAIL" };
+const TYPE_OTHER = new Set(["password", "hidden"]);
 
 /** Order does not matter: every matching class is collected, and more than one is a conflict. */
 const KEYWORDS: readonly (readonly [FieldClass, RegExp])[] = [
@@ -77,6 +80,14 @@ const KEYWORDS: readonly (readonly [FieldClass, RegExp])[] = [
   ["AADHAAR", /\b(aadhaa?r|uid(?:ai)?)\b/i],
   ["DOB", /\b(date of birth|dob|birth ?date)\b/i],
   ["PHONE", /\b(mobile|phone|telephone|contact number)\b/i],
+  ["EMAIL", /\be ?mail\b/i],
+  ["PAN", /\b(pan|permanent account number)\b/i],
+  ["GSTIN", /\b(gstin|gst (?:number|no|id))\b/i],
+  ["IFSC", /\bifsc\b/i],
+  ["UPI", /\b(upi(?! pin)|vpa)\b/i],
+  ["VEHICLE", /\b(vehicle (?:registration|number|no)|(?:number|licen[cs]e) plate)\b/i],
+  // "PAN card number" and "Aadhaar card number" are not payment cards.
+  ["CARD", /\b(?:credit|debit|payment|atm) card\b|(?<!\b(?:pan|aadhaa?r|ration|identity|id) )\bcard (?:number|no)\b|\b(?:cvv|cvc)\b/i],
   ["FREE_TEXT", /\b(feedback|comments?|remarks?|message|purpose|description)\b/i],
   ["NAME", /\bname\b/i],
 ];
@@ -101,9 +112,11 @@ const signalsFrom = (text: string | undefined): Set<FieldClass | "OTHER"> => {
 };
 
 /**
- * D1. Returns PHONE | NAME | DOB | AADHAAR | OTP | FREE_TEXT | UNKNOWN, and never guesses.
+ * D1. Returns a class, FREE_TEXT or UNKNOWN, and never guesses.
  *
- * Reconstructed from E2's classifier, rule for rule.
+ * Reconstructed from E2's classifier, rule for rule. The classes added since then use E2's rule with
+ * new vocabulary, and are NOT covered by E2's evidence. One consequence: a field that names two of them,
+ * such as "Email or mobile", is now UNKNOWN where it used to be PHONE.
  */
 export function classifyField(field: ObservedFieldShape): FieldClass {
   const signals = new Set<FieldClass | "OTHER">();
@@ -143,7 +156,14 @@ export function classifyValue(raw: string, today: Date = new Date()): PiiClass {
   const value = raw.trim();
   if (value === "") return "UNKNOWN";
   const matches: PiiClass[] = [];
+  if (isPaymentCard(value)) matches.push("CARD");
   if (isAadhaarNumber(value)) matches.push("AADHAAR");
+  if (isGstin(value)) matches.push("GSTIN");
+  if (isPan(value)) matches.push("PAN");
+  if (isUpiId(value)) matches.push("UPI");
+  if (isEmail(value)) matches.push("EMAIL");
+  if (isIfsc(value)) matches.push("IFSC");
+  if (isVehicleRegistration(value)) matches.push("VEHICLE");
   if (isIndianMobile(value)) matches.push("PHONE");
   if (isDateOfBirth(value, today)) matches.push("DOB");
   if (isDemoSafeName(value)) matches.push("NAME");

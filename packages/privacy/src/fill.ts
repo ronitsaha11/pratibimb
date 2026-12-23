@@ -21,7 +21,7 @@
  * VALUE-FREE. Everything read here is a field class, a reference token and its class: the same
  * descriptors `bind` decides on, in a realm that holds no values.
  */
-import { TIER_OF, type FieldClass, type PiiClass } from "./classes.js";
+import { TIER_OF, isCriticalField, type FieldClass, type PiiClass } from "./classes.js";
 import { type BindView } from "./bind.js";
 
 /**
@@ -37,7 +37,7 @@ export function fieldFit(accepts: FieldClass, piiClass: PiiClass): FieldFit {
   // A CRITICAL reference cannot exist — issuance refuses one — so this is defence in depth against a
   // vault that was populated some other way.
   if (TIER_OF[piiClass] === "CRITICAL") return "CRITICAL_NEVER_AGENT_TYPED";
-  if (accepts === "OTP") return "CRITICAL_FIELD";
+  if (isCriticalField(accepts)) return "CRITICAL_FIELD";
   if (accepts === "UNKNOWN" || accepts === "FREE_TEXT") return "AMBIGUOUS_FIELD";
   if (accepts !== piiClass) return "CLASS_MISMATCH";
   return "FITS";
@@ -47,7 +47,7 @@ export function fieldFit(accepts: FieldClass, piiClass: PiiClass): FieldFit {
 export type FillCause =
   /** The field is not in the view the binder will decide against. */
   | "UNKNOWN_TARGET"
-  /** The field takes a one-time code: never agent-typed. */
+  /** The field takes a one-time code or a payment card number: never agent-typed. */
   | "CRITICAL_FIELD"
   /** The client could not establish what the field accepts. */
   | "AMBIGUOUS_FIELD"
@@ -134,7 +134,7 @@ export function groundFill(
     }
     // A choice is refused for a field whose type the client could not establish: a person picking a
     // value does not tell the binder what the field accepts.
-    if (field.accepts === "OTP") {
+    if (isCriticalField(field.accepts)) {
       if (choice !== undefined) refuseChoice();
       else withheld.push({ target, cause: "CRITICAL_FIELD" });
       continue;

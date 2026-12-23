@@ -39,7 +39,7 @@ interface QuestionShape {
   readonly candidates: readonly { readonly candidateId: string; readonly sourceLabel: string }[];
 }
 
-const KIND_WORD: Readonly<Record<string, string>> = { PHONE: "number", NAME: "name", DOB: "date of birth", AADHAAR: "Aadhaar number" };
+const KIND_WORD: Readonly<Record<string, string>> = { PHONE: "number", NAME: "name", DOB: "date of birth", AADHAAR: "Aadhaar number", PAN: "PAN", GSTIN: "GSTIN", IFSC: "IFSC code", UPI: "UPI ID", VEHICLE: "vehicle number", EMAIL: "email address" };
 
 const isQuestion = (raw: unknown): raw is QuestionShape => {
   if (typeof raw !== "object" || raw === null) return false;

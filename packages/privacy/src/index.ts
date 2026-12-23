@@ -27,6 +27,7 @@ export {
   TIER_OF,
   TOKENISABLE_CLASSES,
   asPiiClass,
+  isCriticalField,
   isTokenisable,
   mostProtective,
   mostProtectiveOf,
@@ -59,6 +60,19 @@ export {
 export { OrdinalCounter, formatToken, isToken, parseToken, type ParsedToken } from "./tokens.js";
 
 export { classifyText, classMarker, findPii, scrubGoal, scrubText, type PiiSpan, type ScrubbedText } from "./embedded.js";
+
+export {
+  gstinCheckCharacter,
+  isEmail,
+  isGstin,
+  isIfsc,
+  isIfscShaped,
+  isPan,
+  isPaymentCard,
+  isUpiId,
+  isVehicleRegistration,
+  luhnValid,
+} from "./identifiers.js";
 
 export { fieldRoleOf, hintFor, type Hint, type HintKind } from "./hints.js";
 
