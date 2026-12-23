@@ -6,7 +6,7 @@ status: PROPOSED — direction decided by the co-owner slazyverse on 2026-12-23 
 owner: pratibimb-architect
 proposed_by: Phase 2 technical lead (slazyverse)
 created: 2026-12-23
-modified: 2026-12-23
+modified: 2026-12-24
 amends_on_approval: "docs/perception/visual-only-text-policy.md (its 'no OCR' rule, for the two uses in §2 only)"
 related_adr: ["ADR-0011", "ADR-0012", "ADR-0014", "ADR-0016", "ADR-0019"]
 related_invariants: ["INV-04", "INV-05", "INV-06", "INV-10", "INV-21", "INV-22", "INV-23", "INV-25"]
@@ -118,8 +118,16 @@ The literal check on model output (INV-10) keeps its present rule. Widening it i
 ## 4. Model
 
 Candidate: `PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx` @ `3fafbc3b5dcf93dd72add9f48368be8a3a2cd33b`,
-7.8 MB, card licence Apache-2.0. **Status UNKNOWN**: not downloaded, licence not read at the revision,
-no feasibility cell filled. It is adopted only through `agentos/workflows/model-adoption.md`.
+7.8 MB, card licence Apache-2.0. It is adopted only through `agentos/workflows/model-adoption.md`.
+
+**Update, 2026-12-24.** The route of §2.3 works in Chrome 159 (`P2-MS02c`, ACCEPT). The recogniser read
+177 of 180 card-style lines exactly at 14 px and above, with boxes given, and the limits of §2.6 recognised
+300 of 300 surviving values with 0.2% false accusations (`P2-MS02d`, ACCEPT). No browser cell is filled.
+
+**Added rule.** An extracted value must pass its class validator before it is stored, which refuses most
+misreadings, and the person confirms it before its first use, because the validator cannot catch them all:
+one misread PAN of four still passed as a PAN. ADR-0014 shows only a masked preview, which is not enough to
+spot a wrong character. **How the person checks the value is not decided here.**
 
 ## 5. Tests required
 

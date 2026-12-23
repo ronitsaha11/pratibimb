@@ -22,9 +22,11 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | **Seven D2 classes added:** PAN, GSTIN, IFSC, UPI, CARD, VEHICLE, EMAIL. CARD is CRITICAL: never tokenised, never filled. The IFSC bank and UPI handle tables are **not** from an official register | FACT (unit tests) | `packages/privacy/test/identifiers.test.ts` |
 | **The local vision planner runs:** Qwen3-VL-4B Q4_K_M, 4,715 MiB on an 8 GB GPU, 150/150 schema-valid, p95 449 ms. Ids must be drawn on the frame: 20/20 with, 12/20 without. The model server must never receive WebP: it leaves the frame on disk. B-03 is `OPEN`, not closed | FACT, measured | `artifacts/experiments/P2-MS02a-vision-planner-runtime/` |
 | **D3 candidate: MeridianPII Hindi v2**, 222/250 held-out names. **No candidate is enough alone** | FACT, measured on a small synthetic corpus, not in a browser | `artifacts/experiments/P2-MS02b-name-detection-models/` |
+| **Recognised text can reach the vault unseen** by the service worker, over the existing capability | FACT, measured in Chrome 159 with a throwaway extension | `artifacts/experiments/P2-MS02c-private-text-route/` |
+| **The recogniser reads card-style lines:** 177/180 exact with boxes given; ADR-0017's leak limits recognised 300/300 | FACT, measured, not in a browser | `artifacts/experiments/P2-MS02d-ocr-recogniser/` |
 
-**Next:** text areas, dropdowns and vault destruction on tab switch (#100, waiting for #95), then the remaining
-MS02 questions: the private route for recognised text, the verifier's memory, and recapture from the panel.
+**Next:** text areas, dropdowns and vault destruction on tab switch (#100, waiting for #95), then the last MS02
+questions: the verifier's memory (needs the TR-01 artifact) and recapture from the panel (needs a person).
 
 ---
 

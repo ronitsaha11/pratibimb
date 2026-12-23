@@ -49,6 +49,7 @@ pinned, licence-verified, or run.**
 | Role | Model @ revision | Licence, from the card at the revision | Result | Status |
 |---|---|---|---|---|
 | `ServerPlanner` | `Qwen/Qwen3-VL-4B-Instruct-GGUF` @ `1cd86afb`, Q4_K_M + Q8_0 projector, llama.cpp `b10956` CUDA | Apache-2.0 | **ACCEPT** as a runtime: 4,715 MiB, 150/150 valid, p95 449 ms ([P2-MS02a](../../artifacts/experiments/P2-MS02a-vision-planner-runtime/README.md)) | candidate; benchmark missing |
+| `OCRProvider` (recognition) | `PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx` @ `3fafbc3b` | Apache-2.0 | **ACCEPT** as a reader, boxes given: 177/180 exact, 42 MB, p95 51.6 ms ([P2-MS02d](../../artifacts/experiments/P2-MS02d-ocr-recogniser/README.md)) | candidate; four cells missing |
 | `PIIDetector` | `plingampally/meridianpii-hi-v2` @ `ac841197`, INT8 | CC BY 4.0, attribution | **CONDITIONAL**: 222/250 held-out names, 8/120 false alarms ([P2-MS02b](../../artifacts/experiments/P2-MS02b-name-detection-models/README.md)) | candidate; four cells and an ADR missing |
 | `PIIDetector` | `knowledgator/gliner-pii-edge-v1.0` @ `ac1f99e7`, UINT8 | Apache-2.0 | 150/250, no Hindi name found | not selected |
 | `PIIDetector` | `knowledgator/gliner-pii-small-v1.0` @ `d21aad5b`, UINT8 | Apache-2.0 | 134/250, no Hindi name found | not selected |
