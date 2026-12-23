@@ -186,6 +186,16 @@ describe("the page-value boundary", () => {
     });
   });
 
+  describe("a goal that repeats a value stored from this page", () => {
+    it("is refused in the core realm, and the goal never appears in the traffic", async () => {
+      const { core, ask, traffic } = boundaryPair();
+      const answer = await core.sanitize({ ...ask, goal: `Register ${PHONE} on this form` });
+      expect(answer).toEqual({ ok: false, refused: "VERIFY_VAULT_VALUE_IN_HANDOFF" });
+      expect(core.report.refusals).toEqual(["VERIFY_VAULT_VALUE_IN_HANDOFF"]);
+      expect(traffic()).not.toContain(PHONE);
+    });
+  });
+
   describe("what crosses", () => {
     it("carries no page value in any message, in either direction", async () => {
       const { core, ask, traffic } = boundaryPair();
