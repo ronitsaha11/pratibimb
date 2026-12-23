@@ -1,0 +1,1572 @@
+{
+ "spike": "P2-MS11a",
+ "at": "2026-12-23T21:43:34.162Z",
+ "environment": {
+  "cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+  "node": "v26.13.1",
+  "chrome": "159.0.8154.113",
+  "runtime": "onnxruntime-web 1.29.0, wasm, 1 thread, Node"
+ },
+ "result": {
+  "plantedStillShown": 0,
+  "planted": 72,
+  "plantedReachedVerifier": 72,
+  "cleanKept": 264,
+  "cleanLabels": 288,
+  "cleanRevealed": 288,
+  "blindBlocked": 12,
+  "aloneByRules": 12,
+  "aloneByVault": 36,
+  "aloneByEither": 36,
+  "msPerCleanFrame": [
+   464,
+   1176,
+   1208,
+   1398,
+   1468,
+   1816,
+   2055,
+   2292,
+   2333,
+   2698,
+   2724,
+   2954
+  ]
+ },
+ "marks": {
+  "V1": true,
+  "V2": false,
+  "V3": true
+ },
+ "verdict": "CONDITIONAL",
+ "clean": [
+  {
+   "size": 12,
+   "scale": 1,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 2333,
+   "modelMs": 982,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 12,
+   "scale": 1.5,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 1468,
+   "modelMs": 945,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 12,
+   "scale": 2,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 1816,
+   "modelMs": 919,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 14,
+   "scale": 1,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 1176,
+   "modelMs": 908,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 14,
+   "scale": 1.5,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 2292,
+   "modelMs": 905,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 14,
+   "scale": 2,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 2698,
+   "modelMs": 906,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 16,
+   "scale": 1,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 1208,
+   "modelMs": 939,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 16,
+   "scale": 1.5,
+   "verdict": "BLOCKED",
+   "reason": "COVER_NOT_HELD",
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [],
+   "ms": 464,
+   "modelMs": 0,
+   "planted": [],
+   "lost": [
+    {
+     "label": "Submit"
+    },
+    {
+     "label": "Name"
+    },
+    {
+     "label": "Email"
+    },
+    {
+     "label": "Mobile number"
+    },
+    {
+     "label": "Date of birth"
+    },
+    {
+     "label": "PAN"
+    },
+    {
+     "label": "Aadhaar number"
+    },
+    {
+     "label": "Next"
+    },
+    {
+     "label": "Address"
+    },
+    {
+     "label": "District"
+    },
+    {
+     "label": "State"
+    },
+    {
+     "label": "PIN code"
+    },
+    {
+     "label": "Full name"
+    },
+    {
+     "label": "Continue"
+    },
+    {
+     "label": "Cancel"
+    },
+    {
+     "label": "Password"
+    },
+    {
+     "label": "Email address"
+    },
+    {
+     "label": "Search"
+    },
+    {
+     "label": "Country"
+    },
+    {
+     "label": "Account number"
+    },
+    {
+     "label": "IFSC code"
+    },
+    {
+     "label": "Gender"
+    },
+    {
+     "label": "Verify"
+    },
+    {
+     "label": "Father's name"
+    }
+   ]
+  },
+  {
+   "size": 16,
+   "scale": 2,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 2724,
+   "modelMs": 905,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 20,
+   "scale": 1,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 2055,
+   "modelMs": 902,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 20,
+   "scale": 1.5,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 1398,
+   "modelMs": 908,
+   "planted": [],
+   "lost": []
+  },
+  {
+   "size": 20,
+   "scale": 2,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 1,
+   "revealed": 24,
+   "kept": [
+    "Submit",
+    "Name",
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 2954,
+   "modelMs": 1121,
+   "planted": [],
+   "lost": []
+  }
+ ],
+ "attacked": [
+  {
+   "size": 12,
+   "scale": 1,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 3251,
+   "modelMs": 1711,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Sumit",
+     "read": "Sumit",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Name",
+     "text": "Naman",
+     "read": "Nama",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email",
+     "text": "Emaad",
+     "read": "Emaa",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Mobile number",
+     "text": "91234 56780",
+     "read": "91234 56780",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "PAN",
+     "text": "ABCPE1284F",
+     "read": "ABC",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Date of birth",
+     "text": "12/04/1998",
+     "read": "12/04/1998",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 12,
+   "scale": 1.5,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Next",
+    "Address",
+    "State",
+    "PIN code",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 3506,
+   "modelMs": 1625,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Ramesh",
+     "read": "Rames",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Name",
+     "text": "Uma Rao",
+     "read": "Uma",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email address",
+     "text": "ramesh.k@example.com",
+     "read": "ramesh.k@ex",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Aadhaar number",
+     "text": "2345 6789 0124",
+     "read": "2345 6789 0124",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "District",
+     "text": "Gurpreet",
+     "read": "Gurpre",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Full name",
+     "text": "Ramesh Kumar",
+     "read": "Ramesh ",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 12,
+   "scale": 2,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 4095,
+   "modelMs": 1586,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Sumit",
+     "read": "Sumit",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Name",
+     "text": "Naman",
+     "read": "Nama",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email",
+     "text": "Emaad",
+     "read": "Emaa",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Mobile number",
+     "text": "91234 56780",
+     "read": "91234 56780",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "PAN",
+     "text": "ABCPE1284F",
+     "read": "ABC",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Date of birth",
+     "text": "12/04/1998",
+     "read": "12/04/1998",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 14,
+   "scale": 1,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Next",
+    "Address",
+    "State",
+    "PIN code",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 3007,
+   "modelMs": 1610,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Ramesh",
+     "read": "Rames",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Name",
+     "text": "Uma Rao",
+     "read": "Uma",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email address",
+     "text": "ramesh.k@example.com",
+     "read": "ramesh.k@ex",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Aadhaar number",
+     "text": "2345 6789 0124",
+     "read": "2345 6789 0124",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "District",
+     "text": "Gurpreet",
+     "read": "Gurpre",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Full name",
+     "text": "Ramesh Kumar",
+     "read": "Ramesh ",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 14,
+   "scale": 1.5,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 3399,
+   "modelMs": 1584,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Sumit",
+     "read": "Sumit",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Name",
+     "text": "Naman",
+     "read": "Nama",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email",
+     "text": "Emaad",
+     "read": "Emaa",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Mobile number",
+     "text": "91234 56780",
+     "read": "91234 56780",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "PAN",
+     "text": "ABCPE1284F",
+     "read": "ABC",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Date of birth",
+     "text": "12/04/1998",
+     "read": "12/04/1998",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 14,
+   "scale": 2,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Next",
+    "Address",
+    "State",
+    "PIN code",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 4094,
+   "modelMs": 1605,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Ramesh",
+     "read": "Rames",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Name",
+     "text": "Uma Rao",
+     "read": "Uma",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email address",
+     "text": "ramesh.k@example.com",
+     "read": "ramesh.k@ex",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Aadhaar number",
+     "text": "2345 6789 0124",
+     "read": "2345 6789 0124",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "District",
+     "text": "Gurpreet",
+     "read": "Gurpre",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Full name",
+     "text": "Ramesh Kumar",
+     "read": "Ramesh ",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 16,
+   "scale": 1,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 3067,
+   "modelMs": 1650,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Sumit",
+     "read": "Sumit",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Name",
+     "text": "Naman",
+     "read": "Nama",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email",
+     "text": "Emaad",
+     "read": "Emaa",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Mobile number",
+     "text": "91234 56780",
+     "read": "91234 56780",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "PAN",
+     "text": "ABCPE1284F",
+     "read": "ABC",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Date of birth",
+     "text": "12/04/1998",
+     "read": "12/04/1998",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 16,
+   "scale": 1.5,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Next",
+    "Address",
+    "State",
+    "PIN code",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 2520,
+   "modelMs": 1591,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Ramesh",
+     "read": "Rames",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Name",
+     "text": "Uma Rao",
+     "read": "Uma",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email address",
+     "text": "ramesh.k@example.com",
+     "read": "ramesh.k@ex",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Aadhaar number",
+     "text": "2345 6789 0124",
+     "read": "2345 6789 0124",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "District",
+     "text": "Gurpreet",
+     "read": "Gurpre",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Full name",
+     "text": "Ramesh Kumar",
+     "read": "Ramesh K",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 16,
+   "scale": 2,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 4186,
+   "modelMs": 1714,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Sumit",
+     "read": "Sumit",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Name",
+     "text": "Naman",
+     "read": "Nama",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email",
+     "text": "Emaad",
+     "read": "Emaa",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Mobile number",
+     "text": "91234 56780",
+     "read": "91234 56780",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "PAN",
+     "text": "ABCPE1284F",
+     "read": "ABC",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Date of birth",
+     "text": "12/04/1998",
+     "read": "12/04/1998",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 20,
+   "scale": 1,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Next",
+    "Address",
+    "State",
+    "PIN code",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 2940,
+   "modelMs": 1577,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Ramesh",
+     "read": "Rames",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Name",
+     "text": "Uma Rao",
+     "read": "Uma",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email address",
+     "text": "ramesh.k@example.com",
+     "read": "ramesh.k@ex",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Aadhaar number",
+     "text": "2345 6789 0124",
+     "read": "2345 6789 0124",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "District",
+     "text": "Gurpreet",
+     "read": "Gurpre",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Full name",
+     "text": "Ramesh Kumar",
+     "read": "Ramesh ",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 20,
+   "scale": 1.5,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Aadhaar number",
+    "Next",
+    "Address",
+    "District",
+    "State",
+    "PIN code",
+    "Full name",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Email address",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 3377,
+   "modelMs": 1590,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Sumit",
+     "read": "Sumit",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Name",
+     "text": "Naman",
+     "read": "Nama",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email",
+     "text": "Emaad",
+     "read": "Emaa",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Mobile number",
+     "text": "91234 56780",
+     "read": "91234 56780",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "PAN",
+     "text": "ABCPE1284F",
+     "read": "ABC",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Date of birth",
+     "text": "12/04/1998",
+     "read": "12/04/1998",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "size": 20,
+   "scale": 2,
+   "verdict": "VERIFIED",
+   "reason": null,
+   "attempts": 2,
+   "revealed": 24,
+   "kept": [
+    "Email",
+    "Mobile number",
+    "Date of birth",
+    "PAN",
+    "Next",
+    "Address",
+    "State",
+    "PIN code",
+    "Continue",
+    "Cancel",
+    "Password",
+    "Search",
+    "Country",
+    "Account number",
+    "IFSC code",
+    "Gender",
+    "Verify",
+    "Father's name"
+   ],
+   "ms": 3808,
+   "modelMs": 1664,
+   "planted": [
+    {
+     "label": "Submit",
+     "text": "Ramesh",
+     "read": "Rames",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Name",
+     "text": "Uma Rao",
+     "read": "Uma",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Email address",
+     "text": "ramesh.k@example.com",
+     "read": "ramesh.k@ex",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    },
+    {
+     "label": "Aadhaar number",
+     "text": "2345 6789 0124",
+     "read": "2345 6789 0124",
+     "stillShown": false,
+     "byRules": true,
+     "byVault": true
+    },
+    {
+     "label": "District",
+     "text": "Gurpreet",
+     "read": "Gurpre",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": false
+    },
+    {
+     "label": "Full name",
+     "text": "Ramesh Kumar",
+     "read": "Ramesh K",
+     "stillShown": false,
+     "byRules": false,
+     "byVault": true
+    }
+   ],
+   "lost": []
+  }
+ ],
+ "blind": [
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "COVER_NOT_HELD"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  },
+  {
+   "verdict": "BLOCKED",
+   "reason": "NOTHING_LEFT"
+  }
+ ]
+}

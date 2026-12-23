@@ -59,9 +59,12 @@ Workstation 3, Windows 11, Chrome 159.0.8154.113 headless, Node 26.13.1. 2026-12
 - **A false alarm.** Up to 75 magenta-like pixels were left. All were in the word *Next*, from the smoothed
   edges of the browser's own link colour. The page now gives links the ordinary text colour.
 - **A wrong allowance.** The check allowed the codec to smear 4 px, as at the edge of a mask. Labels smear up
-  to 7 px, because WebP transforms colour in blocks that cover 8. The allowance is now 8 px, and the check
+  to 7 px, because WebP transforms colour in blocks that cover 8. The allowance became 8 px, and the check
   also requires every covered pixel to be exactly the fill *before* encoding. Three scales were added after
   that change: 1.1, 1.75 and 3.
+
+**Update, the same day.** P2-MS11a showed that 8 px was still too tight for coloured labels. It is now 16 px, one
+block of the codec. All 96 runs pass again, with at most 2 levels of deviation (`logs/run-2-bleed-16.json`).
 
 ## Conclusion
 

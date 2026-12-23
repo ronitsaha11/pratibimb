@@ -16,7 +16,8 @@ const LABELS = ["Submit", "Name", "Email", "Mobile number", "Date of birth", "PA
 const PLANT = [[["Submit", "Sumit"], ["Name", "Naman"], ["Email", "Emaad"], ["Mobile number", "91234 56780"], ["PAN", "ABCPE1284F"], ["Date of birth", "12/04/1998"]], [["Submit", "Ramesh"], ["Name", "Uma Rao"], ["Email address", "ramesh.k@example.com"], ["Aadhaar number", "2345 6789 0124"], ["District", "Gurpreet"], ["Full name", "Ramesh Kumar"]]];
 const HELD = [["NAME", "Ramesh Kumar"], ["PHONE", "9123456780"], ["PAN", "ABCPE1284F"], ["DOB", "12/04/1998"], ["EMAIL", "ramesh.k@example.com"], ["AADHAAR", "234567890124"]];
 const FONTS = ["Arial", "Times New Roman", "Verdana", "Segoe UI"]; const INKS = [["#111", "#fff"], ["#fff", "#1456c4"], ["#333", "#eef2f7"]];
-const frames = []; for (const size of [12, 14, 16, 20]) for (const scale of [1, 1.5, 2]) frames.push({ size, scale, n: frames.length });
+const FRESH = process.argv[2] === "run-2-fresh"; if (FRESH) INKS.splice(0, 3, ["#fff", "#c00000"], ["#000", "#ffd400"], ["#fff", "#0a7a3c"]);
+const frames = []; for (const size of FRESH ? [13, 15, 18, 22] : [12, 14, 16, 20]) for (const scale of FRESH ? [1.25, 1.75, 2.5] : [1, 1.5, 2]) frames.push({ size, scale, n: frames.length });
 
 const yml = readFileSync(join(MODEL, "inference.yml"), "utf8"); const unquote = (s) => (s.startsWith("'") ? s.slice(1, -1).replaceAll("''", "'") : s.startsWith('"') ? JSON.parse(s) : s);
 const chars = ["", ...yml.slice(yml.indexOf("character_dict:")).split("\n").slice(1).filter((l) => /^\s*- /.test(l)).map((l) => unquote(l.replace(/^\s*- /, "").replace(/\r$/, ""))), " "];
