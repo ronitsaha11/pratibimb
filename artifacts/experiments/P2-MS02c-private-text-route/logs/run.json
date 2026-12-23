@@ -1,0 +1,99 @@
+{
+ "spike": "P2-MS02c",
+ "at": "2026-12-23T21:05:06.988Z",
+ "environment": {
+  "chrome": "Chrome/159.0.8154.113",
+  "headless": true,
+  "node": "v26.13.1"
+ },
+ "stores": {
+  "n": 20,
+  "allThree": 20,
+  "vaultSizeAfter": 60,
+  "valuesHeld": 3
+ },
+ "found": {
+  "serviceWorker": {
+   "characters": 9737,
+   "values": 0
+  },
+  "extensionPage": {
+   "characters": 6973,
+   "values": 0
+  },
+  "webPage": {
+   "characters": 570,
+   "values": 0
+  },
+  "storage": {
+   "characters": 7,
+   "values": 0
+  },
+  "console": {
+   "characters": 0,
+   "values": 0
+  }
+ },
+ "control": {
+  "serviceWorker": 3,
+  "extensionPage": 3
+ },
+ "misuse": {
+  "the same nonce twice": {
+   "before": 63,
+   "after": 63,
+   "refused": "UNKNOWN_OR_CONSUMED_NONCE",
+   "nothingStored": true
+  },
+  "expired nonce": {
+   "before": 63,
+   "after": 63,
+   "refused": "NONCE_EXPIRED",
+   "nothingStored": true
+  },
+  "wrong field name": {
+   "before": 63,
+   "after": 63,
+   "refused": "TARGET_MISMATCH",
+   "nothingStored": true
+  },
+  "delivered to another tab": {
+   "before": 63,
+   "after": 63,
+   "refused": "SENDER_DOCUMENT_MISMATCH",
+   "nothingStored": true
+  },
+  "delivered to a frame": {
+   "before": 63,
+   "after": 63,
+   "refused": "SENDER_DOCUMENT_MISMATCH",
+   "nothingStored": true
+  },
+  "page reloaded in between": {
+   "before": 0,
+   "after": 0,
+   "refused": "SENDER_DOCUMENT_MISMATCH",
+   "nothingStored": true
+  },
+  "cancelled in between": {
+   "before": 0,
+   "after": 0,
+   "refused": "UNKNOWN_OR_CONSUMED_NONCE",
+   "nothingStored": true
+  }
+ },
+ "counterSees": 3,
+ "latencyMs": {
+  "n": 20,
+  "p50": 0.9,
+  "p95": 1.1,
+  "note": "from delivery to the vault's answer, driven over CDP"
+ },
+ "marks": {
+  "R1": true,
+  "R2": true,
+  "R3": true,
+  "R4": true,
+  "R5": true
+ }
+}

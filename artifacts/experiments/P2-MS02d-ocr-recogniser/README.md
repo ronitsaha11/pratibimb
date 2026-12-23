@@ -1,7 +1,8 @@
 ---
 id: P2-MS02d
 title: "Does the pinned recogniser read identity-card text well enough, and do ADR-0017's leak limits hold on what it reads?"
-status: PRE-REGISTERED
+status: recorded
+verdict: ACCEPT
 date: 2026-12-24
 related_adr: ["ADR-0017 §2.6 and §4"]
 ---
@@ -51,3 +52,54 @@ matching, because the limits tolerate one wrong character.
 ## Expected result
 
 CONDITIONAL. O4 is the least certain.
+
+## Environment
+
+Workstation 3: AMD Ryzen 7 7700X, Windows 11, Node 26.13.1, ONNX Runtime Web 1.29.0 (WASM, one thread),
+Chrome 159 for rendering. 2026-12-24. The registered text is commit `99b0305`.
+
+## Actual result — measured
+
+| # | Mark | Result | |
+|---|---|---|---|
+| O1 | loads and runs | 293 ms to load | met |
+| O2 | exact reading at 14 px and above ≥ 95% | **177 of 180 (98.3%)** | met |
+| O3 | survivors recognised at 14 px and above ≥ 99% | **180 of 180** | met |
+| O4 | survivors recognised at 10 and 12 px ≥ 95% | **120 of 120** | met |
+| O5 | false accusations ≤ 1% | 3 of 1,479 (0.2%), all names | met |
+| O6 | p95 ≤ 150 ms per line | p50 38.1, **p95 51.6 ms** | met |
+
+Exact reading by size: 57, 59, 58, 60 and 59 of 60 at 10, 12, 14, 18 and 24 px. By kind, at 14 px and above:
+phone, date and name 36 of 36; Aadhaar 35; PAN 34. The registered expectation was CONDITIONAL, and O4 did
+better than expected.
+
+## Conclusion
+
+**ACCEPT, by the registered rule.** The recogniser reads card-style lines well when their boxes are known,
+and the starting limits of ADR-0017 §2.6 recognised every surviving value, including those it misread.
+
+**PAN is the weakest kind to read exactly,** because letters and digits look alike. Of the four misread PANs
+in the whole set, `isPan` refuses three, which put a digit where a letter belongs. The fourth read *F* as *E*
+and passes: a PAN has no public checksum, so a letter mistaken for another letter is not noticed. The person
+must therefore be able to confirm an extracted value before it is used.
+
+## Exploratory, after the result was seen
+
+**Memory.** The recogniser's WASM memory is **42 MB** at its peak, flat over 300 further runs. The 1,254 MB
+that `run.json` records is the whole Node process holding rendered images, not the model.
+
+## Limits
+
+- **Boxes were given.** The detector's own misses are not in these numbers. This is reading at its best.
+- Rendered text on plain or patterned paper. No photographs, blur, glare, shadow, rotation or real cards.
+- English letters and digits only. Four fonts.
+- Node, not a browser. **No feasibility cell is filled, and the model is not adopted.**
+- The false accusations come from short names found inside longer ones, such as *Kaur* in *Omkar*.
+
+## Reproducibility
+
+```
+python -I scripts/models/fetch-pinned.py artifacts/experiments/P2-MS02b-name-detection-models/harness/pins.json
+node artifacts/experiments/P2-MS02d-ocr-recogniser/harness/run.mjs             # about 80 seconds
+node artifacts/experiments/P2-MS02d-ocr-recogniser/harness/explore-memory.mjs
+```

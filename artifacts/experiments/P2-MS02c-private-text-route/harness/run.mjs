@@ -41,30 +41,36 @@ try {
   const tabs = await call("tabs()"); const A = tabs.find((t) => t.url === `${origin}/a`).id; const B = tabs.find((t) => t.url === `${origin}/b`).id;
   const frame = (await call(`frames(${A})`)).find((f) => f !== 0); const binding = async (frameId = 0) => ({ tabId: A, frameId, documentId: await call(`documentOf(${A},${frameId})`) });
   const arm = async (ttl = 5000) => (await call(`arm(${JSON.stringify(await binding())},${ttl})`)).nonce;
-  const total = async () => { const n = []; for (const [t, f] of [[A, 0], [A, frame], [B, 0]]) n.push((await call(`check(${t},${f})`)).size); return n.reduce((a, b) => a + b, 0); };
+  // Every frame of both tabs, looked up each time: a reload gives an embedded frame a new id. A vault that
+  // cannot be read is an error, never a zero.
+  const total = async () => { let n = 0; for (const t of [A, B]) for (const f of await call(`frames(${t})`)) { const r = await call(`check(${t},${f})`); if (typeof r?.size !== "number") throw new Error(`no vault size for tab ${t} frame ${f}`); n += r.size; } return n; };
   const reloadA = async () => { await send("Page.reload", {}, pageA); await pause(1200); };
 
   const stores = []; const times = [];
   for (let i = 0; i < 20; i += 1) { const nonce = await arm(); const t = performance.now(); const r = await call(`deliver(${A},0,${JSON.stringify(nonce)})`); times.push(performance.now() - t); stores.push({ stored: r.stored, refs: r.refs?.every((x) => /^<PII:[A-Z]+:\d+>$/.test(x.ref)) ?? false, clean: leaks(JSON.stringify(r)) === 0 }); }
   const held = await call(`check(${A})`);
   const misuse = {};
-  const expectNothing = async (name, run) => { const before = await total(); const reply = await run(); const after = await total(); misuse[name] = { before, after, refused: reply?.refused ?? reply?.error ?? null, nothingStored: after <= before }; };
-  await expectNothing("the same nonce twice", async () => { const n = await arm(); await call(`deliver(${A},0,${JSON.stringify(n)})`); const mid = await total(); const r = await call(`deliver(${A},0,${JSON.stringify(n)})`); misuse.reuseSecondDelta = (await total()) - mid; return r; });
-  misuse["the same nonce twice"].nothingStored = misuse.reuseSecondDelta === 0; delete misuse.reuseSecondDelta;
-  await expectNothing("expired nonce", async () => { const n = await arm(1); await pause(30); return call(`deliver(${A},0,${JSON.stringify(n)})`); });
-  await expectNothing("wrong field name", async () => call(`deliver(${A},0,${JSON.stringify(await arm())},"@other")`));
-  await expectNothing("delivered to another tab", async () => call(`deliver(${B},0,${JSON.stringify(await arm())})`));
-  await expectNothing("delivered to a frame", async () => call(`deliver(${A},${frame},${JSON.stringify(await arm())})`));
-  await expectNothing("page reloaded in between", async () => { const n = await arm(); await reloadA(); return call(`deliver(${A},0,${JSON.stringify(n)})`); });
-  await expectNothing("cancelled in between", async () => { const n = await arm(); await call("cancel()"); return call(`deliver(${A},0,${JSON.stringify(n)})`); });
+  // `prepare` ends just before the delivery under test. The count is taken THERE, so a reload, which empties
+  // a vault, cannot hide something stored after it.
+  const expectNothing = async (name, prepare, deliver) => { const x = await prepare(); const before = await total(); const reply = await deliver(x); const after = await total(); misuse[name] = { before, after, refused: reply?.refused ?? reply?.error ?? null, nothingStored: after === before }; };
+  const to = (tab, f, n, field) => call(`deliver(${tab},${f},${JSON.stringify(n)}${field ? `,${JSON.stringify(field)}` : ""})`);
+  await expectNothing("the same nonce twice", async () => { const n = await arm(); await to(A, 0, n); return n; }, (n) => to(A, 0, n));
+  await expectNothing("expired nonce", async () => { const n = await arm(1); await pause(30); return n; }, (n) => to(A, 0, n));
+  await expectNothing("wrong field name", () => arm(), (n) => to(A, 0, n, "@other"));
+  await expectNothing("delivered to another tab", () => arm(), (n) => to(B, 0, n));
+  await expectNothing("delivered to a frame", () => arm(), (n) => to(A, frame, n));
+  await expectNothing("page reloaded in between", async () => { const n = await arm(); await reloadA(); return n; }, (n) => to(A, 0, n));
+  await expectNothing("cancelled in between", async () => { const n = await arm(); await call("cancel()"); return n; }, (n) => to(A, 0, n));
+  // The counter itself must notice a store, or "nothing stored" means nothing.
+  const counterBefore = await total(); await to(A, 0, await arm()); const counterSees = (await total()) - counterBefore;
 
   const recordings = { serviceWorker: await call("seen()"), extensionPage: await evaluate(panel, "seen()"), webPage: await evaluate(pageA, "JSON.stringify([got, document.documentElement.outerHTML, Object.keys(window).length])"), storage: await call("storage()"), console: consoleLines.join("\n") };
   const found = Object.fromEntries(Object.entries(recordings).map(([k, v]) => [k, { characters: v.length, values: leaks(v) }]));
   await call("leak()"); await pause(500);
   const control = { serviceWorker: leaks(await call("seen()")), extensionPage: leaks(await evaluate(panel, "seen()")) };
   times.sort((a, b) => a - b); const p95 = +times[Math.ceil(times.length * 0.95) - 1].toFixed(1);
-  const record = { spike: "P2-MS02c", at: new Date().toISOString(), environment: { chrome: version, headless: true, node: process.version }, stores: { n: stores.length, allThree: stores.filter((s) => s.stored === 3 && s.refs && s.clean).length, vaultSizeAfter: held.size, valuesHeld: held.held }, found, control, misuse, latencyMs: { n: times.length, p50: +times[9].toFixed(1), p95, note: "from delivery to the vault's answer, driven over CDP" },
-    marks: { R1: Object.values(found).every((f) => f.values === 0), R2: control.serviceWorker === 3 && control.extensionPage === 3, R3: stores.every((s) => s.stored === 3 && s.refs && s.clean) && held.size === 60 && held.held === 3, R4: Object.values(misuse).length === 7 && Object.values(misuse).every((m) => m.nothingStored), R5: p95 <= 50 } };
+  const record = { spike: "P2-MS02c", at: new Date().toISOString(), environment: { chrome: version, headless: true, node: process.version }, stores: { n: stores.length, allThree: stores.filter((s) => s.stored === 3 && s.refs && s.clean).length, vaultSizeAfter: held.size, valuesHeld: held.held }, found, control, misuse, counterSees, latencyMs: { n: times.length, p50: +times[9].toFixed(1), p95, note: "from delivery to the vault's answer, driven over CDP" },
+    marks: { R1: Object.values(found).every((f) => f.values === 0), R2: control.serviceWorker === 3 && control.extensionPage === 3, R3: stores.every((s) => s.stored === 3 && s.refs && s.clean) && held.size === 60 && held.held === 3, R4: counterSees === 3 && Object.values(misuse).length === 7 && Object.values(misuse).every((m) => m.nothingStored), R5: p95 <= 50 } };
   writeFileSync(join(HERE, "../logs/run.json"), JSON.stringify(record, null, 1) + "\n"); console.log(JSON.stringify(record, null, 1));
   await send("Browser.close").catch(() => 0);
 } catch (error) { console.log("FAILED", error.message); process.exitCode = 1; chrome.kill(); }
