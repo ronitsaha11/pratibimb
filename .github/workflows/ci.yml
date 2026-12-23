@@ -230,6 +230,20 @@ jobs:
       - name: QG-02 (${{ matrix.browser }})
         run: node tests/browser/qg02/run-qg02.mjs --browser=${{ matrix.browser }}
 
+      # ADR-0023 / B-02: does anything leave the extension that was not verified? The product's own
+      # verifier and sender run in a throwaway extension, so no model and no product build are needed.
+      - name: Egress interception (Invariant E, mechanism 2)
+        if: matrix.browser == 'chromium'
+        run: node tests/browser/egress/run-egress-watch.mjs --out=egress-watch.json
+
+      - name: Upload egress evidence
+        if: always() && matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: egress-watch
+          path: egress-watch.json
+          if-no-files-found: ignore
+
       - name: Upload gate evidence
         if: always()
         uses: actions/upload-artifact@v4
