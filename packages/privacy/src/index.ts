@@ -235,7 +235,7 @@ export {
  * ADR-0019 — mask by default: the fixed word list, and the plan that says which words' own rectangles
  * may be revealed. Everything else in the frame stays covered.
  */
-export { isRevealWord, revealWordFor, type RevealWord } from "./revealWords.js";
+export { isActionWord, isRevealWord, revealWordFor, type ActionWord, type RevealWord } from "./revealWords.js";
 export {
   planReveals,
   type FrameReading,
@@ -310,3 +310,20 @@ export {
   type VisualMaskReason,
   type VisualMaskV12,
 } from "./manifestV12.js";
+
+/** ADR-0019 §4 — the manifest v1.3: v1.2 plus what describes a frame covered by default. */
+export {
+  MANIFEST_VERSION_V13,
+  MAX_SHOWN_LABELS,
+  MAX_VISUAL_TARGETS,
+  buildManifestV13,
+  parseManifest,
+  parseManifestV13,
+  withoutFrame,
+  type BuildManifestV13Outcome,
+  type Manifest,
+  type ManifestParseV13,
+  type ManifestV13,
+  type RevealV13,
+  type VisualTargetV13,
+} from "./manifestV13.js";

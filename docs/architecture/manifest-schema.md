@@ -1,4 +1,4 @@
-# Redaction Manifest Contract — v1.1, amended to v1.2
+# Redaction Manifest Contract — v1.1, amended to v1.2 and v1.3
 
 > **FROZEN.** Source: dossier v4.0 section 9. **Amended to v1.2 by the owner's M12 decision on
 > ADR-0012 §6** (see "Schema v1.2" below). The v1.1 text is kept as the base it amends.
@@ -74,6 +74,24 @@ the QG-04 body:
   - the body layout is ADR-0012 §4, in `packages/egress/src/handoffContract.ts`.
 - **Rule 2 above still describes the target.** No server exists yet (ADR-0012 B4), so until it does the
   client's parser is the reference implementation.
+
+---
+
+## Schema v1.3 — a frame covered by default (ADR-0019 §4, ADR-0020 §2.3)
+
+v1.3 is v1.2 plus exactly three additions. It is used **only with a frame**; a structure-only body stays v1.2.
+
+| field | v1.3 |
+|---|---|
+| `manifest_version` | `"1.3"` |
+| `capture.mask_policy` | `"default_masked"`: every pixel is covered except `reveals[]` |
+| `reveals[]` | `{ "label": <an entry of the fixed word list>, "bbox": [x, y, w, h] (CSS px) }`. At least one |
+| `visual_targets[]` | `{ "id": "v1"…, "kind": "visual_text", "label": <an entry of the action word list>, "bbox" }`. Empty until ADR-0020 is built |
+| `verified` | always `true`: a frame the read-back verifier (ADR-0024) did not pass has no v1.3 manifest |
+
+- **No label can carry page text.** It is compared with the list, spelled as the list spells it, on both sides.
+- Everything else is parsed by the v1.2 parser itself.
+- **The implementation:** `packages/privacy/src/manifestV13.ts`. **Nothing sends one:** egress refuses the frame.
 
 ---
 

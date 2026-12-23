@@ -8,11 +8,15 @@
  * WHAT MAY BE ADDED: ordinary form vocabulary. Never a person, a place, an organisation, or a word
  * that is also a common name. "Grant", "Mark" and "Will" are deliberately absent.
  */
-const WORDS = [
-  // Actions
+/** What a control does. A visual target may carry one of these, and nothing else (ADR-0020 §2.2). */
+const ACTIONS = [
   "Submit", "Next", "Continue", "Back", "Previous", "Cancel", "Close", "Save", "Edit", "Search", "Clear", "Reset",
   "Apply", "Confirm", "Proceed", "Upload", "Download", "Print", "Login", "Log in", "Sign in", "Log out", "Sign out",
   "Register", "Verify", "Send OTP", "Resend OTP", "Pay now", "Yes", "No", "OK", "Select", "Help", "Menu", "Home",
+] as const;
+
+const WORDS = [
+  ...ACTIONS,
   // Field labels
   "Name", "Full name", "First name", "Middle name", "Last name", "Father's name", "Mother's name",
   "Mobile", "Mobile number", "Phone", "Phone number", "Email", "Email address", "Date of birth", "Age", "Gender",
@@ -36,6 +40,10 @@ export function revealWordFor(text: string): RevealWord | null {
   const key = text.replace(/[ \t\r\n\u00a0]+/g, " ").trim().replace(/ ?[:*]+$/, "").toLowerCase();
   return BY_KEY.get(key) ?? null;
 }
+
+export type ActionWord = (typeof ACTIONS)[number];
+/** `true` when `word` names an action, spelled as the list spells it. */
+export const isActionWord = (word: unknown): word is ActionWord => (ACTIONS as readonly unknown[]).includes(word);
 
 /** `true` when `word` is an entry, spelled as the list spells it. */
 export const isRevealWord = (word: unknown): word is RevealWord => typeof word === "string" && BY_KEY.get(word.toLowerCase()) === word;
