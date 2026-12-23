@@ -6,7 +6,7 @@ status: PROPOSED — approved by the merge of the pull request that adds it
 owner: privacy-security-engineer
 proposed_by: Phase 2 technical lead (slazyverse)
 created: 2026-12-23
-modified: 2026-12-23
+modified: 2026-12-24
 amends_on_approval: "docs/architecture/manifest-schema.md (v1.2 → v1.3, §4; applied with the code that emits it)"
 related_adr: ["ADR-0011", "ADR-0012", "ADR-0017", "ADR-0020"]
 related_invariants: ["INV-01 to INV-03", "INV-21", "INV-22", "INV-23", "INV-24"]
@@ -53,12 +53,22 @@ glyphs that differ from the text, and only the re-read of the encoded pixels can
 **Until D3 is adopted**, condition 2 is replaced by exact membership of a fixed word list in source
 (*Submit*, *Next*, *Mobile number*, …).
 
+**Update, 2026-12-24 (P2-MS03a).** The rules are built in `packages/privacy/src/defaultMask.ts` and are not
+wired to anything. Three points were settled while building them:
+
+- **The page is read twice,** before and after the capture. The structural signal does not see a style sheet
+  change or an animation, so condition 4 also needs both readings to agree on every position.
+- **Some paint has no position a script can ask for,** such as a positioned `::after` or a `drop-shadow`. One
+  such thing on a page keeps the whole frame covered.
+- **Placeholders stay covered.** They are not text nodes, so condition 1 cannot hold for them.
+
 ### 2.2 By content
 
 | Content | Treatment |
 |---|---|
 | Field values, selected options, text areas | always masked |
-| Labels, headings, buttons, placeholders | revealed only under §2.1 |
+| Labels, headings, buttons | revealed only under §2.1 |
+| Placeholders | masked (§2.1, update) |
 | `canvas`, `img`, `video`, `svg`, backgrounds, `object`/`embed` | masked |
 | Shadow DOM, cross-origin frames | masked |
 | Faces | masked, and detected separately so that a miss is measurable |
