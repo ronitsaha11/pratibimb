@@ -221,6 +221,13 @@ export function createRemotePrivacyBoundary(deps: RemoteBoundaryDeps): RemotePri
         fields: new Map(classified.view.fields),
       };
 
+      // The person's goal is asked about as they typed it, BEFORE it is scrubbed: one that repeats a value
+      // read from this page stops the task. See `sanitize()`, which holds the same rule.
+      if ((await askVault([ask.goal]))[0]!.held) {
+        report.refusals.push("VERIFY_VAULT_VALUE_IN_HANDOFF");
+        return { ok: false, refused: "VERIFY_VAULT_VALUE_IN_HANDOFF" };
+      }
+
       const visual = deps.visual?.() ?? null;
       // Assemble here, verify here. `buildHandoffDraft` marks the draft in this realm, so the
       // verifier's provenance check is about something that actually happened on this side.

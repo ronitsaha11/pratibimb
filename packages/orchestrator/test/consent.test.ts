@@ -226,6 +226,17 @@ describe("what consent cannot do", () => {
     expect(anyValueIn({ handoff: seen[0]!.handoff, fill: [...seen[0]!.fill.fillable], goal: seen[0]!.goal })).toBe(false);
   });
 
+  it("the reasoner never receives a number the person typed into the goal", async () => {
+    const seen: ReasonerRequest[] = [];
+    const inner = deterministicReasoner();
+    const watching: ReasonerClient = { ...inner, propose: (r) => (seen.push(r), inner.propose(r)) };
+    const page = new SimulatedPage({});
+    await runTask(portsFor(page, { reasoner: watching, consent: person(allowOnce()) }), { ...RUN_OPTIONS, goal: `${GOAL} Call +91 90000 00077.` });
+    expect(seen).toHaveLength(1);
+    expect(JSON.stringify({ goal: seen[0]!.goal, handoff: seen[0]!.handoff }).includes("00077")).toBe(false);
+    expect(seen[0]!.goal).toContain("Submit my application");
+  });
+
   it("leaves no value in the run's record outside the two page readings", async () => {
     const { record } = await run({ consent: person(allowOnce()) });
     const { initialObservation: _i, observation: _o, ...crossing } = record;

@@ -58,6 +58,8 @@ export {
 
 export { OrdinalCounter, formatToken, isToken, parseToken, type ParsedToken } from "./tokens.js";
 
+export { classifyText, classMarker, findPii, scrubGoal, scrubText, type PiiSpan, type ScrubbedText } from "./embedded.js";
+
 export { fieldRoleOf, hintFor, type Hint, type HintKind } from "./hints.js";
 
 export { containsSecret, digitFold, textFold } from "./normalise.js";

@@ -7,18 +7,21 @@
 
 ## Phase 2 track — baseline records (2026-12-23)
 
-Runs beside Phase 1 and changes nothing in it. Phase 1 acceptance and pull request #95 are unaffected.
+Runs beside Phase 1. The records change nothing in it. **The embedded-value fix does change the shared text
+path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance names.
 
 | Claim | Label | Evidence |
 |---|---|---|
-| Eight Phase 2 records are written, ADR-0016 to ADR-0023. **In force from their merge. Nothing is implemented** | FACT | `docs/adr/README.md` |
+| Eight Phase 2 records are written, ADR-0016 to ADR-0023, **in force since #97 merged (`bae53ac`)**. None is implemented yet | FACT | `docs/adr/README.md` |
 | On-device text recognition is allowed for two uses, decided by the co-owner slazyverse | FACT | `docs/adr/ADR-0017-on-device-ocr-and-the-vault-route.md` |
 | B-02 stays OPEN, B-03 and B-07 stay BLOCKED. T1 is not evaluated and not replaced | FACT | `agentos/blockers.md` |
 | Production frame egress stays impossible. No model was downloaded or run | FACT | — |
 | At `498d841` on workstation 3 (Ryzen 7 7700X, Windows 11): typecheck passes, 3,145 tests pass, 36 skipped | FACT, measured | `npm run typecheck`, `npx vitest run` |
+| **Embedded values are scrubbed** from element names, the person's goal and plan literals (PHONE, AADHAAR, DOB). Before this, `Mobile: <number>` and any number typed into the goal were sent inside a verified handoff | FACT (unit tests; **not run in a browser**) | `packages/privacy/test/embedded.test.ts` |
+| **The name leak stays OPEN.** Names are found only after a few fixed phrases, until D3 | FACT | same, *STILL MISSES* |
 
-**Next:** rule-based text privacy in `packages/privacy` (D2 classes and embedded values). It needs no model,
-no download and no extension change.
+**Next:** the missing D2 classes (PAN, IFSC, UPI, GSTIN, card, vehicle, email), then text areas, dropdowns, page
+text and vault destruction on tab switch.
 
 ---
 
