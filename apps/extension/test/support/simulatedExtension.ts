@@ -61,18 +61,19 @@ interface FakeInput {
   value: string;
   disabled: boolean;
   readOnly: boolean;
-  readonly labels: readonly { textContent: string }[];
+  /** Its text twice, as a real label has it: whole, and as the text node a reader walking `childNodes` meets. */
+  readonly labels: readonly { textContent: string; childNodes: readonly { nodeType: 3; nodeValue: string }[] }[];
   getAttribute(name: string): string | null;
   dispatchEvent(): boolean;
 }
 
-const fakeInput = (spec: InputSpec): FakeInput => ({
+export const fakeInput = (spec: InputSpec): FakeInput => ({
   tagName: "INPUT",
   id: spec.id,
   value: spec.value,
   disabled: false,
   readOnly: false,
-  labels: [{ textContent: spec.label }],
+  labels: [{ textContent: spec.label, childNodes: [{ nodeType: 3, nodeValue: spec.label }] }],
   getAttribute: (name) => (name === "type" ? spec.type : name === "autocomplete" ? (spec.autocomplete ?? null) : null),
   dispatchEvent: () => true,
 });
