@@ -19,9 +19,9 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | At `498d841` on workstation 3 (Ryzen 7 7700X, Windows 11): typecheck passes, 3,145 tests pass, 36 skipped | FACT, measured | `npm run typecheck`, `npx vitest run` |
 | **Embedded values are scrubbed** from element names, the person's goal and plan literals (PHONE, AADHAAR, DOB). Before this, `Mobile: <number>` and any number typed into the goal were sent inside a verified handoff | FACT (unit tests; **not run in a browser**) | `packages/privacy/test/embedded.test.ts` |
 | **The name leak stays OPEN.** Names are found only after a few fixed phrases, until D3 | FACT | same, *STILL MISSES* |
+| **Seven D2 classes added:** PAN, GSTIN, IFSC, UPI, CARD, VEHICLE, EMAIL. CARD is CRITICAL: never tokenised, never filled. The IFSC bank and UPI handle tables are **not** from an official register | FACT (unit tests) | `packages/privacy/test/identifiers.test.ts` |
 
-**Next:** the missing D2 classes (PAN, IFSC, UPI, GSTIN, card, vehicle, email), then text areas, dropdowns, page
-text and vault destruction on tab switch.
+**Next:** text areas, dropdowns and vault destruction on tab switch.
 
 ---
 
