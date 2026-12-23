@@ -44,6 +44,7 @@ import { classMarker, scrubGoal, scrubText } from "./embedded.js";
 import { fieldRoleOf, hintFor } from "./hints.js";
 import {
   markDraft,
+  scanForVaultValues,
   verifyHandoff,
   type HandoffDraft,
   type Redaction,
@@ -351,6 +352,10 @@ export async function sanitize(
   const classifyOutcome = classifyObservation(graph, { ...ctx, vault, now }, input);
   if (!classifyOutcome.ok) return { ok: false, refused: classifyOutcome.refused };
   const { redactions, elements, report } = classifyOutcome;
+
+  // A goal that repeats a value read from THIS page stops the task, as it always has. Scrubbing below is
+  // for values the vault does not know; it must not turn this refusal into a run that carries on.
+  if (scanForVaultValues(goal, vault) !== null) return { ok: false, refused: "VERIFY_VAULT_VALUE_IN_HANDOFF", report };
 
   // ── 8: assemble ───────────────────────────────────────────────────────────────────────────
   const draft = buildHandoffDraft({ redactions, elements }, goal, { ...ctx, now });

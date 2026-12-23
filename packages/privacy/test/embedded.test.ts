@@ -20,7 +20,7 @@ import {
   verhoeffValid,
   type PiiClass,
 } from "../src/index.js";
-import { DEMO, GOAL, ORIGIN, TODAY, VIEWPORT, demoContext } from "./support/demoFixture.js";
+import { DEMO, GOAL, ORIGIN, TODAY, VIEWPORT, demoContext, demoFields, demoGraph } from "./support/demoFixture.js";
 
 const found = (text: string): readonly (readonly [PiiClass, string])[] =>
   findPii(text, TODAY).map((span) => [span.piiClass, text.slice(span.start, span.end)] as const);
@@ -152,6 +152,14 @@ describe("nothing found in text reaches the handoff", () => {
   ])("a goal of %j", async (goal, secret) => {
     const outcome = await handoffFor("Submit", goal);
     expect(containsSecret(serializeHandoff(outcome.handoff), secret)).toBe(false);
+  });
+});
+
+describe("a goal that repeats a value stored from this page", () => {
+  it("stops the task; it is not scrubbed into one that carries on", async () => {
+    const outcome = await sanitize(demoGraph(), `Register ${DEMO.mobile} on this form`, demoContext(), { fields: demoFields() });
+    expect(outcome).toMatchObject({ ok: false, refused: "VERIFY_VAULT_VALUE_IN_HANDOFF" });
+    expect(JSON.stringify(outcome)).not.toContain(DEMO.mobile);
   });
 });
 
