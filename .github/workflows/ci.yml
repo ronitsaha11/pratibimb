@@ -175,6 +175,19 @@ jobs:
           PRATIBIMB_STRICT_PY_PINS: '1'
         run: python scripts/verify-python.py
 
+      # The Phase 2 vision planner service (ADR-0022 §2.1). Every wheel is pinned by hash, for Python 3.12.
+      # No model is loaded: its answers are supplied by the tests.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Vision planner service tests
+        working-directory: services/vision-planner
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --quiet --no-deps --require-hashes --only-binary=:all: -r requirements.txt -r requirements-test.txt
+          .venv/bin/python -m pytest -q -p no:cacheprovider
+
   # ───────────────────────────────────────────────────────────────────────────────────
   # QG-02 — the coordinate contract, in real browsers.
   #

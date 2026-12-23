@@ -235,7 +235,7 @@ export {
  * ADR-0019 — mask by default: the fixed word list, and the plan that says which words' own rectangles
  * may be revealed. Everything else in the frame stays covered.
  */
-export { isActionWord, isRevealWord, revealWordFor, type ActionWord, type RevealWord } from "./revealWords.js";
+export { ACTION_WORDS, LISTED_WORDS, isActionWord, isRevealWord, revealWordFor, type ActionWord, type RevealWord } from "./revealWords.js";
 export {
   planReveals,
   type FrameReading,
@@ -330,3 +330,6 @@ export {
 
 /** ADR-0021 §4 — which options of a dropdown a planner may be offered. */
 export { MAX_OPTIONS, offerOptions, type OfferedOption, type OptionOffer } from "./options.js";
+
+/** One still picture and no metadata: what the read-back verifier accepts and egress admits. */
+export { isPlainWebp, plainWebp } from "./plainWebp.js";

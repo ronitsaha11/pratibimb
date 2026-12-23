@@ -1,12 +1,14 @@
 /** ADR-0024: a frame is VERIFIED only when every shown region was read back as its own label. */
 import { describe, expect, it } from "vitest";
-import { READ_BACK, confirmsLabel, fillAllExcept, isMaskVerifiedFrame, isReadBackFrame, verifyByReadingBack, type ReadBackPorts, type RgbaFrame, type ShownRegion } from "../src/index.js";
+import { READ_BACK, confirmsLabel, fillAllExcept, isMaskVerifiedFrame, isPlainWebp, isReadBackFrame, plainWebp, verifyByReadingBack, type ReadBackPorts, type RgbaFrame, type ShownRegion } from "../src/index.js";
 
 const W = 200;
 const H = 120;
 const at = (word: string, y: number, x = 20): ShownRegion => ({ word: word as never, rect: { x, y, w: 60, h: 14 } });
 const SHOWN = [at("Submit", 10), at("Email", 60), at("PAN", 100)];
-const WEBP = new Uint8Array([0x52, 0x49, 0x46, 0x46, 4, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 1, 2, 3]);
+const chunk = (id: string, ...data: number[]): number[] => [...[...id].map((c) => c.charCodeAt(0)), data.length, 0, 0, 0, ...data, ...(data.length % 2 ? [0] : [])];
+const riff = (...chunks: number[][]): Uint8Array => { const body = chunks.flat(); return new Uint8Array([...[..."RIFF"].map((c) => c.charCodeAt(0)), body.length + 4, 0, 0, 0, ...[..."WEBP"].map((c) => c.charCodeAt(0)), ...body]); };
+const WEBP = riff(chunk("VP8 ", 1, 2, 3, 4));
 const copy = (f: RgbaFrame): RgbaFrame => ({ width: f.width, height: f.height, rgba: new Uint8ClampedArray(f.rgba) });
 const covered = (shown: readonly ShownRegion[] = SHOWN): RgbaFrame => { const f = { width: W, height: H, rgba: new Uint8ClampedArray(W * H * 4).fill(255) }; fillAllExcept(f, shown.map((s) => s.rect)); return f; };
 const lit = (f: RgbaFrame): number => { let n = 0; for (let i = 0; i < f.rgba.length; i += 4) if (f.rgba[i] !== 0) n += 1; return n; };
@@ -19,6 +21,20 @@ const ports = (drawn: Record<number, string> = {}, over: Partial<ReadBackPorts> 
   ...over,
 });
 const verify = (p: ReadBackPorts, shown: readonly ShownRegion[] = SHOWN, frame = covered(shown)) => verifyByReadingBack({ frame, shown, ports: p, timeoutMs: 60 }).then((out) => ({ out, frame }));
+
+describe("plainWebp", () => {
+  const VP8X = chunk("VP8X", 0x20, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+  it("takes a colour profile out and leaves the picture's own bytes", () => {
+    expect(plainWebp(riff(VP8X, chunk("ICCP", 9, 9, 9), chunk("VP8 ", 1, 2, 3, 4)))).toEqual(WEBP);
+    expect(plainWebp(WEBP)).toEqual(WEBP);
+    expect(isPlainWebp(WEBP)).toBe(true);
+    expect(isPlainWebp(riff(VP8X, chunk("VP8 ", 1, 2, 3, 4)))).toBe(false);
+  });
+  it("gives nothing for text, animation, transparency, two pictures, none, or a broken file", () => {
+    const picture = chunk("VP8 ", 1, 2);
+    for (const file of [riff(picture, chunk("EXIF", 1, 2)), riff(picture, chunk("XMP ", 1, 2)), riff(chunk("ANIM", 1, 2), picture), riff(chunk("ALPH", 1, 2), picture), riff(picture, picture), riff(VP8X), riff(picture, chunk("ZZZZ", 1)), WEBP.slice(0, -1), new Uint8Array([...WEBP, 0]), new Uint8Array(20), new Uint8Array()]) expect(plainWebp(file)).toBeNull();
+  });
+});
 
 describe("confirmsLabel", () => {
   it("allows the errors a recogniser makes, in proportion to the word", () => {
@@ -91,6 +107,7 @@ describe("verifyByReadingBack", () => {
     ["the encoder hangs", { encode: () => never }, "ENCODE_FAILED"],
     ["the encoder returns no bytes", { encode: async (f) => ({ bytes: new Uint8Array(), decoded: f }) }, "ENCODE_FAILED"],
     ["the encoder returns another format", { encode: async (f) => ({ bytes: new Uint8Array(20), decoded: f }) }, "ENCODE_FAILED"],
+    ["the encoder adds a colour profile", { encode: async (f) => ({ bytes: riff(chunk("VP8X", 0x20, 0, 0, 0, 0, 0, 0, 0, 0, 0), chunk("ICCP", 7, 7), chunk("VP8 ", 1, 2, 3, 4)), decoded: f }) }, "ENCODE_FAILED"],
     ["the bytes decode to another size", { encode: async () => ({ bytes: WEBP, decoded: { width: 1, height: 1, rgba: new Uint8Array(4) } }) }, "COVER_NOT_HELD"],
     ["the bytes hold something outside the regions", { encode: async (f) => { const d = copy(f); d.rgba[(H - 1) * W * 4 + 1] = 200; return { bytes: WEBP, decoded: d }; } }, "COVER_NOT_HELD"],
     ["the vault cannot answer", { holdsSurvivor: boom }, "VALUE_CHECK_FAILED"],
@@ -115,7 +132,7 @@ describe("verifyByReadingBack", () => {
   it("keeps its own copy of the bytes", async () => {
     const mine = WEBP.slice();
     const { out } = await verify(ports({}, { encode: async (f) => ({ bytes: mine, decoded: copy(f) }) }));
-    mine[13] = 99;
-    expect(out.verdict === "VERIFIED" && out.frame.bytes[13]).toBe(2);
+    mine[21] = 99;
+    expect(out.verdict === "VERIFIED" && out.frame.bytes[21]).toBe(2);
   });
 });

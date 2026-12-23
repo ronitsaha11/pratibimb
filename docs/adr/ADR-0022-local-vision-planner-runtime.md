@@ -76,19 +76,21 @@ The visual build's `connect-src` names the new endpoint and nothing else.
 
 ## 5. B-03 closes only when all of these are recorded
 
-**Status, 2026-12-24:** the ticked items have evidence in
-`artifacts/experiments/P2-MS02a-vision-planner-runtime/`. The others need the service.
+**Status, 2026-12-24:** evidence is in `artifacts/experiments/P2-MS02a-vision-planner-runtime/` and
+`artifacts/experiments/P2-MS12a-vision-planner-service/`. One item is open. **The owners close B-03, not this list.**
 
 - [x] Hashes match, and the licence has been read at the revision (model card; there is no LICENSE file)
-- [ ] The model and projector load. Peak GPU memory, system memory and context size measured (**system
-      memory still missing**)
+- [x] The model and projector load. Peak GPU memory 6,951 MiB with other programs running, system memory
+      6,264 MiB, context 8,192
 - [x] Every reply is schema-valid across the recorded set, or is refused (150 of 150)
 - [x] Target selection scored on masked synthetic frames, with counts
 - [x] p50 and p95 latency, cold and warm, with the hardware named
-- [ ] Unreachable from another machine, and refuses a foreign `Host` and `Origin`
-- [ ] Prompt injection, timeout, truncation and malformed output handled
-- [ ] Tripwire logs contain no text
-- [ ] No frame is left on disk by the service or the model server, in any run
+- [ ] Unreachable from another machine (**tried only from this PC at its own network addresses**), and refuses
+      a foreign `Host` and `Origin` (done)
+- [x] Prompt injection (0 of 10 followed), timeout, truncation and malformed output handled (the last three
+      with a stand-in model)
+- [x] Tripwire logs contain no text
+- [x] No frame is left on disk by the service or the model server
 
 Feasibility work sends only synthetic frames from a harness, never from the extension.
 
