@@ -550,6 +550,10 @@ const stepText = (step: SafeStep): string =>
     ? `<code>done</code> (the model's claim)`
     : step.op === "click"
     ? `<code>click</code> ${esc(step.target)}`
+    : step.op === "select"
+    ? `<code>select</code> option ${step.option} → ${esc(step.target)}`
+    : step.op === "scroll"
+    ? `<code>scroll</code> ${step.direction}`
     : `<code>insert</code> ${
         step.ref ? `<code class="token sm">${esc(step.ref)}</code>` : `<span class="marker">${esc(step.literalMarker ?? "")}</span>`
       } → ${esc(step.target)}`;
@@ -596,7 +600,7 @@ function planPane(record: RunRecord | null): string {
     ${leak}
     <dl class="kv">
       <dt>validation</dt><dd>${verdict}</dd>
-      <dt>target</dt><dd>${esc(refusal?.target ?? record.plan.steps.flatMap((s) => (s.op === "done" ? [] : [s.target])).join(", "))}</dd>
+      <dt>target</dt><dd>${esc(refusal?.target ?? record.plan.steps.flatMap((s) => ("target" in s ? [s.target] : [])).join(", "))}</dd>
       <dt>freshness</dt><dd>${freshness}</dd>
       <dt>human grant</dt><dd>${grant}</dd>
       <dt>rehydration</dt><dd>${rehydration}</dd>

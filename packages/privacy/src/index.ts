@@ -327,3 +327,6 @@ export {
   type RevealV13,
   type VisualTargetV13,
 } from "./manifestV13.js";
+
+/** ADR-0021 §4 — which options of a dropdown a planner may be offered. */
+export { MAX_OPTIONS, offerOptions, type OfferedOption, type OptionOffer } from "./options.js";
