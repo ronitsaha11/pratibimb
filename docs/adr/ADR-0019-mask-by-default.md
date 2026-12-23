@@ -98,11 +98,15 @@ verifier's re-read. The default fill is one more layer over the same frame, neve
 | Field | Meaning |
 |---|---|
 | `capture.mask_policy` | `"default_masked"` |
-| `reveals[]` | `{ element_id, bbox }` in CSS px. No text: the element's name is already in `elements[]` |
+| `reveals[]` | `{ label, bbox }` in CSS px. The label is an entry of the fixed word list, never page text |
 | `visual_targets[]` | defined by ADR-0020 |
 
 `visual_masks[]` keeps its v1.2 meaning. v1.2 stays valid for structure-only bodies. The parser stays
 strict and the serialisation canonical.
+
+**Update, 2026-12-24.** Built in `packages/privacy/src/manifestV13.ts`. `reveals[]` first carried an
+`element_id`. It carries the listed word instead, because a revealed heading or label is often not in the
+element graph and so has no id. v1.3 always travels with a frame, and always says `verified: true`.
 
 ## 5. Consequences
 

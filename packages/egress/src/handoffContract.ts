@@ -18,7 +18,7 @@
  * the socket. Enabling frame egress needs the blockers in ADR-0012 §13 resolved, and a change here
  * that a test watches.
  */
-import { canonicalManifestJson, isMaskVerifiedFrame, parseManifestV12, scanForVaultValuesAsync, sha256HexOfBytes, type AsyncLiteralOracle } from "@pratibimb/privacy";
+import { canonicalManifestJson, isMaskVerifiedFrame, parseManifest, scanForVaultValuesAsync, sha256HexOfBytes, withoutFrame, type AsyncLiteralOracle, type Manifest } from "@pratibimb/privacy";
 
 import { inspectWebp } from "./webpContainer.js";
 
@@ -55,7 +55,7 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object
  * no longer M11's allow-list, so the payload, the decision and the server parser share one definition.
  */
 export function checkManifest(manifest: unknown): ManifestCheck {
-  const parsed = parseManifestV12(manifest);
+  const parsed = parseManifest(manifest);
   return parsed.ok ? { ok: true } : { ok: false, code: parsed.code, detail: `${parsed.path}: ${parsed.detail}` };
 }
 
@@ -95,8 +95,8 @@ const concat = (chunks: readonly Uint8Array[]): Uint8Array => {
 
 /** Build the exact body. Deterministic: the same manifest and frame give the same bytes. */
 export async function buildHandoffBody(manifest: unknown, frame: Uint8Array | null): Promise<{ readonly ok: true; readonly handoff: HandoffBody } | { readonly ok: false; readonly code: "BOUNDARY_COLLISION" | "NOT_SERIALIZABLE" | ManifestRefusal }> {
-  // Only a manifest that parses as v1.2 is ever serialized, and always canonically.
-  const parsed = parseManifestV12(manifest);
+  // Only a manifest that parses, as v1.2 or v1.3, is ever serialized, and always canonically.
+  const parsed = parseManifest(manifest);
   if (!parsed.ok) return { ok: false, code: parsed.code };
   const json = canonicalManifestJson(parsed.manifest);
   const manifestBytes = enc.encode(json);
@@ -264,10 +264,8 @@ export async function decideHandoff(input: HandoffInput): Promise<HandoffDecisio
   }
 
   const frameRefusal = await whyNoFrame(input);
-  const m = input.manifest as Record<string, unknown> & { capture: Record<string, unknown> };
-  const { q: _q, ...capture } = m.capture;
-  const structureOnly = { ...m, capture: { ...capture, format: "none" } };
-  const built = await buildHandoffBody(structureOnly, null);
+  // Checked above. A v1.3 manifest loses everything that described its frame, and becomes v1.2.
+  const built = await buildHandoffBody(withoutFrame(input.manifest as Manifest), null);
   if (!built.ok) return stop("BODY_NOT_BUILT", built.code);
   if (input.sent.has(built.handoff.sha256)) return stop("DUPLICATE_SEND", "this body was already sent");
   return { mode: "STRUCTURE_ONLY", frameRefusal, notice: "IMAGE_WITHHELD", handoff: built.handoff };
