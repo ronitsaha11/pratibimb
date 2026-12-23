@@ -7,7 +7,8 @@
 
 ## Phase 2 track — baseline records (2026-12-23)
 
-Runs beside Phase 1 and changes nothing in it. Phase 1 acceptance and pull request #95 are unaffected.
+Runs beside Phase 1. The records change nothing in it. **The embedded-value fix does change the shared text
+path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance names.
 
 | Claim | Label | Evidence |
 |---|---|---|
