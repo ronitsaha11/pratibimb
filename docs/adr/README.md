@@ -38,6 +38,7 @@
 | [ADR-0022](ADR-0022-local-vision-planner-runtime.md) | The vision planner on llama.cpp behind a validating loopback service | **PROPOSED — approved by the merge that adds it; not implemented.** Amends constitution §5 for Phase 2 local use. Adopts no model; **B-03 stays BLOCKED** | 2026-12-23 | — |
 | [ADR-0023](ADR-0023-egress-interception-method.md) | Invariant E mechanism 2: early CDP attachment plus an independent collector (B-02-2) | **PROPOSED — approved by the merge that adds it; not implemented.** **B-02 stays OPEN** | 2026-12-23 | — |
 | [ADR-0024](ADR-0024-read-back-verification-of-a-covered-frame.md) | Read-back verification of a frame covered by default | **PROPOSED — an owner approves it explicitly before any frame is sent.** Built, not wired, refused by egress | 2026-12-24 | — |
+| [ADR-0025](ADR-0025-names-by-exception.md) | Names by exception: page text leaves only if every word is ordinary | **PROPOSED — an owner approves it before it is wired** | 2026-12-24 | — |
 
 > **ADR-0001 covers issues #17 and #5 in one decision**, because S-02a-2a-4 measured that
 > the CSP directive and the `connect-src` egress pin live in the same manifest and constrain

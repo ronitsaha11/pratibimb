@@ -1,7 +1,8 @@
 ---
 id: P2-MS08a
 title: "Do names disappear if only ordinary words may stay, and how much ordinary text is lost?"
-status: PRE-REGISTERED
+status: recorded
+verdict: ACCEPT
 date: 2026-12-24
 related_adr: ["ADR-0016 §2.1 (D3)", "ADR-0019"]
 ---
@@ -47,3 +48,48 @@ reported without a mark: alone, they are expected to be missed.
 ## Expected result
 
 W1 to W3 hold. W4 is the least certain.
+
+## Environment
+
+Workstation 3, Windows 11, Node 26.13.1, Firefox 162.0 for its labels. 2026-12-24. The registered text is commit
+`f3e0b26`. Label sets: 6,796 from Firefox, 3,083 from Windows. Their hashes are in the logs.
+
+## Actual result — measured
+
+| # | Mark | Registered run | After one fix |
+|---|---|---|---|
+| W1 | new names gone ≥ 98% | **892 of 900 (99.1%)**, met | 900 of 900 |
+| W2 | the 250 of P2-MS02b ≥ 98% | **250 of 250**, met | 250 of 250 |
+| W3 | Firefox words kept ≥ 90% | 10,199 of 11,110 (91.8%), met | the same |
+| W4 | Windows words kept ≥ 80% | 10,364 of 11,466 (90.4%), met | the same |
+| W5 | government and Hinglish labels whole ≥ 90% | 114 of 120 (95.0%), met | the same |
+
+By form, registered run: Title Case 298, lower case 298, CAPITALS 296, of 300 each. Hindi: 35 of 35. Each name alone: 304
+of 307. **Ordinary words that are names: 0 of 20 alone, 20 of 20 beside a surname.** 2.5 µs a label.
+
+Whole labels are lost more often than words: 77.4% of the Firefox labels and 71.0% of the Windows labels stay complete.
+
+**All eight misses were one name, *Rashid*.** The rule for endings read it as *rashi*, Hindi for an amount, plus *d*. The
+rule now takes *d* only after an *e*. The second column was run after seeing that, on the same names, so **it is not new
+evidence.** The registered column is the result.
+
+## Conclusion
+
+**ACCEPT** for short interface text. Not looking for names finds more of them than any model tried.
+
+## Limits
+
+- **I wrote both the list and the names.** The labels are other people's. A name I would think of is a name I would
+  keep out of the list, so the true rate on names nobody thought of is less certain than 99%.
+- *Jain* and *Brown* alone are missed: they are ordinary words here.
+- Hindi and Hinglish labels were few, and I had seen them. Their cost on real sites is UNKNOWN.
+- Firefox and Windows labels are software text. Real government and shopping sites were not measured.
+- It has not been tried with the planner, which will see the gaps.
+
+## Reproducibility
+
+```
+python -I harness/labels.py "<Firefox folder>" labels.json          # counts depend on the Firefox version
+python -I harness/windows_labels.py windows.json                    # and on the Windows version
+node harness/run.mjs labels.json windows.json
+```

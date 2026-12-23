@@ -30,6 +30,7 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | **Manifest v1.3 is built** and describes a covered, verified frame. Every label comes from the fixed list. Nothing sends one | FACT (source, tests) | `packages/privacy/src/manifestV13.ts`; `docs/architecture/manifest-schema.md` |
 | **`select` and `scroll` are in the plan grammar and validator, off by default.** Nothing executes them, and the default parser refuses both by name | FACT (source, tests) | `packages/plan/src/schema.ts`; ADR-0021 |
 | **The vision planner service is built, and nothing calls it.** With the real model: 39/40 right targets, 0/10 planted instructions followed, 7/7 refusals, no file and no text left, p95 742 ms. Chrome 159's colour profile in WebP frames is now removed before verification | FACT, measured | `services/vision-planner/`; `artifacts/experiments/P2-MS12a-vision-planner-service/` |
+| **Names by exception is built, and not wired:** every word that is not on a list of ordinary ones is hidden. 250/250 names where the best model found 222, 892/900 new ones, about 10% of real label words lost. A name that is an ordinary word, alone, is missed. The name leak stays OPEN until this is wired | FACT, measured | `artifacts/experiments/P2-MS08a-ordinary-words/`; ADR-0025 PROPOSED |
 
 **Next:** text areas, dropdowns and vault destruction on tab switch (#100, waiting for #95), then the last MS02
 questions: the verifier's memory (needs the TR-01 artifact) and recapture from the panel (needs a person).
