@@ -20,8 +20,10 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | **Embedded values are scrubbed** from element names, the person's goal and plan literals (PHONE, AADHAAR, DOB). Before this, `Mobile: <number>` and any number typed into the goal were sent inside a verified handoff | FACT (unit tests; **not run in a browser**) | `packages/privacy/test/embedded.test.ts` |
 | **The name leak stays OPEN.** Names are found only after a few fixed phrases, until D3 | FACT | same, *STILL MISSES* |
 | **Seven D2 classes added:** PAN, GSTIN, IFSC, UPI, CARD, VEHICLE, EMAIL. CARD is CRITICAL: never tokenised, never filled. The IFSC bank and UPI handle tables are **not** from an official register | FACT (unit tests) | `packages/privacy/test/identifiers.test.ts` |
+| **No control is named by its own value.** An unlabelled text area, a dropdown, an editable region and an output used to be, and so did a label wrapped around one. Text areas, dropdowns and editable regions are now read as fields | FACT (unit tests; the naming and reading functions also run in a headless Chrome 159 page. **The extension itself was not run**) | `apps/extension/test/fieldCoverage.test.ts` |
+| The vault is destroyed when the tab is hidden (INV-06) | FACT (unit tests). **Not run in a browser** | same |
 
-**Next:** text areas, dropdowns and vault destruction on tab switch.
+**Next:** the Phase 2 feasibility tests (MS02). They need a download approval and the TR-01 artifact.
 
 ---
 

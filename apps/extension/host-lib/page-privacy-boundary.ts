@@ -47,27 +47,34 @@ import {
   type WireClassifyAsk,
   type WireReleaseAsk,
 } from "./boundary-protocol";
-import { nameOf, referenceOf } from "./page-surface-dom";
+import { nameOf, referenceOf, textWithoutValues } from "./page-surface-dom";
 
-/** The form controls a page value can be in. The same set the demo's adapter reads. */
-const VALUE_BEARING = "input";
+/** The controls a page value can be in. */
+const VALUE_BEARING = "input, textarea, select, [contenteditable]";
+
+/** What a control currently holds. A dropdown holds the text a person sees chosen, not its form code. */
+function valueOf(element: Element): string {
+  if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") return (element as HTMLInputElement | HTMLTextAreaElement).value;
+  if (element.tagName === "SELECT") return Array.from((element as HTMLSelectElement).selectedOptions, (option) => option.text).join(" ");
+  return element.getAttribute("contenteditable")?.toLowerCase() === "false" ? "" : textWithoutValues(element);
+}
 
 /**
  * Read the page's own field values.
  *
- * Form controls only, and only what classification needs to decide what each one is: the value, the
+ * Form controls and editable regions only, and only what classification needs to decide what each one is: the value, the
  * label a person reads beside it, the input type, the autocomplete hint. Never an `href`, never the
  * inner text of an arbitrary node, never a screenshot. These never leave this world.
  */
 export function observedFieldsFromDom(origin: string, root: Document = document): readonly ObservedField[] {
   return Array.from(root.querySelectorAll(VALUE_BEARING)).map((element) => {
-    const input = element as HTMLInputElement;
-    const autocomplete = input.getAttribute("autocomplete");
+    const autocomplete = element.getAttribute("autocomplete");
     return {
-      id: referenceOf(input).selector,
-      value: input.value,
-      label: nameOf(input),
-      type: input.getAttribute("type") ?? "",
+      id: referenceOf(element).selector,
+      tag: element.tagName.toLowerCase(),
+      value: valueOf(element),
+      label: nameOf(element),
+      type: element.getAttribute("type") ?? "",
       ...(autocomplete ? { autocomplete } : {}),
       origin,
     };
@@ -94,7 +101,8 @@ function viewFromFields(
     const selector = node.domRef.selector;
     const observed = observedBySelector.get(selector);
     built.set(selector, {
-      accepts: observed ? classifyField(observed) : "UNKNOWN",
+      // `writeLocally` can write an <input> and nothing else, so nothing else is offered for filling.
+      accepts: observed?.tag === "input" ? classifyField(observed) : "UNKNOWN",
       origin,
       fingerprint: fingerprintOf(selector, node.role, node.name),
     });
@@ -121,6 +129,17 @@ function writeLocally(target: string, value: string, root: Document = document):
   element.dispatchEvent(new Event("input", { bubbles: true }));
   element.dispatchEvent(new Event("change", { bubbles: true }));
   return { written: element.value === value };
+}
+
+/**
+ * INV-06: the vault is destroyed when the person leaves the tab. `visibilitychange` is the one signal a
+ * content script gets for that. It also fires when the window is minimised or fully covered, and there
+ * too the vault goes: a run that was using it is refused with `NO_VAULT`, which is the safe direction.
+ */
+export function forgetWhenHidden(boundary: Pick<PagePrivacyBoundary, "forget">, root: Document = document): void {
+  root.addEventListener("visibilitychange", () => {
+    if (root.visibilityState === "hidden") boundary.forget();
+  });
 }
 
 export interface PagePrivacyBoundary {
