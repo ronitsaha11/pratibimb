@@ -6,7 +6,7 @@ status: PROPOSED — approved by the merge of the pull request that adds it. Ado
 owner: pratibimb-architect · ml-engineer
 proposed_by: Phase 2 technical lead (slazyverse)
 created: 2026-12-23
-modified: 2026-12-23
+modified: 2026-12-24
 amends_on_approval: "docs/architecture/constitution.md §5 Server: the Inference row, for Phase 2 local use"
 related_adr: ["ADR-0012", "ADR-0013", "ADR-0016", "ADR-0023"]
 related_invariants: ["INV-01", "INV-11", "INV-12", "INV-21", "INV-25"]
@@ -48,6 +48,10 @@ FastAPI and Pydantic v2, as the constitution says, in front of llama.cpp:
 - listens on `127.0.0.1` only, on its own port and path, separate from the Phase 1 reasoner;
 - checks `Host` and `Origin`. The llama.cpp key stays behind it, and **no secret enters the extension**;
 - parses the ADR-0012 §4 body strictly, checks its hash, and answers only a schema-valid plan;
+- decodes the verified WebP itself and passes the model server **PNG only**. The model server is started
+  with no `ffmpeg` in reach: with one, it writes every WebP frame to disk and leaves it there (P2-MS02a);
+- returns the parsed plan and nothing else. `llama-server` puts the model's local path in every reply
+  (P2-MS02a, 2026-12-24);
 - runs the tripwire on every body and refuses on a hit. It logs class, request id and box, never text.
 
 This answers ADR-0012 B1, B4 and B6 **for loopback only**. A remote origin stays undecided.
@@ -72,14 +76,19 @@ The visual build's `connect-src` names the new endpoint and nothing else.
 
 ## 5. B-03 closes only when all of these are recorded
 
-- [ ] Hashes match, and the licence has been read at the revision
-- [ ] The model and projector load. Peak GPU memory, system memory and context size measured
-- [ ] Every reply is schema-valid across the recorded set, or is refused
-- [ ] Target selection scored on masked synthetic frames, with counts
-- [ ] p50 and p95 latency, cold and warm, with the hardware named
+**Status, 2026-12-24:** the ticked items have evidence in
+`artifacts/experiments/P2-MS02a-vision-planner-runtime/`. The others need the service.
+
+- [x] Hashes match, and the licence has been read at the revision (model card; there is no LICENSE file)
+- [ ] The model and projector load. Peak GPU memory, system memory and context size measured (**system
+      memory still missing**)
+- [x] Every reply is schema-valid across the recorded set, or is refused (150 of 150)
+- [x] Target selection scored on masked synthetic frames, with counts
+- [x] p50 and p95 latency, cold and warm, with the hardware named
 - [ ] Unreachable from another machine, and refuses a foreign `Host` and `Origin`
 - [ ] Prompt injection, timeout, truncation and malformed output handled
 - [ ] Tripwire logs contain no text
+- [ ] No frame is left on disk by the service or the model server, in any run
 
 Feasibility work sends only synthetic frames from a harness, never from the extension.
 

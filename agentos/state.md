@@ -14,14 +14,17 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 |---|---|---|
 | Eight Phase 2 records are written, ADR-0016 to ADR-0023, **in force since #97 merged (`bae53ac`)**. None is implemented yet | FACT | `docs/adr/README.md` |
 | On-device text recognition is allowed for two uses, decided by the co-owner slazyverse | FACT | `docs/adr/ADR-0017-on-device-ocr-and-the-vault-route.md` |
-| B-02 stays OPEN, B-03 and B-07 stay BLOCKED. T1 is not evaluated and not replaced | FACT | `agentos/blockers.md` |
-| Production frame egress stays impossible. No model was downloaded or run | FACT | — |
+| B-02 stays OPEN and B-07 stays BLOCKED. T1 is not evaluated and not replaced | FACT | `agentos/blockers.md` |
+| Production frame egress stays impossible. The records themselves ran no model | FACT | — |
 | At `498d841` on workstation 3 (Ryzen 7 7700X, Windows 11): typecheck passes, 3,145 tests pass, 36 skipped | FACT, measured | `npm run typecheck`, `npx vitest run` |
 | **Embedded values are scrubbed** from element names, the person's goal and plan literals (PHONE, AADHAAR, DOB). Before this, `Mobile: <number>` and any number typed into the goal were sent inside a verified handoff | FACT (unit tests; **not run in a browser**) | `packages/privacy/test/embedded.test.ts` |
 | **The name leak stays OPEN.** Names are found only after a few fixed phrases, until D3 | FACT | same, *STILL MISSES* |
 | **Seven D2 classes added:** PAN, GSTIN, IFSC, UPI, CARD, VEHICLE, EMAIL. CARD is CRITICAL: never tokenised, never filled. The IFSC bank and UPI handle tables are **not** from an official register | FACT (unit tests) | `packages/privacy/test/identifiers.test.ts` |
+| **The local vision planner runs:** Qwen3-VL-4B Q4_K_M, 4,715 MiB on an 8 GB GPU, 150/150 schema-valid, p95 449 ms. Ids must be drawn on the frame: 20/20 with, 12/20 without. The model server must never receive WebP: it leaves the frame on disk. B-03 is `OPEN`, not closed | FACT, measured | `artifacts/experiments/P2-MS02a-vision-planner-runtime/` |
+| **D3 candidate: MeridianPII Hindi v2**, 222/250 held-out names. **No candidate is enough alone** | FACT, measured on a small synthetic corpus, not in a browser | `artifacts/experiments/P2-MS02b-name-detection-models/` |
 
-**Next:** text areas, dropdowns and vault destruction on tab switch.
+**Next:** text areas, dropdowns and vault destruction on tab switch (#100, waiting for #95), then the remaining
+MS02 questions: the private route for recognised text, the verifier's memory, and recapture from the panel.
 
 ---
 
