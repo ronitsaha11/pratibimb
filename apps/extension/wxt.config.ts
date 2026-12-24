@@ -20,6 +20,8 @@ import { extensionPagesCsp } from "./host-lib/extension-csp";
 import { ORT_PIN } from "../../packages/security/src/generated/ortPin";
 import { TR01_PACKAGE } from "./host-lib/tr01-pin";
 import { DEVELOPMENT_BUILD_NAME, TOOLBAR_TITLE } from "./host-lib/product-copy";
+import { buildKindOf, PRODUCT_ENTRYPOINTS, VISUAL_BUILD_NAME, VISUAL_OUT_DIR } from "./host-lib/build-kind";
+import { TEXT_READER_PACKAGE } from "./host-lib/text-reader-pin";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..", "..");
@@ -122,6 +124,12 @@ const EGRESS_EVIDENCE_PROBE = process.env.EGRESS_EVIDENCE_PROBE === "1";
  */
 const EVIDENCE_BUILD = E6_PROBE || STRUCTURAL_PROBE || TR01_PROBE || EGRESS_EVIDENCE_PROBE || WORKER_FRAME;
 /**
+ * ADR-0016 §2.2 — THE PHASE 2 VISUAL BUILD. Not an evidence build: it has no diagnostic hook and the PRODUCT's
+ * network policy. Asking for both fails here. It has its own name and its own output folder, and its code is
+ * reached only through `#visual`, which is an empty stub in every other build.
+ */
+const VISUAL_BUILD = buildKindOf(process.env) === "visual";
+/**
  * M23.7 (OD-P, OD-R) — THE SAME FLAG DECIDES WHETHER A TASK LOOKS AT PIXELS.
  *
  * A product build runs DOM-only tasks: no frame capture, no UI head (T1), no TR-01 in a task run
@@ -154,6 +162,7 @@ const TR01_MODEL = join(ROOT, TR01_PACKAGE.modelPath);
 
 export default defineConfig({
   entrypointsDir: "host",
+  ...(VISUAL_BUILD ? { outDir: VISUAL_OUT_DIR } : { filterEntrypoints: [...PRODUCT_ENTRYPOINTS] }),
   /** Resolved for both the bundler and the generated tsconfig. See `E6_PROBE` above. */
   alias: {
     "#e6-probe": E6_PROBE ? "e6/probe.ts" : "e6/absent.ts",
@@ -161,6 +170,7 @@ export default defineConfig({
     "#tr01-probe": TR01_PROBE ? "probe/tr01.ts" : "probe/tr01-absent.ts",
     "#tr01-instrument": TR01_PROBE ? "probe/tr01-instrument.ts" : "probe/tr01-instrument-absent.ts",
     "#egress-evidence-probe": EGRESS_EVIDENCE_PROBE ? "probe/egress-evidence.ts" : "probe/egress-evidence-absent.ts",
+    "#visual": VISUAL_BUILD ? "visual/present.ts" : "visual/absent.ts",
   },
   /**
    * Workspace packages are bundled from TypeScript source rather than from `dist/`, so a host build
@@ -171,7 +181,7 @@ export default defineConfig({
     // Substituted at build time so the degraded path is absent from a product bundle rather than
     // present behind a runtime check, the same rule `#e6-probe` follows.
     // M18: the endpoint a panel-started task reasons through — the same two constants the CSP pins.
-    define: { __M3_WORKER_FRAME__: JSON.stringify(WORKER_FRAME), __EVIDENCE_BUILD__: JSON.stringify(EVIDENCE_BUILD), __REASONER_ENDPOINT__: JSON.stringify(`${HOST_COLLECTOR_ORIGIN}${HOST_REASONER_PATH}`) },
+    define: { __M3_WORKER_FRAME__: JSON.stringify(WORKER_FRAME), __EVIDENCE_BUILD__: JSON.stringify(EVIDENCE_BUILD), __PHASE2_VISUAL__: JSON.stringify(VISUAL_BUILD), __REASONER_ENDPOINT__: JSON.stringify(`${HOST_COLLECTOR_ORIGIN}${HOST_REASONER_PATH}`) },
     resolve: {
       alias: {
         "@pratibimb/agent": join(ROOT, "packages", "agent", "src", "index.ts"),
@@ -211,6 +221,13 @@ export default defineConfig({
     side_panel: { default_path: "sidepanel.html" },
   },
   hooks: {
+    // ADR-0016: the visual build's own name and its two capture permissions, set here so that the product's manifest above
+    // reads exactly as Phase 1 wrote it.
+    "build:manifestGenerated": (_wxt, manifest) => {
+      if (!VISUAL_BUILD) return;
+      manifest.name = VISUAL_BUILD_NAME;
+      manifest.permissions = [...PRODUCT_PERMISSIONS, ...EVIDENCE_ONLY_PERMISSIONS];
+    },
     // ORT's pinned files and the T1 artifact are copied from node_modules / artifacts at build time,
     // never committed. The runtime pin (ortRuntime.ts) re-hashes the WASM before any session exists.
     "build:publicAssets": (_wxt, assets) => {
@@ -238,6 +255,15 @@ export default defineConfig({
         );
       }
       assets.push({ absoluteSrc: TR01_MODEL, relativeDest: TR01_PACKAGE.onnx.name });
+      if (VISUAL_BUILD) {
+        for (const pin of [TEXT_READER_PACKAGE.model, TEXT_READER_PACKAGE.dictionary]) {
+          const src = join(ROOT, pin.from);
+          if (!existsSync(src)) throw new Error(`missing ${src} (see scripts/models/fetch-pinned.py)`);
+          const bytes = readFileSync(src);
+          if (bytes.length !== pin.bytes || createHash("sha256").update(bytes).digest("hex") !== pin.sha256) throw new Error(`${src} is not the pinned file. Refusing to package it.`);
+          assets.push({ absoluteSrc: src, relativeDest: pin.name });
+        }
+      }
     },
   },
 });

@@ -11,6 +11,7 @@ import { createCaptureAuthority } from "../host-lib/capture-authority";
 import { identityOf, isFromContentScript, isFromExtensionPage, type SenderIdentity, type ToSw } from "../host-lib/messages";
 import { openSidePanelForToolbarClick } from "../host-lib/toolbar-action";
 import { adaptPort, isFromOffscreenDocument } from "../host-lib/transport-chrome";
+import { visual } from "#visual";
 
 export default defineBackground(() => {
   const bootId = crypto.randomUUID();
@@ -61,6 +62,7 @@ export default defineBackground(() => {
       if (typeof tab.id === "number") capture.grant(tab.id);
       return;
     }
+    if (typeof __PHASE2_VISUAL__ !== "undefined" && __PHASE2_VISUAL__) seeing?.toolbar(tab);
     openSidePanelForToolbarClick(tab, (target) => chrome.sidePanel.open(target), (problem) => console.warn(`PratiBimb: ${problem}`));
   });
   /**
@@ -109,6 +111,18 @@ export default defineBackground(() => {
     }
     return (await chrome.runtime.getContexts({ contextTypes: [chrome.runtime.ContextType.OFFSCREEN_DOCUMENT] })).length;
   }
+
+  // ADR-0016: the Phase 2 visual build's part of this worker. In every other build this is `null` and folds away.
+  const seeing =
+    typeof __PHASE2_VISUAL__ !== "undefined" && __PHASE2_VISUAL__
+      ? visual?.worker({
+          ensureOffscreen,
+          documentOf: (tabId) => {
+            const found = [...hellos].reverse().find((h) => h.identity.tabId === tabId && h.identity.frameId === 0)?.identity;
+            return typeof found?.documentId === "string" ? { frameId: 0, documentId: found.documentId } : null;
+          },
+        })
+      : undefined;
 
   // A test-only control plane: evidence runs call these through the DevTools protocol. They are not
   // reachable from any web page.
@@ -330,6 +344,7 @@ export default defineBackground(() => {
       return true;
     }
 
+    if (typeof __PHASE2_VISUAL__ !== "undefined" && __PHASE2_VISUAL__ && seeing?.serve(raw, sender, sendResponse)) return true;
     if (msg?.target === "offscreen") return false; // addressed to the offscreen document, not here
 
     /**

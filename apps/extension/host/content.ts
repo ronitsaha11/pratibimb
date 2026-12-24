@@ -12,6 +12,7 @@ import { type BoundaryReply, type BoundaryRequest, type CapabilityPayload } from
 import { createPagePrivacyBoundary, forgetWhenHidden, type PagePrivacyBoundary } from "../host-lib/page-privacy-boundary";
 import type { ToContent } from "../host-lib/messages";
 import { serveE6 } from "#e6-probe";
+import { visual } from "#visual";
 import { domPageSurface, holdsValueAsText, textWithoutValues } from "../host-lib/page-surface-dom";
 import { connectPageTransport } from "../host-lib/transport-chrome";
 
@@ -68,6 +69,7 @@ export default defineContentScript({
      */
     const privacy = createPagePrivacyBoundary();
     forgetWhenHidden(privacy);
+    const seeing = typeof __PHASE2_VISUAL__ !== "undefined" && __PHASE2_VISUAL__ ? visual?.page() : undefined;
 
     const measure = () =>
       Array.from(document.querySelectorAll("a, button, input, select, textarea, label, [role]")).map((el) => {
@@ -145,6 +147,7 @@ export default defineContentScript({
        * a permit, a hit test, a plan or a binding. See `e6/absent.ts` for why that matters.
        */
       if (serveE6(msg, sendResponse)) return true;
+      if (typeof __PHASE2_VISUAL__ !== "undefined" && __PHASE2_VISUAL__ && seeing?.serve(raw, sendResponse)) return true;
 
       sendResponse({ refused: "UNKNOWN_KIND" });
       return false;

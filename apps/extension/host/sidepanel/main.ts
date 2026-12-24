@@ -21,6 +21,7 @@ import {
   type PanelForm,
 } from "../../host-lib/task-panel";
 import { STATUS_UNAVAILABLE_MESSAGE } from "../../host-lib/product-copy";
+import { visual } from "#visual";
 
 // NOT `status`: `window.status` is a DOM global of type `string`, so a module-scope `const status`
 // collides with it. The build never noticed because nothing type-checked this file.
@@ -43,6 +44,7 @@ if (!__EVIDENCE_BUILD__) {
   showText("about", SIDE_PANEL_DESCRIPTION);
   showText("privacy", PRIVACY_EXPLANATION);
 }
+if (typeof __PHASE2_VISUAL__ !== "undefined" && __PHASE2_VISUAL__) visual?.panel();
 
 /** An evidence build's capture field, built where it has always been shown. */
 function evidenceCaptureField(): HTMLElement {
