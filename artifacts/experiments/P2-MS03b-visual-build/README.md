@@ -53,6 +53,11 @@ Nine identical files, and no magenta.
 **A wrong test page:** the first run accepted the page with a moving name. Its style sheet animated an element without
 the name. The page was corrected, and the run now also requires a running animation.
 
+**A fault found while preparing the demo:** the worker remembered which document was in the tab. Chrome stops an idle
+worker after about 30 seconds, so a later look would have said that the page is not supported. The worker now asks the page
+each time, and Chrome attests the document. `logs/w3-look-2.json` is the run after that change, with one more mark: after the
+worker is stopped, the build asks for a click and takes no picture.
+
 ## Conclusion
 
 **ACCEPT** as a development build. It shows the person what would be shared, and **sends nothing**: no sender and no
@@ -74,4 +79,5 @@ python -I scripts/models/fetch-pinned.py artifacts/experiments/P2-MS02b-name-det
 # artifacts/models/tr01-ppocrv4-mobile-det/tr01-ppocrv4-mobile-det.onnx must be the pinned file
 node tests/browser/extension/check-visual-build.mjs artifacts/experiments/P2-MS03b-visual-build/logs/product-1b412a7.sha256
 node tests/browser/extension/run-visual-look.mjs
+node tests/browser/extension/demo-visual-look.mjs   # a person clicks; the summary goes to logs/person-*.json
 ```
