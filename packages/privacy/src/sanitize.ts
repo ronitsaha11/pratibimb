@@ -26,7 +26,9 @@
  *
  * ELEMENT NAMES ARE SCRUBBED TOO. An accessible name is structural text the server needs — "Mobile
  * number" — but a page can put a value in a label, and a label is text this package would otherwise
- * forward verbatim. Any name holding a detected value is replaced by a class marker before assembly.
+ * forward verbatim. Any value found in a name, alone or inside a longer label, is replaced by a class
+ * marker before assembly. THE GOAL IS SCRUBBED THE SAME WAY: it is the person's own text, and a person
+ * may well type a number into it.
  */
 import {
   manifestVisibility,
@@ -37,10 +39,12 @@ import {
 } from "@pratibimb/perception";
 
 import { TIER_OF, type PiiClass } from "./classes.js";
-import { classifyObserved, classifyValue, type Classification, type ObservedField } from "./classify.js";
+import { classifyObserved, type Classification, type ObservedField } from "./classify.js";
+import { classMarker, classifyText, scrubGoal, scrubText } from "./embedded.js";
 import { fieldRoleOf, hintFor } from "./hints.js";
 import {
   markDraft,
+  scanForVaultValues,
   verifyHandoff,
   type HandoffDraft,
   type Redaction,
@@ -163,9 +167,6 @@ export type SanitizeOutcome =
     }
   | { readonly ok: false; readonly refused: SanitizeRefusalCause; readonly report?: SanitizeReport };
 
-/** A label that held a value is replaced by what it was, not by what it said. */
-const classMarker = (piiClass: PiiClass): string => `⟨redacted:${piiClass}⟩`;
-
 const projectNode = (node: ElementNode, name: string): SanitizedElement => {
   const { visible, offscreen } = manifestVisibility(node.evidence);
   const base = {
@@ -232,6 +233,24 @@ export function classifyObservation(
     if (classification.valueClass !== "UNKNOWN") detectors.push("D2");
 
     if (piiClass === "UNKNOWN") {
+      // Free text with a value somewhere inside it: "My number is …" in a remarks box. The text is not
+      // one value, so there is nothing to restore and no reference. The field is marked as holding
+      // something private, so it is neither described as empty nor offered for filling.
+      const inside = classifyText(field.value, today);
+      if (inside !== "UNKNOWN") {
+        redactions.push({
+          token: "",
+          class: inside,
+          tier: TIER_OF[inside],
+          ...(bbox ? { bbox } : {}),
+          method: "masked_no_token",
+          detectors: ["D2"],
+          hint,
+          targetId: field.id,
+        });
+        classified.push({ ...summaryOf(field, classification), outcome: "MASKED_NO_TOKEN", ref: null });
+        continue;
+      }
       classified.push({ ...summaryOf(field, classification), outcome: "NOT_SENSITIVE", ref: null });
       continue;
     }
@@ -285,12 +304,9 @@ export function classifyObservation(
       scrubbedElementNames += 1;
       return projectNode(node, classMarker(heldValue.piiClass));
     }
-    const nameClass = classifyValue(node.name, today);
-    if (nameClass !== "UNKNOWN") {
-      scrubbedElementNames += 1;
-      return projectNode(node, classMarker(nameClass));
-    }
-    return projectNode(node, node.name);
+    const scrubbed = scrubText(node.name, today);
+    if (scrubbed.piiClass !== "UNKNOWN") scrubbedElementNames += 1;
+    return projectNode(node, scrubbed.text);
   });
 
   const report: SanitizeReport = { classified, scrubbedElementNames };
@@ -332,7 +348,7 @@ export function buildHandoffDraft(parts: HandoffParts, goal: string, ctx: Assemb
             const source = ctx.sourceById?.[element.id];
             return source === undefined || source === element.source ? element : { ...element, source };
           }),
-    goal,
+    goal: scrubGoal(goal, new Date(ctx.now ?? Date.now())).text,
     redactions: parts.redactions,
     request: { requestId: ctx.requestId, sessionId: ctx.sessionId, issuedAt: ctx.now ?? Date.now() },
     verified: false,
@@ -354,6 +370,10 @@ export async function sanitize(
   const classifyOutcome = classifyObservation(graph, { ...ctx, vault, now }, input);
   if (!classifyOutcome.ok) return { ok: false, refused: classifyOutcome.refused };
   const { redactions, elements, report } = classifyOutcome;
+
+  // A goal that repeats a value read from THIS page stops the task, as it always has. Scrubbing below is
+  // for values the vault does not know; it must not turn this refusal into a run that carries on.
+  if (scanForVaultValues(goal, vault) !== null) return { ok: false, refused: "VERIFY_VAULT_VALUE_IN_HANDOFF", report };
 
   // ── 8: assemble ───────────────────────────────────────────────────────────────────────────
   const draft = buildHandoffDraft({ redactions, elements }, goal, { ...ctx, now });

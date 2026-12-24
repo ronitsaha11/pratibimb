@@ -85,6 +85,17 @@ describe("the request that goes out", () => {
     }
   });
 
+  it("sends the verified handoff's goal, never the caller's own string", async () => {
+    reply = { status: 200, contentType: "application/json", body: asContent([{ op: "click", target: "#submit" }]) };
+    const { handoff, vault, fill } = await verifiedHandoff();
+    const before = received.length;
+    // A synthetic number the vault does not hold, so no value scan could catch it.
+    await sendToReasoner(localModelReasoner({ endpoint }), { handoff, vault, fill, goal: "Call +91 90000 00077", requestId: REQUEST, sessionId: SESSION, origin: ORIGIN });
+    expect(received).toHaveLength(before + 1);
+    expect(received[before]!).toContain(GOAL);
+    expect(received[before]!).not.toContain("00077");
+  });
+
   it("tells the model which field is empty without telling it what is in any of them", async () => {
     reply = { status: 200, contentType: "application/json", body: asContent([{ op: "click", target: "#submit" }]) };
     await ask();

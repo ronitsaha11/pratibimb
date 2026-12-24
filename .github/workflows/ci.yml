@@ -175,6 +175,19 @@ jobs:
           PRATIBIMB_STRICT_PY_PINS: '1'
         run: python scripts/verify-python.py
 
+      # The Phase 2 vision planner service (ADR-0022 §2.1). Every wheel is pinned by hash, for Python 3.12.
+      # No model is loaded: its answers are supplied by the tests.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Vision planner service tests
+        working-directory: services/vision-planner
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --quiet --no-deps --require-hashes --only-binary=:all: -r requirements.txt -r requirements-test.txt
+          .venv/bin/python -m pytest -q -p no:cacheprovider
+
   # ───────────────────────────────────────────────────────────────────────────────────
   # QG-02 — the coordinate contract, in real browsers.
   #
@@ -216,6 +229,20 @@ jobs:
 
       - name: QG-02 (${{ matrix.browser }})
         run: node tests/browser/qg02/run-qg02.mjs --browser=${{ matrix.browser }}
+
+      # ADR-0023 / B-02: does anything leave the extension that was not verified? The product's own
+      # verifier and sender run in a throwaway extension, so no model and no product build are needed.
+      - name: Egress interception (Invariant E, mechanism 2)
+        if: matrix.browser == 'chromium'
+        run: node tests/browser/egress/run-egress-watch.mjs --out=egress-watch.json
+
+      - name: Upload egress evidence
+        if: always() && matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: egress-watch
+          path: egress-watch.json
+          if-no-files-found: ignore
 
       - name: Upload gate evidence
         if: always()

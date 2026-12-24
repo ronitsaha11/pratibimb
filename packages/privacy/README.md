@@ -26,7 +26,9 @@ local values ─► classify ─► validate ─► tokenise (or mask) ─► ve
 |---|---|---|
 | Classes and tiers | `classes.ts` | The frozen confidentiality classes, narrowed to this scope, and the protection ranking that resolves disagreement upward |
 | Validators | `validators.ts` | Verhoeff (Aadhaar), Indian mobile, calendar DOB, a demo-safe name shape |
+| Identifiers | `identifiers.ts` | PAN, GSTIN (mod-36), IFSC, UPI, payment card (Luhn), vehicle, email |
 | Classification | `classify.ts` | D1 over the field, D2 over the value, the more protective wins |
+| Embedded values | `embedded.ts` | The same validators over a value **inside** longer text: element names, the goal, and a plan's literals. Names only after a few fixed phrases, until D3 |
 | Tokens | `tokens.ts` | `<PII:CLASS:N>`, per-session ordinals, never derived from the value |
 | Hints | `hints.ts` | `{ len, kind, field_role }` — type preserved, content destroyed |
 | Vault | `vault.ts` | Memory-only, session- and origin-scoped, no enumeration, single-use references |

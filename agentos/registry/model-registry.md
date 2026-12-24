@@ -42,6 +42,18 @@ pinned, licence-verified, or run.**
 | Server VLM (upgrade) | `ServerPlanner` | Qwen3-VL-8B-Instruct | Apache-2.0 | **NO — UNKNOWN** | *not pinned* | vLLM | HF weights | — | `PINNED-UNVERIFIED` |
 | **Text reasoner** | `ReasonerClient` | **`Qwen/Qwen2.5-0.5B-Instruct-GGUF`** | Apache-2.0 | **YES — verified at revision (2026-09-14)** | **`9217f5db79a29953eb74d5343926648285ec7e67`** | llama.cpp `b10956` (CPU x64, MIT) | GGUF | **Q4_K_M** | `PINNED` |
 
+### P2-MS02 evidence — recorded 2026-12-24 (W3)
+
+**No model is adopted by this.** Files are pinned by hash in each spike's `harness/pins.json`.
+
+| Role | Model @ revision | Licence, from the card at the revision | Result | Status |
+|---|---|---|---|---|
+| `ServerPlanner` | `Qwen/Qwen3-VL-4B-Instruct-GGUF` @ `1cd86afb`, Q4_K_M + Q8_0 projector, llama.cpp `b10956` CUDA | Apache-2.0 | **ACCEPT** as a runtime: 4,715 MiB, 150/150 valid, p95 449 ms ([P2-MS02a](../../artifacts/experiments/P2-MS02a-vision-planner-runtime/README.md)) | candidate; benchmark missing |
+| `OCRProvider` (recognition) | `PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx` @ `3fafbc3b` | Apache-2.0 | **ACCEPT** as a reader, boxes given: 177/180 exact, 42 MB, p95 51.6 ms ([P2-MS02d](../../artifacts/experiments/P2-MS02d-ocr-recogniser/README.md)). In the browser: 648/648 lines identical in four cells on Windows; Chrome WebGPU ACCEPT, the other three CONDITIONAL on speed ([P2-MS07a](../../artifacts/experiments/P2-MS07a-in-browser-text-reader/README.md)) | candidate; Firefox on Linux missing |
+| `PIIDetector` | `plingampally/meridianpii-hi-v2` @ `ac841197`, INT8 | CC BY 4.0, attribution | **CONDITIONAL**: 222/250 held-out names, 8/120 false alarms ([P2-MS02b](../../artifacts/experiments/P2-MS02b-name-detection-models/README.md)) | candidate; four cells and an ADR missing |
+| `PIIDetector` | `knowledgator/gliner-pii-edge-v1.0` @ `ac1f99e7`, UINT8 | Apache-2.0 | 150/250, no Hindi name found | not selected |
+| `PIIDetector` | `knowledgator/gliner-pii-small-v1.0` @ `d21aad5b`, UINT8 | Apache-2.0 | 134/250, no Hindi name found | not selected |
+
 ### LOOP-2 evidence — recorded 2026-09-14 (W2)
 
 **The first row in this registry to reach `PINNED`, and the first model the product actually calls.**

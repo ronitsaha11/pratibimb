@@ -36,7 +36,7 @@ interface FakeInput {
   value: string;
   disabled: boolean;
   readOnly: boolean;
-  readonly labels: readonly { textContent: string }[];
+  readonly labels: readonly { textContent: string; childNodes: readonly { nodeType: 3; nodeValue: string }[] }[];
   getAttribute(name: string): string | null;
   dispatchEvent(): boolean;
 }
@@ -47,7 +47,7 @@ const input = (id: string, value: string, type: string, label: string, autocompl
   value,
   disabled: false,
   readOnly: false,
-  labels: [{ textContent: label }],
+  labels: [{ textContent: label, childNodes: [{ nodeType: 3, nodeValue: label }] }],
   getAttribute: (name) =>
     name === "type" ? type : name === "autocomplete" ? (autocomplete ?? null) : null,
   dispatchEvent: () => true,
@@ -91,7 +91,7 @@ function boundaryPair() {
   const byId = new Map(inputs.map((element) => [`#${element.id}`, element]));
   const fakeDocument = {
     querySelectorAll: (selector: string) =>
-      selector === "input" ? inputs : inputs.filter((element) => `#${element.id}` === selector),
+      selector.startsWith("input,") ? inputs : inputs.filter((element) => `#${element.id}` === selector),
     querySelector: (selector: string) => byId.get(selector) ?? null,
   };
   vi.stubGlobal("document", fakeDocument);
@@ -183,6 +183,16 @@ describe("the page-value boundary", () => {
       await core.inspect([PHONE, "Chandrayaan-3"]);
       expect(core.reader.holdsLiteral(PHONE)).toEqual({ held: true, piiClass: "PHONE" });
       expect(core.reader.holdsLiteral("Chandrayaan-3")).toEqual({ held: false });
+    });
+  });
+
+  describe("a goal that repeats a value stored from this page", () => {
+    it("is refused in the core realm, and the goal never appears in the traffic", async () => {
+      const { core, ask, traffic } = boundaryPair();
+      const answer = await core.sanitize({ ...ask, goal: `Register ${PHONE} on this form` });
+      expect(answer).toEqual({ ok: false, refused: "VERIFY_VAULT_VALUE_IN_HANDOFF" });
+      expect(core.report.refusals).toEqual(["VERIFY_VAULT_VALUE_IN_HANDOFF"]);
+      expect(traffic()).not.toContain(PHONE);
     });
   });
 

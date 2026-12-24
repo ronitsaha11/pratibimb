@@ -1,0 +1,223 @@
+{
+ "spike": "P2-MS02d",
+ "at": "2026-12-23T21:04:38.922Z",
+ "environment": {
+  "cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+  "node": "v26.13.1",
+  "runtime": "onnxruntime-web 1.29.0, wasm, 1 thread, Node"
+ },
+ "loadMs": 293,
+ "rssMB": 1254,
+ "latencyMs": {
+  "n": 600,
+  "p50": 38.1,
+  "p95": 51.6
+ },
+ "result": {
+  "extraction14up": {
+   "n": 177,
+   "of": 180,
+   "rate": 0.983
+  },
+  "extractionByKind": {
+   "aadhaar": {
+    "n": 35,
+    "of": 36,
+    "rate": 0.972
+   },
+   "pan": {
+    "n": 34,
+    "of": 36,
+    "rate": 0.944
+   },
+   "phone": {
+    "n": 36,
+    "of": 36,
+    "rate": 1
+   },
+   "dob": {
+    "n": 36,
+    "of": 36,
+    "rate": 1
+   },
+   "name": {
+    "n": 36,
+    "of": 36,
+    "rate": 1
+   }
+  },
+  "extractionBySize": {
+   "10": {
+    "n": 57,
+    "of": 60,
+    "rate": 0.95
+   },
+   "12": {
+    "n": 59,
+    "of": 60,
+    "rate": 0.983
+   },
+   "14": {
+    "n": 58,
+    "of": 60,
+    "rate": 0.967
+   },
+   "18": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   },
+   "24": {
+    "n": 59,
+    "of": 60,
+    "rate": 0.983
+   }
+  },
+  "verification14up": {
+   "n": 180,
+   "of": 180,
+   "rate": 1
+  },
+  "verificationSmall": {
+   "n": 120,
+   "of": 120,
+   "rate": 1
+  },
+  "verificationByKind": {
+   "aadhaar": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   },
+   "pan": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   },
+   "phone": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   },
+   "dob": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   },
+   "name": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   }
+  },
+  "verificationBySize": {
+   "10": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   },
+   "12": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   },
+   "14": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   },
+   "18": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   },
+   "24": {
+    "n": 60,
+    "of": 60,
+    "rate": 1
+   }
+  },
+  "accusations": {
+   "n": 3,
+   "of": 1479,
+   "rate": 0.002
+  }
+ },
+ "marks": {
+  "O1": true,
+  "O2": true,
+  "O3": true,
+  "O4": true,
+  "O5": true,
+  "O6": true
+ },
+ "misread": [
+  {
+   "kind": "aadhaar",
+   "size": 24,
+   "font": "Times New Roman",
+   "value": "9509 2327 7213",
+   "clean": "9509 2327/7213"
+  },
+  {
+   "kind": "pan",
+   "size": 14,
+   "font": "Times New Roman",
+   "value": "UARPT6773O",
+   "clean": "UARPT67730"
+  },
+  {
+   "kind": "pan",
+   "size": 10,
+   "font": "Courier New",
+   "value": "PFNPE3148B",
+   "clean": "PENPE3148B"
+  },
+  {
+   "kind": "pan",
+   "size": 12,
+   "font": "Courier New",
+   "value": "LNYPZ4931F",
+   "clean": "LNYP24931F"
+  },
+  {
+   "kind": "pan",
+   "size": 14,
+   "font": "Courier New",
+   "value": "GVEPO9407C",
+   "clean": "GVEP09407C"
+  },
+  {
+   "kind": "phone",
+   "size": 10,
+   "font": "Times New Roman",
+   "value": "+91 91524 38859",
+   "clean": "-919152438859"
+  },
+  {
+   "kind": "phone",
+   "size": 10,
+   "font": "Times New Roman",
+   "value": "+91 61143 47939",
+   "clean": "-91 61143 47939"
+  }
+ ],
+ "survivedUnseen": [],
+ "wrongly": [
+  [
+   "name",
+   "OMKAR QURESHI",
+   "MANPREET KAUR"
+  ],
+  [
+   "name",
+   "Omkar Sandhu",
+   "ANANYA KAUR"
+  ],
+  [
+   "name",
+   "Rahul Chatterjee",
+   "Amit Bhatt"
+  ]
+ ]
+}

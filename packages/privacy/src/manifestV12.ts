@@ -225,7 +225,7 @@ export function parseManifestV12(input: unknown): ManifestParse {
 }
 
 /** Canonical JSON: keys sorted at every depth, no insignificant whitespace. Deterministic. */
-export function canonicalManifestJson(manifest: ManifestV12): string {
+export function canonicalManifestJson(manifest: { readonly manifest_version: string }): string {
   const norm = (x: unknown): unknown => (Array.isArray(x) ? x.map(norm) : isObj(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, norm(x[k])])) : x);
   return JSON.stringify(norm(manifest));
 }

@@ -10,6 +10,7 @@
  */
 export {
   MAX_PLAN_STEPS,
+  PHASE_2_OPERATIONS,
   PLAN_OPERATIONS,
   isParsedPlan,
   parsePlan,
@@ -22,6 +23,8 @@ export {
   type PlanOperation,
   type PlanProvenance,
   type PlanStep,
+  type ScrollStep,
+  type SelectStep,
   type TargetedStep,
 } from "./schema.js";
 
@@ -32,6 +35,8 @@ export {
   type SafeDoneStep,
   type SafeInsertStep,
   type SafePlan,
+  type SafeScrollStep,
+  type SafeSelectStep,
   type SafeStep,
 } from "./display.js";
 
@@ -47,5 +52,7 @@ export {
   type ValidatedInsert,
   type ValidatedLiteralInsert,
   type ValidatedReferenceInsert,
+  type ValidatedScroll,
+  type ValidatedSelect,
   type ValidatedStep,
 } from "./validate.js";

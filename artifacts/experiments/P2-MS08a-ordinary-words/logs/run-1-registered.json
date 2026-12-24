@@ -1,0 +1,155 @@
+{
+ "spike": "P2-MS08a",
+ "at": "2026-12-23T22:33:35.481Z",
+ "environment": {
+  "node": "v26.13.1"
+ },
+ "inputs": {
+  "firefox": "e6571d5f5b9cc35b",
+  "windows": "d2104f27d9b1c9d9",
+  "windowsLabels": 3083,
+  "mark": "⟨hidden⟩"
+ },
+ "result": {
+  "freshNames": {
+   "n": 892,
+   "of": 900,
+   "rate": 0.9911,
+   "byForm": {
+    "title": {
+     "n": 298,
+     "of": 300,
+     "rate": 0.9933
+    },
+    "lower": {
+     "n": 298,
+     "of": 300,
+     "rate": 0.9933
+    },
+    "capitals": {
+     "n": 296,
+     "of": 300,
+     "rate": 0.9867
+    }
+   }
+  },
+  "everyNameAlone": {
+   "n": 304,
+   "of": 307,
+   "rate": 0.9902
+  },
+  "hindi": {
+   "n": 35,
+   "of": 35,
+   "rate": 1
+  },
+  "sameNamesAsP2MS02b": {
+   "n": 250,
+   "of": 250,
+   "rate": 1,
+   "byForm": {
+    "title": {
+     "n": 50,
+     "of": 50,
+     "rate": 1
+    },
+    "lower": {
+     "n": 50,
+     "of": 50,
+     "rate": 1
+    },
+    "capitals": {
+     "n": 50,
+     "of": 50,
+     "rate": 1
+    },
+    "hinglish": {
+     "n": 50,
+     "of": 50,
+     "rate": 1
+    },
+    "hindi": {
+     "n": 50,
+     "of": 50,
+     "rate": 1
+    }
+   }
+  },
+  "ordinaryWordNames": {
+   "alone": {
+    "n": 0,
+    "of": 20,
+    "rate": 0
+   },
+   "withSurname": {
+    "n": 20,
+    "of": 20,
+    "rate": 1
+   }
+  },
+  "cost": {
+   "firefoxHeldOut": {
+    "labelsWhole": {
+     "n": 2630,
+     "of": 3397,
+     "rate": 0.7742
+    },
+    "wordsKept": {
+     "n": 10199,
+     "of": 11110,
+     "rate": 0.918
+    }
+   },
+   "windows": {
+    "labelsWhole": {
+     "n": 2190,
+     "of": 3083,
+     "rate": 0.7103
+    },
+    "wordsKept": {
+     "n": 10364,
+     "of": 11466,
+     "rate": 0.9039
+    }
+   },
+   "governmentAndHinglish": {
+    "labelsWhole": {
+     "n": 114,
+     "of": 120,
+     "rate": 0.95
+    },
+    "wordsKept": {
+     "n": 309,
+     "of": 315,
+     "rate": 0.981
+    }
+   }
+  },
+  "usPerLabel": 2.5
+ },
+ "marks": {
+  "W1": true,
+  "W2": true,
+  "W3": true,
+  "W4": true,
+  "W5": true
+ },
+ "verdict": "ACCEPT",
+ "namesLeft": {
+  "inSentences": [
+   "Rashid Lotha",
+   "Rashid",
+   "rashid grover",
+   "rashid nambiar",
+   "RASHID",
+   "RASHID RAGHAVAN",
+   "RASHID DIXIT",
+   "RASHID BAJAJ"
+  ],
+  "alone": [
+   "Rashid",
+   "Jain",
+   "Brown"
+  ]
+ }
+}

@@ -180,7 +180,7 @@ const EXAMPLE = {
  * than from any value: a field with a reference held something, a field without one did not. So the
  * client tells the model *which field needs filling* without telling it what is in any of them.
  */
-function contextFor(handoff: VerifiedHandoff, goal: string): Record<string, unknown> {
+function contextFor(handoff: VerifiedHandoff): Record<string, unknown> {
   const redactedTargets = new Set(handoff.redactions.map((redaction) => redaction.targetId));
   const fields = handoff.elements
     .filter((element) => element.role === "textbox")
@@ -192,7 +192,8 @@ function contextFor(handoff: VerifiedHandoff, goal: string): Record<string, unkn
   const references = handoff.redactions
     .filter((redaction) => redaction.token !== "")
     .map((redaction) => ({ token: redaction.token, class: redaction.class, hint: redaction.hint }));
-  return { goal, fields, buttons, references };
+  // The VERIFIED goal, never the caller's string: only the handoff's copy has been scrubbed.
+  return { goal: handoff.goal, fields, buttons, references };
 }
 
 /**
@@ -219,7 +220,7 @@ export function localModelReasoner(options: LocalModelOptions = {}): ReasonerCli
           { role: "system", content: SYSTEM },
           { role: "user", content: EXAMPLE.user },
           { role: "assistant", content: EXAMPLE.assistant },
-          { role: "user", content: JSON.stringify(contextFor(request.handoff, request.goal)) },
+          { role: "user", content: JSON.stringify(contextFor(request.handoff)) },
         ],
         temperature: options.temperature ?? 0,
         max_tokens: options.maxTokens ?? 160,

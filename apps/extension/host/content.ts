@@ -9,10 +9,10 @@
 import { createPageAgent } from "@pratibimb/extension-transport";
 
 import { type BoundaryReply, type BoundaryRequest, type CapabilityPayload } from "../host-lib/boundary-protocol";
-import { createPagePrivacyBoundary, type PagePrivacyBoundary } from "../host-lib/page-privacy-boundary";
+import { createPagePrivacyBoundary, forgetWhenHidden, type PagePrivacyBoundary } from "../host-lib/page-privacy-boundary";
 import type { ToContent } from "../host-lib/messages";
 import { serveE6 } from "#e6-probe";
-import { domPageSurface } from "../host-lib/page-surface-dom";
+import { domPageSurface, holdsValueAsText, textWithoutValues } from "../host-lib/page-surface-dom";
 import { connectPageTransport } from "../host-lib/transport-chrome";
 
 /**
@@ -67,6 +67,7 @@ export default defineContentScript({
      * being asked whether it recognises the reply itself.
      */
     const privacy = createPagePrivacyBoundary();
+    forgetWhenHidden(privacy);
 
     const measure = () =>
       Array.from(document.querySelectorAll("a, button, input, select, textarea, label, [role]")).map((el) => {
@@ -74,7 +75,7 @@ export default defineContentScript({
         const s = getComputedStyle(el);
         return {
           selector: el.id ? `#${el.id}` : el.tagName.toLowerCase(),
-          name: (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 60),
+          name: (el.getAttribute("aria-label") || (holdsValueAsText(el) ? "" : textWithoutValues(el))).trim().slice(0, 60),
           rect: { x: r.x, y: r.y, w: r.width, h: r.height },
           cssHidden: s.display === "none" || s.visibility === "hidden" || r.width === 0 || r.height === 0,
         };

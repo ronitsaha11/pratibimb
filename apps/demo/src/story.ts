@@ -273,15 +273,14 @@ export function proposalOf(input: StoryInput): Proposal {
       transport,
       modelFailed,
       waiting: false,
-      steps: record.plan.steps.map((s): ProposedStep =>
-        s.op === "done"
-          ? { kind: "done" }
-          : s.op === "click"
-          ? { kind: "click", targetLabel: labelFor(observation, s.target) }
-          : s.ref
-            ? { kind: "fill-reference", targetLabel: labelFor(observation, s.target), ref: s.ref }
-            : { kind: "fill-literal", targetLabel: labelFor(observation, s.target), marker: s.literalMarker ?? "" }
-      ),
+      steps: record.plan.steps.flatMap((s): ProposedStep[] => {
+        if (s.op === "done") return [{ kind: "done" }];
+        // Phase 2 operations. This demo's parser refuses both by name, so neither reaches a record.
+        if (s.op === "select" || s.op === "scroll") return [];
+        const targetLabel = labelFor(observation, s.target);
+        if (s.op === "click") return [{ kind: "click", targetLabel }];
+        return [s.ref ? { kind: "fill-reference", targetLabel, ref: s.ref } : { kind: "fill-literal", targetLabel, marker: s.literalMarker ?? "" }];
+      }),
     };
   }
 

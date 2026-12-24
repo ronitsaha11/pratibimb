@@ -8,8 +8,9 @@
  *
  * 1. **Target.** If the target field carries a redaction token, a literal is rejected outright,
  *    whatever it contains. A sensitive field is filled by reference or not at all (INV-09).
- * 2. **Shape.** The literal is run through the deterministic detectors. Anything PII-shaped is
- *    rejected and recorded as a **server defect** — the server should have used a reference.
+ * 2. **Shape.** The literal is run through the deterministic detectors, whole and for any value
+ *    inside it. Anything PII-shaped is rejected and recorded as a **server defect** — the server
+ *    should have used a reference.
  * 3. **Vault.** The literal is compared, exactly and normalised, against every value the vault
  *    holds. **A match is not a defect. It is a leak** (INV-10): the server has reproduced a secret it
  *    was never sent, so something upstream failed.
@@ -25,7 +26,7 @@
  * is — not in the result, not in a message, not in a thrown error (INV-21).
  */
 import { type PiiClass } from "./classes.js";
-import { classifyValue } from "./classify.js";
+import { classifyText } from "./embedded.js";
 import { type LiteralOracle } from "./vaultView.js";
 
 export type LiteralCause = "VAULT_LITERAL_ECHO" | "LITERAL_AT_REDACTED_FIELD" | "PII_SHAPED_LITERAL";
@@ -98,7 +99,7 @@ export function checkLiteral(literal: string, ctx: LiteralContext): LiteralVerdi
   }
 
   // 2 — the shape check.
-  const shapeClass = classifyValue(literal, ctx.today ?? new Date());
+  const shapeClass = classifyText(literal, ctx.today ?? new Date());
   if (shapeClass !== "UNKNOWN") {
     findings.push({ cause: "PII_SHAPED_LITERAL", severity: "PLAN_DEFECT", piiClass: shapeClass });
   }

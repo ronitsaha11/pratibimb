@@ -62,6 +62,11 @@ export type PlanRefusalCause =
   | "DUPLICATE_TARGET"
   | "NO_EXECUTABLE_STEP"
   | "MORE_THAN_ONE_CLICK"
+  | "MORE_THAN_ONE_ACTION"
+  | "TARGET_NOT_SELECTABLE"
+  | "OPTION_NOT_OFFERED"
+  | "TARGET_HOLDS_PRIVATE_VALUE"
+  | "NOTHING_TO_SCROLL"
   | "CLICK_BEFORE_INSERT"
   | "PRIVACY_REFUSED"
   | "LITERAL_REFUSED"
@@ -130,7 +135,26 @@ export interface ValidatedDone {
   readonly index: number;
 }
 
-export type ValidatedStep = ValidatedInsert | ValidatedClick | ValidatedDone;
+/** One offered option of one dropdown. */
+export interface ValidatedSelect {
+  readonly op: "select";
+  readonly index: number;
+  readonly target: string;
+  readonly option: number;
+}
+
+/** One bounded movement of the page. The frame it was planned on is unusable afterwards (ADR-0018). */
+export interface ValidatedScroll {
+  readonly op: "scroll";
+  readonly index: number;
+  readonly direction: "up" | "down";
+  readonly viewports: number;
+}
+
+export type ValidatedStep = ValidatedInsert | ValidatedClick | ValidatedDone | ValidatedSelect | ValidatedScroll;
+
+/** The steps that act on the page. A turn has one of them, whatever its kind. */
+const ACTS: ReadonlySet<ValidatedStep["op"]> = new Set(["click", "select", "scroll"]);
 
 export interface PlanRefusal {
   readonly cause: PlanRefusalCause;
@@ -186,6 +210,13 @@ export interface PlanValidationContext {
   readonly fill: FillGrounding;
   /** Which targets this client is willing to act on: present, visible, enabled. */
   readonly actionableTargets: ReadonlySet<string>;
+  /**
+   * ADR-0021 — for each dropdown, the option indexes this client OFFERED (`offerOptions`). Absent means
+   * none was offered, so every `select` is refused.
+   */
+  readonly selectable?: ReadonlyMap<string, ReadonlySet<number>>;
+  /** ADR-0021 — which way the page can still move. Absent means it cannot. */
+  readonly scrollable?: { readonly up: boolean; readonly down: boolean };
   readonly today?: Date;
 }
 
@@ -243,6 +274,13 @@ export function validatePlan(plan: Plan, ctx: PlanValidationContext): PlanValida
       checked.push({ op: "done", index });
       continue;
     }
+    if (step.op === "scroll") {
+      if (ctx.scrollable?.[step.direction] !== true) {
+        return refuse({ cause: "NOTHING_TO_SCROLL", at: index, detail: "the page cannot move that way." }, checked);
+      }
+      checked.push({ op: "scroll", index, direction: step.direction, viewports: step.viewports });
+      continue;
+    }
     const target = step.target;
 
     // ── target identity ─────────────────────────────────────────────────────────────────────
@@ -258,7 +296,25 @@ export function validatePlan(plan: Plan, ctx: PlanValidationContext): PlanValida
     }
     seen.add(`${step.op}:${target}`);
 
+    if (step.op === "select") {
+      // Choosing a state can replace the list of districts. What follows has to be planned on that page.
+      if (checked.some((s) => ACTS.has(s.op))) {
+        return refuse({ cause: "MORE_THAN_ONE_ACTION", at: index, target, detail: "a plan performs one action; the next one is planned on the page that action produces." }, checked);
+      }
+      const offered = ctx.selectable?.get(target);
+      if (!offered) return refuse({ cause: "TARGET_NOT_SELECTABLE", at: index, target, detail: "the element is not a dropdown this client offered." }, checked);
+      if (!ctx.actionableTargets.has(target)) return refuse({ cause: "TARGET_NOT_ACTIONABLE", at: index, target, detail: "the element is not present, visible and enabled." }, checked);
+      // Its present choice is private, and a plan may not overwrite what it cannot see.
+      if (ctx.redactedTargets.has(target)) return refuse({ cause: "TARGET_HOLDS_PRIVATE_VALUE", at: index, target, detail: "the dropdown holds a private value; change it yourself." }, checked);
+      if (!offered.has(step.option)) return refuse({ cause: "OPTION_NOT_OFFERED", at: index, target, detail: "the option does not exist, is disabled, or was withheld as private." }, checked);
+      checked.push({ op: "select", index, target, option: step.option });
+      continue;
+    }
+
     if (step.op === "click") {
+      if (checked.some((s) => s.op === "select")) {
+        return refuse({ cause: "MORE_THAN_ONE_ACTION", at: index, target, detail: "a plan performs one action; the next one is planned on the page that action produces." }, checked);
+      }
       // One action per turn (stage 12 repeats the loop for the next one). A second click would be
       // silently dropped by the orchestrator, which acts once — so it is refused here, by name.
       if (checked.some((s) => s.op === "click")) {
@@ -301,7 +357,7 @@ export function validatePlan(plan: Plan, ctx: PlanValidationContext): PlanValida
     return { ok: true, steps: checked, needsHuman: [], declaresDone: true };
   }
 
-  if (!checked.some((s) => s.op === "click")) {
+  if (!checked.some((s) => ACTS.has(s.op))) {
     return refuse(
       { cause: "NO_EXECUTABLE_STEP", detail: "the plan proposes no action, so there is nothing to authorise." },
       checked
