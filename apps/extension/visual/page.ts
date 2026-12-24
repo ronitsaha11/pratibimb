@@ -5,39 +5,115 @@
  * filled from the page's fields when a look starts and destroyed when it ends, when the next one starts, or when
  * the person leaves the tab (INV-06).
  *
- * WHAT GOES OUT is listed words, rectangles, a boolean and a class. The text it is asked about comes in as a reply
+ * THE BUTTONS A PERSON CAN CHOOSE FROM are remembered here as elements, never as text, until the next look or until the
+ * person leaves the tab. Only this realm can say that a button is the very same element as before (ADR-0020 §2.4).
+ *
+ * WHAT GOES OUT is listed words, rectangles, ids, a boolean and a class. The text it is asked about comes in as a reply
  * to its own question, and is never repeated.
  */
-import { classifyObserved, createVault, planReveals, type FrameReading, type Vault } from "@pratibimb/privacy";
+import { classifyObserved, createVault, planReveals, type FrameReading, type Rect, type Vault } from "@pratibimb/privacy";
 import { observedFieldsFromDom } from "../host-lib/page-privacy-boundary";
 import { readFrame } from "../host-lib/reveal-reading";
-import type { FromPage, ToPage, VisualBuild } from "./contract";
+import type { FromPage, NotAButton, ToPage, VisualBuild } from "./contract";
+import { contains, MAX_SURFACES, overlap, type StillThereRefusal, type VisualTarget } from "./targets";
 
 /** The attributes that can move or show something. As in `page-surface-dom.ts`, plus what a field shows. */
 const WATCHED = ["class", "style", "hidden", "disabled", "open", "src", "value", "placeholder", "dir", "lang"];
 
+const CONTROLS = "button,a[href],summary,input:is([type=submit],[type=button],[type=reset],[type=image]),[role=button],[role=link],[role=menuitem],[role=tab]";
+const DRAWINGS = "canvas,img";
+const boxOf = (e: Element): Rect => {
+  const { x, y, width: w, height: h } = e.getBoundingClientRect();
+  return { x, y, w, h };
+};
+const sameBox = (a: Rect, b: Rect): boolean => a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h;
+
+/** Where this page shows a drawing that could hold a word. Rectangles, and nothing about the drawing. */
+function drawings(): readonly Rect[] {
+  const view: Rect = { x: 0, y: 0, w: innerWidth, h: innerHeight };
+  const found = Array.from(document.querySelectorAll(DRAWINGS)).filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map(boxOf).filter((r) => r.w >= 16 && r.h >= 8 && overlap(r, view) > 0);
+  return found.length > MAX_SURFACES ? [] : found;
+}
+
+/** The element all of this place belongs to, or `null`: the middle and the four corners must agree. */
+function elementAt(r: Rect, wanted: string): Element | null {
+  const dx = Math.min(2, r.w / 4);
+  const dy = Math.min(2, r.h / 4);
+  const points = [[r.x + r.w / 2, r.y + r.h / 2], [r.x + dx, r.y + dy], [r.x + r.w - dx, r.y + dy], [r.x + dx, r.y + r.h - dy], [r.x + r.w - dx, r.y + r.h - dy]] as const;
+  const found = points.map(([x, y]) => document.elementFromPoint(x, y)?.closest(wanted) ?? null);
+  return found.every((e) => e === found[0]) ? found[0]! : null;
+}
+
 export const visualPage: VisualBuild["page"] = () => {
-  let now: { readonly look: string; readonly vault: Vault; readonly before: FrameReading; readonly changes: MutationObserver; changed: number } | null = null;
+  let now: { readonly look: string; readonly vault: Vault; readonly before: FrameReading; readonly surfaces: readonly Rect[]; after: FrameReading | null; readonly changes: MutationObserver; changed: number } | null = null;
+  let offered: { readonly look: string; readonly elements: ReadonlyMap<string, Element>; readonly changes: MutationObserver; changed: number } | null = null;
+  const forget = (): void => {
+    offered?.changes.disconnect();
+    offered = null;
+  };
   const end = (): void => {
     now?.vault.destroy();
     now?.changes.disconnect();
     now = null;
   };
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") end();
+    if (document.visibilityState === "hidden") end(), forget();
   });
   const refuse = (refused: string): FromPage => ({ ok: false, refused });
+
+  function watch(count: (records: number) => void): MutationObserver {
+    const changes = new MutationObserver((records) => count(records.length));
+    changes.observe(document, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: WATCHED });
+    return changes;
+  }
+
+  /** Is this a place a click would reach as one control, or as one drawing with nothing of the page over it? */
+  function buttonAt(t: VisualTarget, reading: FrameReading, vault: Vault): Element | NotAButton {
+    if (vault.holdsLiteral(t.label).held) return "HELD_BY_VAULT";
+    const element = elementAt(t.rect, t.source === "label" ? CONTROLS : DRAWINGS);
+    if (element === null) return "NOT_A_CONTROL";
+    if (element.closest(":disabled,[aria-disabled=true],[inert]") !== null) return "DISABLED";
+    if (t.source === "drawn") {
+      // An overlay that ignores the pointer is not in a hit test, and is in the picture. So the word must be the drawing's own.
+      const own = boxOf(element);
+      const others = [...reading.blockers.filter((b) => !sameBox(b, own)), ...reading.candidates.flatMap((c) => c.rects)];
+      if (!contains(own, t.rect, 1) || others.some((b) => overlap(b, t.rect) > 0)) return "COVERED";
+    }
+    return element;
+  }
+
+  function aim(m: Extract<ToPage, { step: "AIM" }>, look: NonNullable<typeof now>): FromPage {
+    const quiet = look.changed + look.changes.takeRecords().length === 0 && look.after !== null;
+    const elements = new Map<string, Element>();
+    const not: Partial<Record<NotAButton, number>> = {};
+    for (const t of quiet ? m.targets : []) {
+      const found = buttonAt(t, look.after!, look.vault);
+      if (typeof found === "string") not[found] = (not[found] ?? 0) + 1;
+      else elements.set(t.id, found);
+    }
+    let same: true | StillThereRefusal | null = null;
+    if (m.was !== null) {
+      const then = offered?.look === m.was.look ? offered : null;
+      const element = then?.elements.get(m.was.id);
+      if (then === null || element === undefined) same = "NOT_CHECKED";
+      else if (!quiet || then.changed + then.changes.takeRecords().length > 0) same = "PAGE_CHANGED";
+      else same = elements.get(m.was.now) === element && element.isConnected ? true : "ANOTHER_ELEMENT";
+    }
+    forget();
+    const mine = { look: m.look, elements, changed: 0, changes: watch((n) => { mine.changed += n; }) };
+    offered = mine;
+    return { ok: true, step: "AIM", buttons: [...elements.keys()], not, same };
+  }
 
   function begin(look: string): FromPage {
     end();
     if (document.visibilityState !== "visible") return refuse("PAGE_HIDDEN");
     const vault = createVault({ sessionId: look, origin: location.origin });
     for (const field of observedFieldsFromDom(location.origin)) if (field.value.trim() !== "") vault.store({ piiClass: classifyObserved(field).effective, value: field.value });
-    const changes = new MutationObserver((records) => {
-      if (now !== null) now.changed += records.length;
+    const changes = watch((n) => {
+      if (now !== null) now.changed += n;
     });
-    changes.observe(document, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: WATCHED });
-    now = { look, vault, before: readFrame(0), changes, changed: 0 };
+    now = { look, vault, before: readFrame(0), surfaces: drawings(), after: null, changes, changed: 0 };
     const { w, h, dpr } = now.before.viewport;
     return { ok: true, step: "BEFORE", viewport: { w, h, dpr } };
   }
@@ -49,8 +125,13 @@ export const visualPage: VisualBuild["page"] = () => {
     if (m.step === "END") return end(), { ok: true, step: "END" };
     if (m.step === "AFTER") {
       const changed = now.changed + now.changes.takeRecords().length;
-      return { ok: true, step: "AFTER", plan: planReveals({ before: now.before, after: readFrame(changed), vault: now.vault }) };
+      now.after = readFrame(changed);
+      // A drawing counts only where both readings found it, as a label does.
+      const again = drawings();
+      const surfaces = now.surfaces.filter((s) => again.some((r) => sameBox(r, s)));
+      return { ok: true, step: "AFTER", plan: planReveals({ before: now.before, after: now.after, vault: now.vault }), surfaces };
     }
+    if (m.step === "AIM") return aim(m, now);
     const got = (await chrome.runtime.sendMessage({ target: "offscreen", kind: "VISUAL_COLLECT", look: m.look, nonce: m.nonce })) as { released?: boolean; text?: string } | undefined;
     if (got?.released !== true || typeof got.text !== "string") return refuse("NOT_RELEASED");
     // The look may have ended while the question was on its way. Then there is no vault to ask.

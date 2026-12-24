@@ -1,21 +1,28 @@
 /**
  * THE VISUAL BUILD'S OFFSCREEN PART: the only realm that ever holds pixels of a page.
  *
- *   read the page → take ONE frame → read the page again → cover everything but the proven labels (ADR-0019)
+ *   read the page → take ONE frame → read the page again → read the words drawn in its canvases and images (ADR-0020)
+ *     → cover everything but the proven labels (ADR-0019)
  *     → encode, read every label back, ask the vault, cover more or block (ADR-0024) → keep the result for the panel
  *
- * AND THEN IT STOPS. Nothing is sent. The verified picture is kept only so that the person can see what would be
+ * AND THEN IT STOPS. Nothing is sent, and nothing is clicked. A person may choose one button, and then all of this runs
+ * once more to see whether that button is still the same one.
+ *
+ * WHAT A DRAWING SAYS is compared with our word list here and dropped. A drawn word stays covered in the picture.
+ * The verified picture is kept only so that the person can see what would be
  * shared, until the next look. Its bytes go to the side panel as a reply and to no one else.
  *
  * THE RAW FRAME IS ONE BUFFER, covered in place. The canvas it was drawn on is emptied at once, and the track is
  * stopped whatever happens.
  */
-import { WEBP_QUALITY, plainWebp, verifyByReadingBack, type HeldLiteral, type PixelRect, type ReadBackFrame, type RevealPlan, type RgbaFrame, type ShownRegion } from "@pratibimb/privacy";
+import { WEBP_QUALITY, plainWebp, verifyByReadingBack, type HeldLiteral, type PixelRect, type ReadBackFrame, type Rect, type RevealPlan, type RgbaFrame, type ShownRegion } from "@pratibimb/privacy";
 import { coverFrame } from "../host-lib/default-mask";
 import { identityOf, isFromContentScript, isFromSidePanel, isFromThisExtension } from "../host-lib/messages";
 import { TEXT_READER_WORKER_SCRIPT } from "../host-lib/text-reader-pin";
+import { createTr01Host, spawnTr01Worker } from "../host-lib/tr01-host";
 import { createReleaseAuthority } from "../host-lib/value-release";
-import type { FromPage, LookReport, ToPage, VisualBuild } from "./contract";
+import { isApproval, type Approval, type FromPage, type LookReport, type ToPage, type VisualBuild } from "./contract";
+import { findAgain, inFrame, MAX_LINES, onlySurfaces, targetsOf, type VisualTarget } from "./targets";
 
 interface Page {
   readonly tabId: number;
@@ -111,11 +118,37 @@ async function encode(frame: RgbaFrame): Promise<{ bytes: Uint8Array; decoded: R
 export const visualRealm: VisualBuild["realm"] = () => {
   const questions = createReleaseAuthority<string>();
   const reader = createReader();
+  const lines = createTr01Host({ spawn: spawnTr01Worker });
   let looking = false;
   let last: ReadBackFrame | null = null;
+  /** The buttons of the last picture. Gone as soon as another look starts, so an approval works once. */
+  let offered: { readonly look: string; readonly documentId: string; readonly targets: readonly VisualTarget[] } | null = null;
 
-  async function look(page: Page, handle: string): Promise<LookReport> {
+  /** The words drawn in the page's canvases and images. A failure finds no button. It never uncovers or blocks anything. */
+  async function readDrawings(frame: RgbaFrame, surfaces: readonly Rect[], scale: number): Promise<{ readonly drawn: readonly { text: string; rect: PixelRect }[]; readonly drawings: number | string }> {
+    const places = surfaces.map((s) => inFrame(s, scale, frame)).filter((s): s is PixelRect => s !== null);
+    if (places.length === 0) return { drawn: [], drawings: 0 };
+    const only = onlySurfaces(frame, places);
+    try {
+      const found = await lines.detect(only);
+      if (!found.ok) return { drawn: [], drawings: found.code };
+      if (found.detections.length > MAX_LINES) return { drawn: [], drawings: "TOO_MANY_LINES" };
+      const rects = found.detections.map((d) => inFrame(d, 1, frame)).filter((r): r is PixelRect => r !== null);
+      const texts = rects.length === 0 ? [] : await inTime(reader.read(only, rects), ASK_TTL_MS, "READER_TIMEOUT");
+      return { drawn: rects.map((rect, i) => ({ rect, text: texts[i] ?? "" })), drawings: places.length };
+    } catch {
+      return { drawn: [], drawings: "DRAWINGS_NOT_READ" };
+    } finally {
+      only.rgba.fill(0);
+    }
+  }
+
+  async function look(page: Page, handle: string, approve: Approval | null): Promise<LookReport> {
     const id = crypto.randomUUID();
+    // Spent here, whatever happens next (ADR-0018 §2.3).
+    const was = approve !== null && offered?.look === approve.look && offered.documentId === page.documentId ? (offered.targets.find((t) => t.id === approve.id) ?? null) : null;
+    offered = null;
+    if (approve !== null && was === null) return { looked: false, refused: "UNKNOWN_BUTTON" };
     const ms: Record<string, number> = {};
     const timed = async <T>(name: string, work: () => Promise<T> | T): Promise<T> => {
       const t = performance.now();
@@ -136,6 +169,8 @@ export const visualRealm: VisualBuild["realm"] = () => {
       const frame = await timed("capture", () => takeFrame(handle, viewport));
       const after = await timed("after", () => ask({ step: "AFTER", look: id }));
       const plan: RevealPlan = after.ok && after.step === "AFTER" ? after.plan : { reveals: [], viewport, nothing: "CHECK_FAILED", withheld: {} };
+      // While the frame still has its pixels, and only when the page could be measured at all.
+      const { drawn, drawings } = after.ok && after.step === "AFTER" && plan.nothing === null ? await timed("drawings", () => readDrawings(frame, after.surfaces, viewport.dpr)) : { drawn: [], drawings: 0 };
       const covered = coverFrame({ frame, plan, geometry: { dpr: viewport.dpr, zoom: 1, viewportCss: { w: viewport.w, h: viewport.h }, captureSize: { w: frame.width, h: frame.height }, scroll: { x: 0, y: 0 }, origin: "" } });
       if (covered.outcome === "REFUSED") return { looked: true, verdict: "BLOCKED", reason: covered.code, attempts: 0, ms };
       if (covered.nothing !== null) return { looked: true, verdict: "BLOCKED", reason: covered.nothing, attempts: 0, ms };
@@ -148,9 +183,16 @@ export const visualRealm: VisualBuild["realm"] = () => {
       };
       const out = await timed("verify", () => verifyByReadingBack({ frame, shown, ports: { encode, read: (f, rects) => reader.read(f, rects), holdsSurvivor } }));
       if (out.verdict === "BLOCKED") return { looked: true, verdict: "BLOCKED", reason: out.reason, attempts: out.report.attempts, ms };
+      const found = targetsOf({ shown: out.frame.shown, drawn, scale: viewport.dpr });
+      const again = was === null ? null : findAgain(was, found);
+      const aimed = await timed("aim", () => ask({ step: "AIM", look: id, targets: found, was: approve !== null && again?.ok ? { ...approve, now: again.target.id } : null }));
+      const targets = aimed.ok && aimed.step === "AIM" ? found.filter((t) => aimed.buttons.includes(t.id)) : [];
+      const same = again === null ? null : !again.ok ? again.refused : aimed.ok && aimed.step === "AIM" ? (aimed.same ?? "NOT_CHECKED") : "NOT_CHECKED";
+      const approved = same === null ? null : same === true && again?.ok ? ({ ok: true, id: again.target.id } as const) : ({ ok: false, refused: same === true ? "NOT_CHECKED" : same } as const);
+      offered = { look: id, documentId: page.documentId, targets };
       last = out.frame;
       const area = out.frame.shown.reduce((n, s) => n + s.rect.w * s.rect.h, 0);
-      return { looked: true, verdict: "VERIFIED", words: out.frame.shown.map((s) => s.word), attempts: out.report.attempts, shownShare: +(area / (frame.width * frame.height)).toFixed(4), bytes: out.frame.bytes.length, ms };
+      return { looked: true, verdict: "VERIFIED", words: out.frame.shown.map((s) => s.word), buttons: { look: id, viewport: { w: viewport.w, h: viewport.h }, targets, not: aimed.ok && aimed.step === "AIM" ? aimed.not : {}, drawings, approved }, attempts: out.report.attempts, shownShare: +(area / (frame.width * frame.height)).toFixed(4), bytes: out.frame.bytes.length, ms };
     } finally {
       questions.revokeAll();
       void ask({ step: "END", look: id }).catch(() => undefined);
@@ -159,13 +201,14 @@ export const visualRealm: VisualBuild["realm"] = () => {
 
   return {
     serve(message, sender, reply) {
-      const m = message as { kind?: unknown; tabId?: number; frameId?: number; documentId?: string; handle?: string; look?: string; nonce?: string };
+      const m = message as { kind?: unknown; tabId?: number; frameId?: number; documentId?: string; handle?: string; look?: string; nonce?: string; approve?: unknown };
       if (m?.kind === "VISUAL_LOOK") {
         // Only the service worker: this extension, no tab, and not one of its pages.
         if (!isFromThisExtension(sender) || sender.tab || isFromSidePanel(sender)) return reply({ looked: false, refused: "SENDER_NOT_ACCEPTED" }), true;
+        if (m.approve !== undefined && !isApproval(m.approve)) return reply({ looked: false, refused: "BAD_REQUEST" }), true;
         if (looking) return reply({ looked: false, refused: "ALREADY_LOOKING" }), true;
         looking = true;
-        look({ tabId: m.tabId!, frameId: m.frameId!, documentId: m.documentId! }, m.handle!)
+        look({ tabId: m.tabId!, frameId: m.frameId!, documentId: m.documentId! }, m.handle!, isApproval(m.approve) ? m.approve : null)
           .catch((e: unknown): LookReport => ({ looked: false, refused: e instanceof Error && /^[A-Z_]{3,40}$/.test(e.message) ? e.message : "CAPTURE_FAILED" }))
           .then((report) => {
             looking = false;

@@ -8,7 +8,7 @@
 import { createCaptureAuthority } from "../host-lib/capture-authority";
 import { identityOf, isFromContentScript, isFromSidePanel } from "../host-lib/messages";
 import { isFromOffscreenDocument } from "../host-lib/transport-chrome";
-import type { ToPage, VisualBuild } from "./contract";
+import { isApproval, type ToPage, type VisualBuild } from "./contract";
 
 const ANSWER_MS = 1_500;
 
@@ -38,7 +38,8 @@ export const visualWorker: VisualBuild["worker"] = ({ ensureOffscreen }) => {
     });
 
   /** One look, because a person pressed for it. A refusal is reported and not retried (ADR-0018 §2.1). */
-  async function look(): Promise<unknown> {
+  async function look(approve: unknown): Promise<unknown> {
+    if (approve !== undefined && !isApproval(approve)) return { looked: false, refused: "BAD_REQUEST" };
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
     if (typeof tab?.id !== "number") return { looked: false, refused: "NO_TAB" };
     const page = await whoIsIn(tab.id);
@@ -47,7 +48,7 @@ export const visualWorker: VisualBuild["worker"] = ({ ensureOffscreen }) => {
     const ticket = await capture.ticketFor(tab.id, page.documentId);
     if (!ticket.ok) return { looked: false, refused: ticket.refused };
     if (ticket.route !== "GESTURE_STREAM") return { looked: false, refused: "NOT_THE_GESTURE_ROUTE" };
-    return chrome.runtime.sendMessage({ target: "offscreen", kind: "VISUAL_LOOK", tabId: tab.id, ...page, handle: ticket.handle });
+    return chrome.runtime.sendMessage({ target: "offscreen", kind: "VISUAL_LOOK", tabId: tab.id, ...page, handle: ticket.handle, ...(approve === undefined ? {} : { approve: { look: approve.look, id: approve.id } }) });
   }
 
   return {
@@ -55,12 +56,12 @@ export const visualWorker: VisualBuild["worker"] = ({ ensureOffscreen }) => {
       if (typeof tab.id === "number") capture.grant(tab.id);
     },
     serve(message, sender, reply) {
-      const m = message as { kind?: unknown; tabId?: number; frameId?: number; documentId?: string; body?: ToPage };
+      const m = message as { kind?: unknown; tabId?: number; frameId?: number; documentId?: string; body?: ToPage; approve?: unknown };
       const answer = (work: Promise<unknown>): true => {
         work.then(reply, () => reply({ ok: false, looked: false, refused: "FAILED" }));
         return true;
       };
-      if (m?.kind === "VISUAL_LOOK_REQUEST") return isFromSidePanel(sender) ? answer(look()) : (reply({ looked: false, refused: "SENDER_NOT_ACCEPTED" }), true);
+      if (m?.kind === "VISUAL_LOOK_REQUEST") return isFromSidePanel(sender) ? answer(look(m.approve)) : (reply({ looked: false, refused: "SENDER_NOT_ACCEPTED" }), true);
       if (m?.kind === "VISUAL_HERE") {
         const { tabId, frameId, documentId } = identityOf(sender);
         if (isFromContentScript(sender) && tabId !== null && frameId === 0 && documentId !== null) asked.get(tabId)?.({ frameId, documentId });

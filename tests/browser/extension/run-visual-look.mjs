@@ -12,15 +12,14 @@
  * the tab be captured. That a real click is enough, and that the panel's button may ask again, needs a person
  * (ADR-0009, ADR-0018 §3). Everything after the permission is the build's own code.
  */
-import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CHROME, openWith } from "../support/visual-chrome.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../.."); const EXT = join(ROOT, "apps/extension/.output/visual/chrome-mv3"); const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
-const CHROME = [process.env.CHROME_PATH, "C:/Program Files/Google/Chrome/Application/chrome.exe"].find((p) => p && existsSync(p)); if (!CHROME || !existsSync(join(EXT, "manifest.json"))) { console.error("needs CHROME_PATH and a visual build"); process.exit(2); }
+if (!CHROME || !existsSync(join(EXT, "manifest.json"))) { console.error("needs CHROME_PATH and a visual build"); process.exit(2); }
 const M = "#ff00ff"; const PIC = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40"><text x="4" y="26" font-size="22" fill="${M}">90000 00002</text></svg>`)}`;
 const at = (x, y, html, style = "") => `<div style="position:absolute;white-space:nowrap;left:${x}px;top:${y}px;${style}">${html}</div>`; const p = (t) => `<span class="p">${t}</span>`;
 const BODY = [at(30, 20, "<h2 style='margin:0'>Address</h2>"), at(330, 20, p("Ramesh Kumar"), "font-size:24px"), at(30, 80, "<label for=a>Mobile number</label>"), at(30, 104, "<input id=a type=tel autocomplete=tel value='9000000002'>"), at(330, 80, "<label for=b>Full name</label>"), at(330, 104, "<input id=b autocomplete=name value='Ramesh Kumar'>"), at(30, 160, "<label for=c>PAN</label>"), at(30, 184, "<textarea id=c rows=1>ABCPE1284F</textarea>"), at(330, 160, "<label>Date of birth</label>"), at(330, 184, p("12/04/1998")), at(30, 250, `<img src="${PIC}" width=200 height=40>`), at(330, 250, `<canvas id=cv width=200 height=40></canvas>`), at(30, 320, `<button id=go>Submit</button>`), at(130, 320, "<button>Next</button>"), at(330, 320, `<button>Signed in as ${p("Ramesh")}</button>`), at(30, 380, "Email"), at(24, 382, p("Ramesh K"), "pointer-events:none")].join("");
@@ -28,15 +27,7 @@ const page = (extra = "") => `<!doctype html><meta charset=utf-8><title>Form</ti
 const PAGES = { "/form": page(), "/unmeasurable": page("h2::after{content:'Ramesh';position:absolute;left:0;top:60px;color:#f0f}"), "/moving": page("@keyframes m{to{transform:translate(-290px,60px)}}div:nth-child(2) .p{display:inline-block;animation:m .3s linear infinite alternate}") };
 const arrivals = []; const web = createServer((q, r) => { arrivals.push(q.url); r.setHeader("content-type", "text/html"); r.statusCode = PAGES[q.url] ? 200 : 404; r.end(PAGES[q.url] ?? ""); }); await new Promise((ok) => web.listen(0, "127.0.0.1", ok)); const origin = `http://127.0.0.1:${web.address().port}`; const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-async function open(flags = []) {
-  const profile = mkdtempSync(join(tmpdir(), "visual-look-")); const chrome = spawn(CHROME, ["--remote-debugging-pipe", "--enable-unsafe-extension-debugging", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--headless=new", "--window-size=1280,860", ...flags, "about:blank"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] }); const gone = new Promise((ok) => chrome.on("exit", ok)); chrome.stdio[3].on("error", () => 0);
-  let id = 0; let buffer = ""; const waiting = new Map(); const events = []; chrome.stdio[4].on("data", (d) => { buffer += d; for (let i; (i = buffer.indexOf("\0")) >= 0; ) { const m = JSON.parse(buffer.slice(0, i)); buffer = buffer.slice(i + 1); if (waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } else if (m.method) events.push(m); } });
-  const send = (method, params = {}, sessionId) => new Promise((ok, no) => { const n = ++id; waiting.set(n, (m) => (m.error ? no(new Error(`${method}: ${m.error.message}`)) : ok(m.result))); chrome.stdio[3].write(JSON.stringify({ id: n, method, params, ...(sessionId ? { sessionId } : {}) }) + "\0"); });
-  const attach = async (match) => { for (let i = 0; i < 80; i += 1) { const t = (await send("Target.getTargets")).targetInfos.find(match); if (t) return { targetId: t.targetId, session: (await send("Target.attachToTarget", { targetId: t.targetId, flatten: true })).sessionId }; await pause(100); } throw new Error("target not found"); };
-  const evaluate = async (s, expression) => { const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true, userGesture: true }, s); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? "evaluate failed"); return r.result.value; };
-  return { send, attach, evaluate, events, extension: (await send("Extensions.loadUnpacked", { path: EXT })).id, async close() { await Promise.race([send("Browser.close").catch(() => 0), gone]); await gone; rmSync(profile, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 }); } };
-}
-const first = await open(); const extension = first.extension; await first.close();
+const open = (flags) => openWith(EXT, flags); const first = await open(); const extension = first.extension; await first.close();
 const b = await open([`--allowlisted-extension-id=${extension}`]); const record = { check: "Phase 2 visual build: one look", at: new Date().toISOString(), results: {} };
 try {
   record.chrome = (await b.send("Browser.getVersion")).product; const sw = await b.attach((t) => t.type === "service_worker" && t.url.includes(extension)); await b.send("Network.enable", {}, sw.session).catch(() => 0);
