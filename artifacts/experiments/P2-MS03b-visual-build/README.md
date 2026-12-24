@@ -58,6 +58,19 @@ worker after about 30 seconds, so a later look would have said that the page is 
 each time, and Chrome attests the document. `logs/w3-look-2.json` is the run after that change, with one more mark: after the
 worker is stopped, the build asks for a click and takes no picture.
 
+## A person's clicks — measured, 2026-12-24
+
+The owner ran the demo in Chrome 159, without the switch that allows capture (`logs/person-2026-12-24T03-18-22-643Z.json`).
+
+| | |
+|---|---|
+| a real toolbar click, then the panel's button | a verified picture, 8 labels |
+| the button again, twice, with no reload in between | a verified picture both times |
+| after a reload (the page was reloaded four times) | **no press recorded** |
+
+So the answer to ADR-0018 §3 is **yes**: a press in the panel may take another picture under the same toolbar click. The log
+does not show whether the toolbar was clicked again between the presses. The steps on the page asked for no such click.
+
 ## Conclusion
 
 **ACCEPT** as a development build. It shows the person what would be shared, and **sends nothing**: no sender and no
@@ -65,8 +78,9 @@ planner address is in its bundle.
 
 ## Limits
 
-- **No person has clicked.** That a real toolbar click is enough, and that the panel's button may ask again under it, is
-  still UNKNOWN (ADR-0018 §3).
+- **One person, one sitting, one Chrome.** Whether the button still works minutes after the click was not tried.
+- **After a reload, no press by a person is recorded.** The demo then logged only answers, so it could not tell "not pressed"
+  from "no answer". It now logs both. The same steps with scripted presses gave an answer every time.
 - The recogniser is packaged here and **not adopted**: Firefox on Linux is unmeasured (P2-MS07a).
 - Local test pages only, one window size, one display scale. Chrome only.
 - Hosted CI cannot build either extension, because the TR-01 file is not in the repository.

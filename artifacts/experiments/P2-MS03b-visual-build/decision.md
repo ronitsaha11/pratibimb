@@ -12,4 +12,4 @@ decided_by: Phase 2 technical lead, against the privacy-security-engineer and br
 | Is the Phase 1 product changed? | **No**, byte for byte |
 | Is a private value readable in the picture? | **No**, on these pages |
 | Is anything sent? | **No**, and nothing in the bundle could |
-| What is still needed? | A person's click, #95 merged, and ADR-0024 approved before any send |
+| What is still needed? | #95 merged, and ADR-0024 approved before any send. A person's press after a reload is still to be recorded |
