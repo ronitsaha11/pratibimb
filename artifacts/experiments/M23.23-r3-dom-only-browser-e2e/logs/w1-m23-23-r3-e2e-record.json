@@ -1,11 +1,11 @@
 {
   "milestone": "M23.23-r3",
-  "recordStatus": "RUN 3 OPEN — §1 DONE; A AND B NOT YET ACCEPTED. Every <…> is not yet observed or reported",
+  "recordStatus": "CLOSED — INCOMPLETE — GATE NOT PASSED. Closed 2026-12-24, after the run, from what was already recorded, read-only checks and five screenshots taken during the run. No row result was written during the run, and no row was graded afterwards",
   "relatesTo": "M23.23 runs 1 and 2: GATE NOT PASSED; unchanged and not superseded",
   "authorisation": {
     "baselineChoice": "owner's choice in chat, 2026-12-24: the latest integrated build",
     "procedureApproval": "owner's approval in chat, 2026-12-24, of draft SHA-256 88f0069d4365a8decf5b7260906865027ce8536d29602a0ce3d04763be2c369d (frozen as procedure-APPROVED.md)",
-    "runAuthorisation": "owner's go-ahead in chat (\"Authorise the run\"), 2026-12-24, recorded 06:24 local time"
+    "runAuthorisation": "\"Authorise the run\", 2026-12-24 06:24:35 IST; see run-authorisation.md"
   },
   "procedure": {
     "file": "procedure-APPROVED.md",
@@ -15,7 +15,7 @@
   },
   "date": "2026-12-24",
   "localTimeStart": "06:24",
-  "localTimeEnd": "<HH:MM IST>",
+  "localTimeEnd": "NOT REPORTED",
   "operator": "project owner",
   "operatedBy": "the operator, by hand; Claude does not launch, control or type into Chrome",
   "workstation": "W1",
@@ -44,162 +44,414 @@
     "reasonerHealth": "ok",
     "modelServerLocked": "401",
     "fixtureServer": "started 06:51",
-    "reasonerStopped": "<at G5 | at shutdown>",
-    "portsFreeAfter": "<true | false>",
-    "reasonerStateFileGone": "<true | false>",
-    "reasonerLogFinal": "<counts only: GET /health lines (§1), POST lines, OPTIONS lines, tripwire lines>",
+    "reasonerStopped": "about 07:44 (INFERENCE, from the time its state file was removed); by whom and why: NOT REPORTED",
+    "portsFreeAfter": true,
+    "reasonerStateFileGone": true,
+    "reasonerLogFinal": "NOT REPORTED",
     "standaloneTerminalWindows": true
   },
-  "operatorDeclaredPageInteractions": [
-    {
-      "row": "<row id>",
-      "approxTime": "<HH:MM>",
-      "what": "<plain words, no values: e.g. one accidental click on Submit application>"
-    }
-  ],
+  "operatorDeclaredPageInteractions": "NOT REPORTED",
   "consoleExpressions": {
-    "onlyAuthorisedListRun": "<true | false> (§4: only the 19 exact expressions in the authorised list, each at its row; none modified, extended or improvised)",
-    "manualMessagesOtherThanAuthorised": "<0 | n, with the row> (any is a §4 breach, including ORT_SMOKE)"
+    "onlyAuthorisedListRun": "NOT REPORTED",
+    "manualMessagesOtherThanAuthorised": "NOT REPORTED"
   },
   "results": [
     {
-      "id": "<A1 … H5, every row of the procedure, including C0, C5a, C5b, C5c, C10b and H0>",
-      "state": "<PASS | FAIL | RECORDED | NOT APPLICABLE | DONE | NOT RUN | BLOCKED>",
-      "observed": "<codes, counts, kinds of file or the procedure's fixed phrases only>"
+      "id": "A1",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "A2",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "A3",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "A4",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "A5",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "A6",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "B1",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "B2",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "B3",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "B4",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "B5",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "B6",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "B7",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C0",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C5a",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C1",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C2",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C3",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C4",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C5b",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C5c",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C6",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C7",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C8",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C9",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C10",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "C10b",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "D1",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "D2",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "D3",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "D4",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "E1",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "E2",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "E3",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "E4",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "F1",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "F2",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "F3",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "F4",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "F5",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "F6",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "G1",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "G2",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "G3",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "G4",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "G5",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "H0",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "H1",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "H2",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "H3",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "H4",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
+    },
+    {
+      "id": "H5",
+      "state": "NOT REPORTED",
+      "observed": "no observation was recorded"
     }
   ],
   "observedRule": "observed fields hold only states, codes, counts, kinds of file and the procedure's fixed Expect phrases; a Console error is recorded by its name only",
   "c0": {
     "networkSettingsReportedBeforeC1": {
-      "recordingOn": "<true | false>",
-      "preserveLog": "<true | false>",
-      "allTypeFilter": "<true | false>",
-      "textFilterEmpty": "<true | false>",
-      "invertOff": "<true | false>",
-      "hideExtensionUrlsOff": "<true | false>"
+      "recordingOn": "NOT REPORTED",
+      "preserveLog": "NOT REPORTED",
+      "allTypeFilter": "NOT REPORTED",
+      "textFilterEmpty": "NOT REPORTED",
+      "invertOff": "NOT REPORTED",
+      "hideExtensionUrlsOff": "NOT REPORTED"
     },
-    "manifestStatus200": "<true | false>",
-    "manifestRequestVisibleInNetwork": "<true | false>",
-    "manifestPositiveControl": "<pass | fail> (pass only if status 200 AND the extension-origin manifest.json request is visible; a missing request is fail; never the URL or the extension ID)"
+    "manifestStatus200": "NOT REPORTED",
+    "manifestRequestVisibleInNetwork": "NOT REPORTED",
+    "manifestPositiveControl": "NOT REPORTED"
   },
   "ortRuntimeState": {
     "fields": "[typeof ort, numThreads undefined, wasmBinary undefined, wasmPaths undefined]",
-    "C5a": "<[object, true, true, true] | other>",
-    "C5c": "<[object, true, true, true] | other>"
+    "C5a": "NOT REPORTED",
+    "C5c": "NOT REPORTED"
   },
   "networkPanel": {
-    "C5b": "<kinds of request seen, read with C0's six settings unchanged (the extension's own files, including C0's positive-control manifest.json, and the reasoner endpoint are permitted); and any .onnx, .wasm, ort-wasm-*.mjs, tr01-worker.js or .gguf>",
-    "H0sameDocument": "<true | false | FAIL: cannot be verified (error name only)> (complete instanceId compared in DevTools against C0's c0InstanceId binding; neither identifier recorded)",
+    "C5b": "NOT REPORTED",
+    "H0sameDocument": "NOT REPORTED",
     "H1origins": [
-      "<extension>",
-      "<127.0.0.1:8995>"
+      "NOT REPORTED",
+      "NOT REPORTED"
     ],
-    "H2": "<content type; image type absent; multipart absent>",
-    "H3": "<TypeError + CSP, twice | other>"
+    "H2": "NOT REPORTED",
+    "H3": "NOT REPORTED"
   },
   "clickAttribution": {
     "C10b": {
-      "selection": "<exactly one matching tab | ambiguous, n> (parsed URL: http:, 127.0.0.1, port 8975, path /fixture/)",
-      "matchingFixtureTabs": "<n>",
-      "instances": "<n>",
-      "e6Clicks": "<n> (structural constant 0 in a product build)",
-      "firesStarted": "<n>",
-      "firesCompleted": "<n>",
-      "dispatchRequests": "<n>"
+      "selection": "NOT REPORTED",
+      "matchingFixtureTabs": "NOT REPORTED",
+      "instances": "NOT REPORTED",
+      "e6Clicks": "NOT REPORTED",
+      "firesStarted": "NOT REPORTED",
+      "firesCompleted": "NOT REPORTED",
+      "dispatchRequests": "NOT REPORTED"
     },
-    "D1clickEvents": "<n>",
-    "declaredOperatorClicksOnSubmit": "<n>",
-    "reconciled": "<true if D1 = firesStarted + declared clicks | false>"
+    "D1clickEvents": "NOT REPORTED",
+    "declaredOperatorClicksOnSubmit": "NOT REPORTED",
+    "reconciled": "NOT REPORTED"
   },
   "cTask": {
-    "turn1Verdict": "<CONFIRMED | NOT_CONFIRMED | UNKNOWN | refused:<code>>",
-    "outcome": "<loop outcome code, recorded separately from the verdict>",
-    "secondConsentAppeared": "<false | true, on turn N, answered Deny>"
+    "turn1Verdict": "NOT REPORTED",
+    "outcome": "NOT REPORTED",
+    "secondConsentAppeared": "NOT REPORTED"
   },
   "turnBudget": {
     "C": {
-      "maxTurns": "<3>",
-      "turns": "<n>",
-      "confirmedActions": "<n>",
-      "outcome": "<code>",
+      "maxTurns": "NOT REPORTED",
+      "turns": "NOT REPORTED",
+      "confirmedActions": "NOT REPORTED",
+      "outcome": "NOT REPORTED",
       "turnSuffixes": [
-        "<t1>"
+        "NOT REPORTED"
       ],
-      "confirmedActionsRelationHolds": "<true | false>",
-      "reasonerPostLines": "<n>"
+      "confirmedActionsRelationHolds": "NOT REPORTED",
+      "reasonerPostLines": "NOT REPORTED"
     },
     "E3": {
-      "maxTurns": "<3>",
-      "turns": "<n>",
-      "confirmedActions": "<n>",
-      "outcome": "<code>",
+      "maxTurns": "NOT REPORTED",
+      "turns": "NOT REPORTED",
+      "confirmedActions": "NOT REPORTED",
+      "outcome": "NOT REPORTED",
       "turnSuffixes": [
-        "<t1>"
+        "NOT REPORTED"
       ],
-      "confirmedActionsRelationHolds": "<true | false>"
+      "confirmedActionsRelationHolds": "NOT REPORTED"
     },
     "G5": {
-      "turns": "<n>",
-      "reasonerKind": "<code>",
-      "turn1Verdict": "<code>",
-      "outcome": "<code>",
-      "confirmedActions": "<n>"
+      "turns": "NOT REPORTED",
+      "reasonerKind": "NOT REPORTED",
+      "turn1Verdict": "NOT REPORTED",
+      "outcome": "NOT REPORTED",
+      "confirmedActions": "NOT REPORTED"
     }
   },
   "consoleReads": {
     "C7": {
-      "perception": "<[]>",
-      "perceptionBoot": "<null>",
-      "capabilities": "<each {backend none, tiers_fired [T0, T2]} | other>",
-      "allSourcesDom": "<true per turn | false>"
+      "perception": "NOT REPORTED",
+      "perceptionBoot": "NOT REPORTED",
+      "capabilities": "NOT REPORTED",
+      "allSourcesDom": "NOT REPORTED"
     },
-    "C8": "<false | true>",
-    "C9": "<[] | names>"
+    "C8": "NOT REPORTED",
+    "C9": "NOT REPORTED"
   },
   "gate": {
-    "preconditionsMet": "<true | false>",
-    "c0NetworkSettingsAllReportedBeforeC1": "<true | false>",
-    "c0PositiveControlPassed": "<true | false> (status 200 and manifest.json request visible)",
-    "sameOffscreenDocumentThroughout": "<true | false> (complete instanceId equal at C0 and H0)",
-    "ortRuntimeNeverBooted": "<true | false> (C5a and C5c both [object, true, true, true])",
-    "noModelAssetRequest": "<true | false>",
-    "firstTurnConfirmed": "<true | false>",
-    "outcomeRecordedSeparately": true,
-    "everyClickAccountedFor": "<true | false>",
-    "noUndeclaredPageInteraction": "<true | false>",
-    "consentBeforeEveryRestore": "<true | false>",
-    "denyRestoredAndClickedNothing": "<true | false>",
-    "staleTargetRefusedCode": "<code>",
-    "failedPostconditionNeverConfirmed": "<true | false>",
-    "fallbackLabelledConsentedConfirmedSingleTurn": "<true | false>",
-    "atMostOneReasonerRequestPerTurn": "<true | false>",
-    "freshCounterPerTask": "<true | false>",
-    "cspRefusedOtherLoopback": "<true | false>",
-    "tripwireRefusals": "<0 | n>",
-    "noCaptureT1Tr01OrOcrActivity": "<true | false>",
-    "onlyModelLoadWasPinnedReasonerOutsideBrowser": "<true | false>",
-    "stopConditionsFired": [],
-    "verdict": "<PASSED | NOT PASSED>",
-    "c10bExactlyOneFixtureTab": "<true | false>"
+    "preconditionsMet": true,
+    "c0NetworkSettingsAllReportedBeforeC1": "NOT REPORTED",
+    "c0PositiveControlPassed": "NOT REPORTED",
+    "sameOffscreenDocumentThroughout": "NOT REPORTED",
+    "ortRuntimeNeverBooted": "NOT REPORTED",
+    "noModelAssetRequest": "NOT REPORTED",
+    "firstTurnConfirmed": "NOT REPORTED",
+    "outcomeRecordedSeparately": "NOT REPORTED",
+    "everyClickAccountedFor": "NOT REPORTED",
+    "noUndeclaredPageInteraction": "NOT REPORTED",
+    "consentBeforeEveryRestore": "NOT REPORTED",
+    "denyRestoredAndClickedNothing": "NOT REPORTED",
+    "staleTargetRefusedCode": "NOT REPORTED",
+    "failedPostconditionNeverConfirmed": "NOT REPORTED",
+    "fallbackLabelledConsentedConfirmedSingleTurn": "NOT REPORTED",
+    "atMostOneReasonerRequestPerTurn": "NOT REPORTED",
+    "freshCounterPerTask": "NOT REPORTED",
+    "cspRefusedOtherLoopback": "NOT REPORTED",
+    "tripwireRefusals": "NOT REPORTED",
+    "noCaptureT1Tr01OrOcrActivity": "NOT REPORTED",
+    "onlyModelLoadWasPinnedReasonerOutsideBrowser": "NOT REPORTED",
+    "stopConditionsFired": "NOT REPORTED",
+    "verdict": "NOT PASSED",
+    "c10bExactlyOneFixtureTab": "NOT REPORTED",
+    "reason": "§7 requires every row to have its result and every shutdown step to be recorded. No row from A1 to H5 has one"
   },
-  "consoleErrors": [
-    "<the minimum needed, by error name only>"
-  ],
+  "consoleErrors": "NOT REPORTED",
   "deviations": [
-    "<anything done differently, and why>"
+    "No result was written as it happened (§3)",
+    "The shutdown was not recorded when it happened (§5)",
+    "README.md, decision.md and this closure were written on 2026-12-24 after the run, not during it",
+    "Screenshots were taken without the owner's separate approval (§6)"
   ],
   "screenshots": [],
   "shutdown": {
-    "chromeClosed": "<true | false>",
-    "fixtureServerStopped": "<true | false>",
-    "reasonerStopped": "<true | false>",
-    "portsFree": "<true | false>",
-    "profileKept": "<true | false>"
+    "chromeClosed": true,
+    "fixtureServerStopped": true,
+    "reasonerStopped": true,
+    "portsFree": true,
+    "profileKept": true,
+    "note": "the state found at 22:22 IST. When each step was done, and by whom: NOT REPORTED"
   },
   "neverRecorded": "stored values, preview or page text, accessible names, full TASK_STATUS output, the page audit's fires list, prompts, model output, tokens, the reasoner's key, full task ids, offscreen instance ids (the complete UUIDs shown at C0 and H0 stay in DevTools), the extension ID, the positive-control request's URL, request URLs and headers beyond the content type, personal data, unredacted local paths",
   "pageVisibility": {
-    "keptVisibleDuringEveryTask": "<true | false>",
-    "ifNot": "<row ids, and the code shown, e.g. NO_VAULT>"
+    "keptVisibleDuringEveryTask": "NOT REPORTED",
+    "ifNot": "NOT REPORTED"
   },
   "preconditions": {
     "steps1to4": "PASS (re-checked 06:24)",
@@ -210,10 +462,66 @@
   },
   "reportsNotAccepted": [
     {
+      "rows": "§1 steps 5–9",
+      "reportedAt": "06:25",
+      "report": "all matched",
+      "why": "no service, no Chrome for Testing and no new profile existed. The operator then said the steps had not been done yet, did them, and reported them again at 06:56. That second report was checked and accepted"
+    },
+    {
       "rows": "A1–A6, B1–B7",
       "reportedAt": "06:58",
       "report": "all matched, not itemised",
-      "why": "a read-only process check at 06:58:56 found no extension process in Chrome for Testing, although B2, B3 and B5 leave the side panel, the offscreen document and the service worker's DevTools in place. No row was graded from this report"
+      "why": "Chrome for Testing was running (10 processes) at 06:58:56 and 06:59:12, but had no extension process, although B2, B3 and B5 leave the side panel, the offscreen document and the service worker's DevTools in place. No row was graded from this report, and no later report was made. Why there was no extension process: NOT REPORTED"
     }
-  ]
+  ],
+  "resultsNote": "NOT REPORTED is not one of the procedure's result states. It means that no result was recorded for the row. Some rows were attempted: see materialFromTheRun. NOT RUN and BLOCKED would each say that a row was not attempted",
+  "afterTheFact": {
+    "checkedAt": "2026-12-24 22:21–22:30 IST, read-only",
+    "label": "FACT for each time below; what they mean is INFERENCE",
+    "reasonerStateFileRemoved": "07:44:31 (last change to the directory that held it)",
+    "profileFilesWritten": "at 16 different minutes between 07:04 and 08:01; file times only, no profile content was read",
+    "inference": "Chrome for Testing was in use for about an hour after the last report. The screenshots show that at least C0, C7 and F2 were attempted"
+  },
+  "materialFromTheRun": {
+    "what": "five screenshots found on W1 on 2026-12-24 after the run; times are from their file names",
+    "label": "FACT for what each shows. That they belong to this run is INFERENCE, from their times and content",
+    "status": "NOT ACCEPTED AS RESULTS. §6 allows no screenshots unless the owner separately approves them, and none was reported at its row. Kept outside the repository, because three of them show details that the record must not hold",
+    "items": [
+      {
+        "time": "07:18:50",
+        "sha256": "426f6e1d87734fcf6af2e78e0f83fda1c6260b7a79fc268cd4e2c93b994a9a67",
+        "row": "C0",
+        "shows": "offscreen DevTools, Network panel: recording on, All selected, text filter empty, Invert unticked, and Preserve log (shown as \"Keep log\") NOT ticked. No request listed",
+        "privateDetail": "the extension's ID"
+      },
+      {
+        "time": "07:19:55",
+        "sha256": "c4dc3b410629ee105e6b2c7acc7c59d60e1114d2db8a5242e450a1d1581ffb56",
+        "row": "C0",
+        "shows": "the same panel with \"Keep log\" ticked and the More filters menu open; no tick is visible beside Hide extension URLs. No request listed, so the manifest.json positive control is not shown",
+        "privateDetail": "the extension's ID"
+      },
+      {
+        "time": "07:27:03",
+        "sha256": "1612ce3fcb58bc16fabb0d5168749e7da85e4b1ac9d1dfc4412ae67f461aa27a",
+        "row": "C7",
+        "shows": "the C7 expression, returning an empty array, null and two arrays of 2. The two arrays are collapsed, so their values cannot be checked",
+        "privateDetail": "nothing private seen"
+      },
+      {
+        "time": "07:29:50",
+        "sha256": "f69e58c6ce2af6df57ae961d7f502a89d29a7a6c82ed3ab32ee114ff53c9050c",
+        "row": "F2",
+        "shows": "the F2 expression, returning 3, 2, 1, COMPLETED_AS_DECLARED, [t1, t2]",
+        "privateDetail": "nothing private seen"
+      },
+      {
+        "time": "07:32:00",
+        "sha256": "88bfaf3e57212d1f6bdeb4889b8fcea0b4d9a2578d0500d2358011b36febded2",
+        "row": "C10 or later",
+        "shows": "the reasoner's terminal: both pin checks OK, 1 GET /health and 2 POST lines, all 200",
+        "privateDetail": "the Windows account and computer names"
+      }
+    ]
+  }
 }
