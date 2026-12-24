@@ -1,0 +1,411 @@
+{
+  "milestone": "M23.23",
+  "recordStatus": "FINAL — the run stopped after D3 on a stop condition (an unexplained click on #submit). Gate NOT PASSED. Value-free",
+  "authorisation": {
+    "procedureApproval": "owner's approval in chat, 2026-11-09, after the M23.22C review",
+    "runAuthorisation": "owner's execution authorisation in chat, 2026-11-09"
+  },
+  "procedure": {
+    "file": "procedure-APPROVED.md",
+    "sha256": "b99514a97dbd6e50316e393c5e0b828ad36b49d5a66c371c6e4236f2264a7da3",
+    "bytes": 31150,
+    "lineEndings": "LF",
+    "approvedFrom": {
+      "file": "procedure-OWNER-REVIEW-DRAFT.md",
+      "sha256": "b9993304b7c583ee5106e84522ae00cc05937779fb9ef5c6613873d278cbe6ce"
+    },
+    "differsFromDraftOnlyIn": "status metadata, lines 1, 3, 9 and 300"
+  },
+  "date": "2026-11-09",
+  "localTimeStart": "16:46 IST (preflight)",
+  "localTimeEnd": "21:12 IST (shutdown verified)",
+  "operator": "the human operator (role as the owner states it: to be confirmed)",
+  "operatedBy": "the operator, by hand; Claude does not launch, control or type into Chrome",
+  "workstation": "W1",
+  "checkout": {
+    "branch": "fix/m23-21-product-reliability",
+    "head": "56afa8befa7371b62bd7fd3994ae5d40437cf2b7",
+    "cleanExceptM20Records": true
+  },
+  "productBuild": {
+    "sourceCommit": "56afa8b",
+    "hashList": "artifacts/experiments/M23.21-product-reliability/logs/expected-product-build.sha256",
+    "hashCheck": "9 of 9 OK",
+    "inspectionProblems": []
+  },
+  "chrome": {
+    "version": "153.0.8010.12",
+    "channel": "Chrome for Testing",
+    "profileFolder": "pratibimb-m23-23-profile-20261109T194901",
+    "newProfile": "true (dedicated profile named for this run, created 19:49 IST)"
+  },
+  "services": {
+    "portsFreeBefore": true,
+    "reasonerPinChecks": "passed (model and runtime)",
+    "reasonerModelLoadedBy": "llama-server, outside the browser (expected; not a browser-side load)",
+    "reasonerHealth": "ok",
+    "modelServerLocked": "401",
+    "fixtureServer": "started 16:47 IST; /fixture/ and /declared/ return 200",
+    "reasonerStopped": "at shutdown, 21:12 IST (G5 blocked, so the reasoner was not stopped for G5)",
+    "portsFreeAfter": true,
+    "reasonerStateFileGone": true,
+    "reasonerLogFinal": "1 GET /health (§1), 2 POST /v1/chat/completions (the C task), then stopping; no OPTIONS; no 422 tripwire lines"
+  },
+  "results": [
+    {
+      "id": "A1",
+      "state": "PASS",
+      "observed": "loaded with no card error; name exactly PratiBimb — Page Assistant (Development build)"
+    },
+    {
+      "id": "A2",
+      "state": "PASS",
+      "observed": "one permission entry (show access requests in the toolbar), nothing implying capture; site access lists http://127.0.0.1/* under Automatically allow access: ON, its own switch shown greyed out; all-sites phrase not present"
+    },
+    {
+      "id": "A3",
+      "state": "PASS",
+      "observed": "tooltip: the extension name, and as secondary line the title PratiBimb — Page Assistant"
+    },
+    {
+      "id": "A4",
+      "state": "PASS",
+      "observed": "all four phrases absent from the card, the Details page, the tooltip and the panel"
+    },
+    {
+      "id": "A5",
+      "state": "RECORDED",
+      "observed": "Chrome for Testing automated-testing banner; Chrome standard Incognito notice (Incognito access off); no other warning or notice; no extension-specific error"
+    },
+    {
+      "id": "A6",
+      "state": "RECORDED",
+      "observed": "NOT SEEN on the card or the Details page (operator search); not seen does not prove it is never shown"
+    },
+    {
+      "id": "B1",
+      "state": "PASS",
+      "observed": "service worker only; no offscreen.html"
+    },
+    {
+      "id": "B2",
+      "state": "PASS",
+      "observed": "panel opened on the fixture tab with the approved heading; no capture prompt; no grant requested"
+    },
+    {
+      "id": "B3",
+      "state": "PASS",
+      "observed": "offscreen.html listed after the panel opened (operator report)"
+    },
+    {
+      "id": "B4",
+      "state": "PASS",
+      "observed": "no Status box; none of the prohibited terms (operator report)"
+    },
+    {
+      "id": "B5",
+      "state": "PASS",
+      "observed": "grants as expected, [] (operator report)"
+    },
+    {
+      "id": "B6",
+      "state": "PASS",
+      "observed": "Ctrl+Shift+Y opened the panel; repeated clicks started nothing; grants as expected (operator report)"
+    },
+    {
+      "id": "B7",
+      "state": "PASS",
+      "observed": "no permission prompt; no card error"
+    },
+    {
+      "id": "C0",
+      "state": "NOT VERIFIED",
+      "observed": "Network panel opened before C1; Preserve log was initially unchecked and its state before C1 was not confirmed. The offscreen document did not reload between the task and C7 (C7 read the task from its memory), so H1's capture is not affected (INFERENCE)"
+    },
+    {
+      "id": "C1",
+      "state": "BLOCKED",
+      "observed": "controls listed (non-empty structural observation); the exact Read line was to be observed at E3's repeat of C1, which is blocked by the stop"
+    },
+    {
+      "id": "C2",
+      "state": "PASS",
+      "observed": "expectation listed; the run started; consent appeared"
+    },
+    {
+      "id": "C3",
+      "state": "PASS",
+      "observed": "turn 1: clicked #submit → CONFIRMED. Outcome recorded separately: COMPLETED_AS_DECLARED (turn 2: the model said done). One confirmed action; no second click; no second consent"
+    },
+    {
+      "id": "C4",
+      "state": "PASS",
+      "observed": "no capture indicator; no screen-sharing bar"
+    },
+    {
+      "id": "C5",
+      "state": "FAIL",
+      "observed": "against the frozen Expect text: only two reasoner-endpoint entries; the expected extension files and ort.all.min.js did not appear. No prohibited file appeared, but this method cannot show chrome-extension:// loads (INFERENCE), so it does not evidence their absence. Compensating evidence: C7 perceptionBoot null, ports.perception [], C6, and H1"
+    },
+    {
+      "id": "C6",
+      "state": "PASS",
+      "observed": "tr01-worker.js not listed"
+    },
+    {
+      "id": "C7",
+      "state": "PASS",
+      "observed": "[], null, each capability {backend none, tiers_fired [T0, T2]} for both turns, [true, true]"
+    },
+    {
+      "id": "C8",
+      "state": "PASS",
+      "observed": "false"
+    },
+    {
+      "id": "C9",
+      "state": "PASS",
+      "observed": "[]"
+    },
+    {
+      "id": "C10",
+      "state": "DONE",
+      "observed": "F2 and F3 taken before any further task"
+    },
+    {
+      "id": "D1",
+      "state": "FAIL",
+      "observed": "3 click events against an expected 1 for one confirmed turn: one manual operator click before the task (a deviation), one task act, one unexplained (stop condition)"
+    },
+    {
+      "id": "D2",
+      "state": "PASS",
+      "observed": "the clicked control #submit is the declared Submit application button"
+    },
+    {
+      "id": "D3",
+      "state": "PASS",
+      "observed": "per-turn verdicts shown: turn 1 CONFIRMED; turn 2 the model said done"
+    },
+    {
+      "id": "D4",
+      "state": "BLOCKED",
+      "observed": "not attempted: stop condition after D3"
+    },
+    {
+      "id": "E1",
+      "state": "PASS",
+      "observed": "site, field and phone-number type named; masked preview only; exactly Allow once and Deny"
+    },
+    {
+      "id": "E2",
+      "state": "PASS",
+      "observed": "NEEDS_USER not shown"
+    },
+    {
+      "id": "E3",
+      "state": "BLOCKED",
+      "observed": "not attempted: stop condition after D3"
+    },
+    {
+      "id": "E4",
+      "state": "BLOCKED",
+      "observed": "row not completed: stop condition after D3. Up to the stop, no typing other than the C1 goal was reported; the manual click is recorded under deviations"
+    },
+    {
+      "id": "F1",
+      "state": "PASS",
+      "observed": "no turn setting; turns listed as turn 1 and turn 2"
+    },
+    {
+      "id": "F2",
+      "state": "PASS",
+      "observed": "3; 2 (equals the panel); 1 (= turns − 1 for COMPLETED_AS_DECLARED); COMPLETED_AS_DECLARED; [t1, t2]"
+    },
+    {
+      "id": "F3",
+      "state": "PASS",
+      "observed": "2 POST lines for 2 turns (Claude, reasoner terminal); no OPTIONS lines"
+    },
+    {
+      "id": "F4",
+      "state": "NOT APPLICABLE",
+      "observed": "F2's outcome was COMPLETED_AS_DECLARED, not STOPPED_TURN_BUDGET"
+    },
+    {
+      "id": "F5",
+      "state": "BLOCKED",
+      "observed": "not attempted: depends on E3"
+    },
+    {
+      "id": "F6",
+      "state": "DONE",
+      "observed": "complied up to the stop: no TASK_START or other message sent by hand; the budget was not changed"
+    },
+    {
+      "id": "G1",
+      "state": "BLOCKED",
+      "observed": "not attempted: stop condition after D3"
+    },
+    {
+      "id": "G2",
+      "state": "BLOCKED",
+      "observed": "not attempted: stop condition after D3"
+    },
+    {
+      "id": "G3",
+      "state": "BLOCKED",
+      "observed": "not attempted: stop condition after D3"
+    },
+    {
+      "id": "G4",
+      "state": "BLOCKED",
+      "observed": "not attempted: stop condition after D3"
+    },
+    {
+      "id": "G5",
+      "state": "BLOCKED",
+      "observed": "not attempted: stop condition after D3"
+    },
+    {
+      "id": "H1",
+      "state": "BLOCKED",
+      "observed": "not read: stop condition after D3"
+    },
+    {
+      "id": "H2",
+      "state": "BLOCKED",
+      "observed": "not read: stop condition after D3"
+    },
+    {
+      "id": "H3",
+      "state": "BLOCKED",
+      "observed": "not attempted: stop condition after D3"
+    },
+    {
+      "id": "H4",
+      "state": "BLOCKED",
+      "observed": "row not reached. For the record only: the reasoner log at the stop held 1 GET /health (§1) and 2 POST /v1/chat/completions lines, no OPTIONS, no tripwire refusals"
+    },
+    {
+      "id": "H5",
+      "state": "BLOCKED",
+      "observed": "row not reached; the record was nonetheless kept value-free"
+    }
+  ],
+  "observedRule": "observed fields hold only states, codes, counts, kinds of file and the procedure's fixed Expect phrases; a Console error is recorded by its name only",
+  "cTask": {
+    "turn1Verdict": "CONFIRMED (panel line: clicked #submit → CONFIRMED)",
+    "outcome": "COMPLETED_AS_DECLARED (recorded separately; turn 2: the model said the task is done)",
+    "secondConsentAppeared": false,
+    "validityAfterManualClick": "INFERENCE: C3's CONFIRMED stands. The fixture disables #submit only when the confirm field matches the registered number (application.html:91-96); the manual click left it enabled; only the consent-gated restore supplied the matching value. The task did not start from an untouched page: the manual click was not a procedure step (deviation)"
+  },
+  "turnBudget": {
+    "C": {
+      "maxTurns": 3,
+      "turns": 2,
+      "confirmedActions": 1,
+      "outcome": "COMPLETED_AS_DECLARED",
+      "turnSuffixes": [
+        "t1",
+        "t2"
+      ],
+      "confirmedActionsRelationHolds": true,
+      "reasonerPostLines": 2
+    },
+    "E3": {
+      "maxTurns": "NOT RUN (blocked)",
+      "turns": "NOT RUN (blocked)",
+      "confirmedActions": "NOT RUN (blocked)",
+      "outcome": "NOT RUN (blocked)",
+      "turnSuffixes": [],
+      "confirmedActionsRelationHolds": "NOT RUN (blocked)"
+    },
+    "G5": {
+      "turns": "NOT RUN (blocked)",
+      "reasonerKind": "NOT RUN (blocked)",
+      "turn1Verdict": "NOT RUN (blocked)",
+      "outcome": "NOT RUN (blocked)",
+      "confirmedActions": "NOT RUN (blocked)"
+    }
+  },
+  "gate": {
+    "preconditionsMet": true,
+    "firstTurnConfirmed": true,
+    "outcomeRecordedSeparately": true,
+    "consentBeforeEveryRestore": "true for the C task; not exercised further (blocked)",
+    "denyRestoredAndClickedNothing": "NOT RUN (E3 blocked)",
+    "staleTargetRefusedCode": "NOT RUN (D4 blocked)",
+    "failedPostconditionNeverConfirmed": "NOT RUN (G3 blocked)",
+    "fallbackLabelledConsentedConfirmedSingleTurn": "NOT RUN (G5 blocked)",
+    "atMostOneReasonerRequestPerTurn": "true for the C task (2 POST lines, 2 turns)",
+    "freshCounterPerTask": "NOT RUN (F5 blocked)",
+    "originsSeen": [
+      "reasoner endpoint only, in C5's http(s) entries; H1 not read (blocked)"
+    ],
+    "cspRefusedOtherLoopback": "NOT RUN (H3 blocked)",
+    "tripwireRefusals": "0 in the reasoner log up to the stop",
+    "noBrowserSideModelAssetOrInferenceSession": "supported for the C task by C6 and C7 (perceptionBoot null, ports.perception []); C5 cannot evidence chrome-extension:// loads; H1 not read (blocked)",
+    "noCaptureT1Tr01OrOcrActivity": "true up to the stop (C4, C6, C7, C8, C9)",
+    "onlyModelLoadWasPinnedReasonerOutsideBrowser": "true up to the stop (reasoner pin checks passed; no browser-side session per C7)",
+    "stopConditionsFired": [
+      "after D3: an action the operator did not expect and cannot explain — one click event on #submit unaccounted for (D1 = 3: one manual operator click, one task act, one unexplained). A product double-dispatch cannot be excluded within the permitted reads"
+    ],
+    "verdict": "NOT PASSED"
+  },
+  "consoleErrors": [
+    "none reported by the operator up to the stop"
+  ],
+  "deviations": [
+    "19:58 IST: Windows port-listing tools (Get-NetTCPConnection, netstat) gave inconsistent snapshots; functional probes confirmed the fixture (200), the model server (401) and the reasoner front (listening, launcher process). No service was restarted, and /health was not called again",
+    "C0: Preserve log not confirmed before C1 (initially unchecked)",
+    "C5: the frozen expectation assumes resource timing lists the extension's own chrome-extension:// files; in this run it listed only http(s) entries. C5 is graded FAIL as written; its prohibition is covered by C6, C7 and H1 instead (owner decision on the gate)",
+    "After B2 and before the C task, the operator clicked the fixture's Submit application button once by hand. Not a procedure step (§4); the page did not start the task untouched, and D1 was contaminated",
+    "D1 found one further click event on #submit that neither the operator nor the product's single act accounts for. Stop condition: the run stopped after D3"
+  ],
+  "screenshots": [],
+  "shutdown": {
+    "chromeClosed": "true — all Chrome for Testing processes exited at 21:11:57 IST (operator closed the window; detected by Claude)",
+    "fixtureServerStopped": "true — 21:12 IST, Ctrl-C to its terminal; its process ended",
+    "reasonerStopped": "true — 21:12 IST, Ctrl-C to its terminal; the launcher and llama-server processes ended",
+    "portsFree": "true — 8975, 8977 and 8995: no listener by Get-NetTCPConnection or netstat; connections refused",
+    "profileKept": "true — pratibimb-m23-23-profile-20261109T194901 kept for the owner's review",
+    "reasonerStateFileGone": true
+  },
+  "consoleReads": {
+    "C5": "two resource entries, both the reasoner endpoint; no extension files, no ort.all.min.js; no .onnx, .wasm, ort-wasm-*.mjs, tr01-worker.js or .gguf. INFERENCE: resource timing lists only http(s) URLs, so chrome-extension:// loads (including any packaged .onnx or .wasm) cannot appear here",
+    "C7": {
+      "perception": "[]",
+      "perceptionBoot": "null",
+      "capabilities": "turn 1 and turn 2: backend none, tiers_fired [T0, T2] (read from the expanded existing output)",
+      "allSourcesDom": "[true, true]"
+    },
+    "C8": "false",
+    "C9": "[]",
+    "F3": "2 POST /v1/chat/completions lines (Claude, from the reasoner terminal at C10); no OPTIONS lines; no 422 tripwire lines",
+    "H2": "NOT RUN (H2 blocked)",
+    "H3": "NOT RUN (H3 blocked)",
+    "D1": "3 click events on #submit, taken after C3. Chronology (operator): one manual click on Submit application by the operator after B2 and before the task, with the confirm field empty, so the fixture took its no-match path and the button stayed enabled; then the task's single act (turn 1; turn 2 was the model's done with no action). Static (Claude): the product dispatches exactly one click event per act, through one path only (host-lib/page-surface-dom.ts:212-224, reached via agent/src/act.ts:117 and orchestrator/src/machine.ts:1113). One click event remains unexplained and cannot be attributed with the Console reads the procedure permits"
+  },
+  "neverRecorded": "stored values, preview or page text, accessible names, full TASK_STATUS output, prompts, model output, tokens, the reasoner's key, full task ids, the extension ID, request URLs and headers beyond the content type, personal data, unredacted local paths",
+  "manifestAsChromeShowsIt": {
+    "name": "PratiBimb — Page Assistant (Development build)",
+    "permissionsShown": "one entry: Allow extension to show access requests in the Chromium toolbar; no other entries",
+    "allSitesPhrase": "not present",
+    "siteAccess": "Automatically allow access on the following sites: ON; one site, http://127.0.0.1/*; its individual switch appears greyed out in the operator's screenshot (recorded as seen; its state not assumed). Earlier in the run the operator reported that switch as ON",
+    "warnings": []
+  },
+  "independentChecks": {
+    "note": "Evidence gathered by Claude without operating Chrome. It supports, and never replaces, the operator's browser observations in results[]",
+    "procedureHash": "20:16 IST: procedure-APPROVED.md, normalised SHA-256 matches the approved value",
+    "repository": "20:16 IST: fix/m23-21-product-reliability at 56afa8b; 0 staged; only the two M20 records untracked; stash@{0} present",
+    "buildIntegrity": "16:46 and 20:16 IST, and again after the typecheck: 9 of 9 OK against the M23.21 list; inspection exit 0, problems []",
+    "servicesRuntime": "20:16 IST: launcher, llama-server and fixture processes unchanged since 16:46–16:47; fixture pages 200; model server 401 without its key; no further /health call made",
+    "reasonerLogBeforeTasks": "20:16 IST: one GET /health line (§1); zero POST lines",
+    "automatedTests": "20:17 IST: Vitest excluding scripts/** — 160 files (159 passed, 1 skipped), 3747 tests passed, 17 skipped; typecheck exit 0; pin:check ORT PIN OK. scripts/reasoner tests deferred until after shutdown, because they exercise the launcher's start and stop logic",
+    "staticSource": "M23.22 and M23.22A source audits: turn budget 3 (panel) and ceiling 5; one model request per turn at most; a done turn has no action; the model boundary and evidence-only ORT and session paths (host/offscreen/main.ts:122-143, 334-336, 429-431, 470); selector #submit (host/content.ts:76)",
+    "automatedTestsAfterShutdown": "21:13 IST: Vitest scripts/** (deferred launcher tests) — 4 files (3 passed, 1 skipped), 41 passed, 5 skipped (live tests, not enabled). Together with the run-time suite: 3788 passed, 22 skipped",
+    "finalAudit": "21:13 IST: procedure-APPROVED.md unchanged (normalised SHA-256 matches); fix/m23-21-product-reliability at 56afa8b, 0 staged, 0 modified; both M20 records untracked with unchanged hashes; stash@{0} present; build 9 of 9 OK",
+    "noteOnStates": "C0 is recorded as NOT VERIFIED at the owner's request. That is not one of the procedure's result states, and it does not meet the gate's 'C0 DONE'"
+  }
+}

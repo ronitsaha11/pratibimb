@@ -1,0 +1,458 @@
+{
+  "milestone": "M23.23-r2",
+  "recordStatus": "RUN 2 RECORD — GATE NOT PASSED — STOPPED BY INFRASTRUCTURE INTERRUPTION. Row states for §1 steps 8–9 and the operator's role remain NOT REPORTED; nothing is inferred",
+  "relatesTo": "M23.23 run 1 (M23.23-dom-only-browser-e2e/): GATE NOT PASSED; unchanged and not superseded",
+  "authorisation": {
+    "procedureApproval": "owner's approval in chat, 2026-11-09, of draft SHA-256 a399b00acf587784af655135afd53681864fba6d9595ad822e2d04fbad0f7aa0 (frozen as procedure-APPROVED.md)",
+    "runAuthorisation": "owner's release authorisation in chat (MASTER RELEASE EXECUTION PROMPT), 2026-11-09, authorising the M23.23 Revision 2 execution under the frozen procedure"
+  },
+  "procedure": {
+    "file": "procedure-APPROVED.md",
+    "sha256": "7f5f9b3278eb51c674e38e403e274f2a89ac21eb7200f72b05e9ff92e1cf204f",
+    "draftFile": "procedure-r2-DRAFT.md",
+    "draftSha256": "a399b00acf587784af655135afd53681864fba6d9595ad822e2d04fbad0f7aa0"
+  },
+  "date": "2026-11-09 to 2026-11-10",
+  "localTimeStart": "22:34 IST 2026-11-09 (§1 step 1)",
+  "localTimeEnd": "02:39 IST 2026-11-10 (§5 verified)",
+  "operator": "NOT REPORTED",
+  "operatedBy": "the operator, by hand; Claude does not launch, control or type into Chrome",
+  "workstation": "W1",
+  "checkout": {
+    "branch": "fix/m23-21-product-reliability",
+    "head": "56afa8befa7371b62bd7fd3994ae5d40437cf2b7",
+    "cleanExceptM20Records": true
+  },
+  "productBuild": {
+    "sourceCommit": "56afa8b",
+    "hashList": "artifacts/experiments/M23.21-product-reliability/logs/expected-product-build.sha256",
+    "hashCheck": "9 of 9 OK (22:34 IST, and again after local validation)",
+    "inspectionProblems": []
+  },
+  "chrome": {
+    "version": "NOT REPORTED",
+    "channel": "Chrome for Testing",
+    "profileFolder": "pratibimb-m23-23-r2-profile-20261110T014646",
+    "newProfile": "NOT REPORTED (folder name is timestamped 2026-11-10 01:46:46, after the §1 command)"
+  },
+  "services": {
+    "portsFreeBefore": true,
+    "reasonerPinChecks": "passed (model OK at revision 9217f5db79a2; runtime OK, llama.cpp b10956, 50 files match)",
+    "reasonerModelLoadedBy": "llama-server, outside the browser (expected; not a browser-side load)",
+    "reasonerHealth": "ok (service pratibimb-reasoner, pinned model, endpoint /v1/chat/completions)",
+    "modelServerLocked": "401",
+    "fixtureServer": "started about 22:38 IST 2026-11-09; found terminated at 02:34 IST 2026-11-10",
+    "reasonerStopped": "found terminated at 02:34 IST 2026-11-10 (before G5); its launcher's state file remained, so it was ended without its own signal handlers running",
+    "portsFreeAfter": true,
+    "reasonerStateFileGone": "true, after npm run reasoner:stop (§5 step 3) at about 02:38 IST: both pids reported not running",
+    "reasonerLogFinal": "unavailable: the terminal tab that hosted the reasoner no longer exists; the last line read (22:37) was 1 GET /health; 0 POST, 0 OPTIONS, 0 tripwire lines at that time"
+  },
+  "operatorDeclaredPageInteractions": [],
+  "consoleExpressions": {
+    "onlyAuthorisedListRun": "NOT REPORTED — the operator's observation for this row has not been given; nothing is inferred",
+    "manualMessagesOtherThanAuthorised": "NOT REPORTED — the operator's observation for this row has not been given; nothing is inferred"
+  },
+  "results": [
+    {
+      "id": "A1",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "A2",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "A3",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "A4",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "A5",
+      "state": "RECORDED",
+      "observed": "RECORDED — operator-reported (2026-11-11), as a row state; individual observations were not itemised ('as applicable'); the content of any notice was not itemised"
+    },
+    {
+      "id": "A6",
+      "state": "RECORDED",
+      "observed": "RECORDED — operator-reported (2026-11-11), as a row state; individual observations were not itemised ('as applicable'); where, or whether, the justification sentence was seen was not itemised"
+    },
+    {
+      "id": "B1",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "B2",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "B3",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "B4",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "B5",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "B6",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "B7",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised"
+    },
+    {
+      "id": "C0",
+      "state": "DONE",
+      "observed": "DONE — operator-reported (2026-11-11), as a row state; individual observations were not itemised: the operator reported C0 as PASS. Under the procedure's result states C0 is a setup row graded DONE; DONE requires the six Network settings reported before C1, status 200 and a visible extension-origin manifest.json request"
+    },
+    {
+      "id": "C5a",
+      "state": "PASS",
+      "observed": "PASS — operator-reported (2026-11-11), as a row state; individual observations were not itemised; the expected result is [\"object\", true, true, true]"
+    },
+    {
+      "id": "C1",
+      "state": "BLOCKED",
+      "observed": "attempted after the services had terminated: the fixture tab showed ERR_CONNECTION_REFUSED and Read this page gave NO_DOCUMENT_CONNECTION. BLOCKED by the stop condition (reasoner exited before G5; fixture server terminated); recorded as BLOCKED on the owner's instruction, never re-run in this run"
+    },
+    {
+      "id": "C2",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "C3",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "C4",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "C5b",
+      "state": "BLOCKED",
+      "observed": "not finally graded: its observation window (C0 to the end) did not complete. The operator observed no prohibited model or runtime asset in the checks performed before the stop"
+    },
+    {
+      "id": "C6",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "C7",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "C8",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "C9",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "C10",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "C10b",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "D1",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "D2",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "D3",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "D4",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "E1",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "E2",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "E3",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "E4",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "F1",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "F2",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "F3",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "F4",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "F5",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "F6",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "G1",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "G2",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "G3",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "G4",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "G5",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "C5c",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "H0",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "H1",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "H2",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "H3",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "H4",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    },
+    {
+      "id": "H5",
+      "state": "BLOCKED",
+      "observed": "stop condition fired before this row"
+    }
+  ],
+  "observedRule": "observed fields hold only states, codes, counts, kinds of file and the procedure's fixed Expect phrases; a Console error is recorded by its name only",
+  "c0": {
+    "networkSettingsReportedBeforeC1": "operator reported C0 PASS (settings not itemised)",
+    "manifestStatus200": "operator reported C0 PASS (not itemised)",
+    "manifestRequestVisibleInNetwork": "operator reported C0 PASS (not itemised)",
+    "manifestPositiveControl": "pass (operator-reported)"
+  },
+  "ortRuntimeState": {
+    "fields": "[typeof ort, numThreads undefined, wasmBinary undefined, wasmPaths undefined]",
+    "C5a": "PASS (operator-reported; expected [object, true, true, true])",
+    "C5c": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)"
+  },
+  "networkPanel": {
+    "C5b": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "H0sameDocument": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "H1origins": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "H2": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "H3": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)"
+  },
+  "clickAttribution": {
+    "C10b": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "D1clickEvents": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "declaredOperatorClicksOnSubmit": 0,
+    "reconciled": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)"
+  },
+  "cTask": {
+    "turn1Verdict": "not reached (C1 BLOCKED)",
+    "outcome": "no task started",
+    "secondConsentAppeared": false
+  },
+  "turnBudget": {
+    "C": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "E3": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "G5": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)"
+  },
+  "consoleReads": {
+    "C7": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "C8": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)",
+    "C9": "BLOCKED — stop condition fired before this row (reasoner and fixture server terminated)"
+  },
+  "gate": {
+    "preconditionsMet": "§1 steps 1–6 PASS; step 7 DONE; steps 8–9 NOT REPORTED",
+    "c0NetworkSettingsAllReportedBeforeC1": "operator reported C0 PASS",
+    "c0PositiveControlPassed": "true (operator-reported)",
+    "sameOffscreenDocumentThroughout": "not established (run stopped)",
+    "ortRuntimeNeverBooted": "not established (run stopped)",
+    "noModelAssetRequest": "not established (run stopped)",
+    "firstTurnConfirmed": "not established (run stopped)",
+    "outcomeRecordedSeparately": true,
+    "everyClickAccountedFor": "not established (run stopped)",
+    "noUndeclaredPageInteraction": "not established (run stopped)",
+    "consentBeforeEveryRestore": "not established (run stopped)",
+    "denyRestoredAndClickedNothing": "not established (run stopped)",
+    "staleTargetRefusedCode": "not established (run stopped)",
+    "failedPostconditionNeverConfirmed": "not established (run stopped)",
+    "fallbackLabelledConsentedConfirmedSingleTurn": "not established (run stopped)",
+    "atMostOneReasonerRequestPerTurn": "not established (run stopped)",
+    "freshCounterPerTask": "not established (run stopped)",
+    "cspRefusedOtherLoopback": "not established (run stopped)",
+    "tripwireRefusals": "not established (run stopped)",
+    "noCaptureT1Tr01OrOcrActivity": "not established (run stopped)",
+    "onlyModelLoadWasPinnedReasonerOutsideBrowser": "not established (run stopped)",
+    "stopConditionsFired": [
+      "before G5: the reasoner stopped/exited (found terminated 02:34 IST 2026-11-10; its terminal tab no longer existed). The fixture server had also terminated"
+    ],
+    "verdict": "GATE NOT PASSED — STOPPED BY INFRASTRUCTURE INTERRUPTION",
+    "c10bExactlyOneFixtureTab": "not established (run stopped)"
+  },
+  "consoleErrors": [],
+  "deviations": [
+    "services were hosted in Claude-session terminal tabs, which did not survive a session restart; for any later run the operator starts them in standalone terminal windows (the procedure only requires 'its own terminal')"
+  ],
+  "screenshots": [],
+  "shutdown": {
+    "chromeClosed": "true (operator, 2026-11-10; no Chrome process with this profile at 02:39)",
+    "fixtureServerStopped": "already terminated (found 02:34)",
+    "reasonerStopped": "already terminated; npm run reasoner:stop reported both pids not running and removed the state file",
+    "portsFree": "true (02:39 IST: no listeners; connections refused)",
+    "profileKept": true
+  },
+  "neverRecorded": "stored values, preview or page text, accessible names, full TASK_STATUS output, the page audit's fires list, prompts, model output, tokens, the reasoner's key, full task ids, offscreen instance ids (the complete UUIDs shown at C0 and H0 stay in DevTools), the extension ID, the positive-control request's URL, request URLs and headers beyond the content type, personal data, unredacted local paths",
+  "run": "run 2 of M23.23 (first run of revision 2); run 1 is M23.23-dom-only-browser-e2e/ (GATE NOT PASSED), unchanged",
+  "operatorDeclaredPageInteractionsNote": "none declared by the operator",
+  "preconditions": [
+    {
+      "step": 1,
+      "state": "PASS",
+      "observed": "HEAD 56afa8befa7371b62bd7fd3994ae5d40437cf2b7; clean apart from the two untracked M20 records"
+    },
+    {
+      "step": 2,
+      "state": "PASS",
+      "observed": "9 of 9 OK"
+    },
+    {
+      "step": 3,
+      "state": "PASS",
+      "observed": "exit 0; problems: []"
+    },
+    {
+      "step": 4,
+      "state": "PASS",
+      "observed": "no listeners; connections to 8975, 8977 and 8995 refused"
+    },
+    {
+      "step": 5,
+      "state": "PASS",
+      "observed": "pin checks passed; /health ok with the pinned model and endpoint; 8977 /slots 401"
+    },
+    {
+      "step": 6,
+      "state": "PASS",
+      "observed": "fixture server started on 127.0.0.1:8975"
+    },
+    {
+      "step": 7,
+      "state": "DONE",
+      "observed": "profile folder pratibimb-m23-23-r2-profile-20261110T014646 (operator launched Chrome)"
+    },
+    {
+      "step": 8,
+      "state": "NOT REPORTED",
+      "observed": "NOT REPORTED — the operator's observation for this row has not been given; nothing is inferred"
+    },
+    {
+      "step": 9,
+      "state": "NOT REPORTED",
+      "observed": "not reported as a row; A1's reported PASS means the extension's card was loaded"
+    }
+  ],
+  "stopCause": {
+    "facts": [
+      "02:34 IST: no reasoner, llama-server or fixture-server process; ports 8975, 8977 and 8995 refused",
+      "models/.reasoner-state.json still present (pids 38212, 28184, not running); the launcher deletes it on SIGINT, SIGTERM, SIGBREAK and exit (scripts/reasoner/reasoner.mjs:112–117), so it ended without those handlers",
+      "the Terminal-panel tabs that hosted both services (opened by Claude's session) no longer existed",
+      "new claude.exe processes were created at 02:23:03 and 02:23:42 IST, and the Claude session's context was reloaded"
+    ],
+    "inference": "the Claude session restarted at about 02:23 IST, destroying the terminal tabs that hosted both services and ending their processes abruptly. No log records the exact moment. Nothing indicates a product defect: NO_DOCUMENT_CONNECTION is the extension refusing a tab that shows a connection error"
+  },
+  "verdictLabel": "GATE NOT PASSED — STOPPED BY INFRASTRUCTURE INTERRUPTION",
+  "prohibitedAssetObservation": "no prohibited model or runtime asset was observed in the checks performed before the stop (operator-reported); C5b's full window did not complete, so it is not graded"
+}

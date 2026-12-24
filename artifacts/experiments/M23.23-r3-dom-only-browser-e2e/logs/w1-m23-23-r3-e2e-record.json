@@ -1,0 +1,219 @@
+{
+  "milestone": "M23.23-r3",
+  "recordStatus": "RUN 3 OPEN — §1 DONE; A AND B NOT YET ACCEPTED. Every <…> is not yet observed or reported",
+  "relatesTo": "M23.23 runs 1 and 2: GATE NOT PASSED; unchanged and not superseded",
+  "authorisation": {
+    "baselineChoice": "owner's choice in chat, 2026-12-24: the latest integrated build",
+    "procedureApproval": "owner's approval in chat, 2026-12-24, of draft SHA-256 88f0069d4365a8decf5b7260906865027ce8536d29602a0ce3d04763be2c369d (frozen as procedure-APPROVED.md)",
+    "runAuthorisation": "owner's go-ahead in chat (\"Authorise the run\"), 2026-12-24, recorded 06:24 local time"
+  },
+  "procedure": {
+    "file": "procedure-APPROVED.md",
+    "sha256": "08190555e399414266f37a4bba74192fef64c21f1341610ea5d32f68e8735583",
+    "draftFile": "procedure-r3-DRAFT.md",
+    "draftSha256": "88f0069d4365a8decf5b7260906865027ce8536d29602a0ce3d04763be2c369d"
+  },
+  "date": "2026-12-24",
+  "localTimeStart": "06:24",
+  "localTimeEnd": "<HH:MM IST>",
+  "operator": "project owner",
+  "operatedBy": "the operator, by hand; Claude does not launch, control or type into Chrome",
+  "workstation": "W1",
+  "checkout": {
+    "branch": "feature/m23-dom-only-phase-1",
+    "head": "1b412a7970ccd6e80ed87a713f11b303f4063883",
+    "tree": "aadf4a16a838fc1a7ec179a560eb679afcfb9f4b",
+    "cleanExceptListedUntrackedPaths": true
+  },
+  "productBuild": {
+    "sourceCommit": "1b412a7970ccd6e80ed87a713f11b303f4063883",
+    "hashList": "artifacts/experiments/M23.23-r3-dom-only-browser-e2e/logs/expected-product-build.sha256",
+    "hashCheck": "9 of 9 OK",
+    "inspectionProblems": []
+  },
+  "chrome": {
+    "version": "153.0.8010.12",
+    "channel": "Chrome for Testing",
+    "profileFolder": "pratibimb-m23-23-r3-profile-20261224T065425",
+    "newProfile": true
+  },
+  "services": {
+    "portsFreeBefore": true,
+    "reasonerPinChecks": "passed",
+    "reasonerModelLoadedBy": "llama-server, outside the browser (expected; not a browser-side load)",
+    "reasonerHealth": "ok",
+    "modelServerLocked": "401",
+    "fixtureServer": "started 06:51",
+    "reasonerStopped": "<at G5 | at shutdown>",
+    "portsFreeAfter": "<true | false>",
+    "reasonerStateFileGone": "<true | false>",
+    "reasonerLogFinal": "<counts only: GET /health lines (§1), POST lines, OPTIONS lines, tripwire lines>",
+    "standaloneTerminalWindows": true
+  },
+  "operatorDeclaredPageInteractions": [
+    {
+      "row": "<row id>",
+      "approxTime": "<HH:MM>",
+      "what": "<plain words, no values: e.g. one accidental click on Submit application>"
+    }
+  ],
+  "consoleExpressions": {
+    "onlyAuthorisedListRun": "<true | false> (§4: only the 19 exact expressions in the authorised list, each at its row; none modified, extended or improvised)",
+    "manualMessagesOtherThanAuthorised": "<0 | n, with the row> (any is a §4 breach, including ORT_SMOKE)"
+  },
+  "results": [
+    {
+      "id": "<A1 … H5, every row of the procedure, including C0, C5a, C5b, C5c, C10b and H0>",
+      "state": "<PASS | FAIL | RECORDED | NOT APPLICABLE | DONE | NOT RUN | BLOCKED>",
+      "observed": "<codes, counts, kinds of file or the procedure's fixed phrases only>"
+    }
+  ],
+  "observedRule": "observed fields hold only states, codes, counts, kinds of file and the procedure's fixed Expect phrases; a Console error is recorded by its name only",
+  "c0": {
+    "networkSettingsReportedBeforeC1": {
+      "recordingOn": "<true | false>",
+      "preserveLog": "<true | false>",
+      "allTypeFilter": "<true | false>",
+      "textFilterEmpty": "<true | false>",
+      "invertOff": "<true | false>",
+      "hideExtensionUrlsOff": "<true | false>"
+    },
+    "manifestStatus200": "<true | false>",
+    "manifestRequestVisibleInNetwork": "<true | false>",
+    "manifestPositiveControl": "<pass | fail> (pass only if status 200 AND the extension-origin manifest.json request is visible; a missing request is fail; never the URL or the extension ID)"
+  },
+  "ortRuntimeState": {
+    "fields": "[typeof ort, numThreads undefined, wasmBinary undefined, wasmPaths undefined]",
+    "C5a": "<[object, true, true, true] | other>",
+    "C5c": "<[object, true, true, true] | other>"
+  },
+  "networkPanel": {
+    "C5b": "<kinds of request seen, read with C0's six settings unchanged (the extension's own files, including C0's positive-control manifest.json, and the reasoner endpoint are permitted); and any .onnx, .wasm, ort-wasm-*.mjs, tr01-worker.js or .gguf>",
+    "H0sameDocument": "<true | false | FAIL: cannot be verified (error name only)> (complete instanceId compared in DevTools against C0's c0InstanceId binding; neither identifier recorded)",
+    "H1origins": [
+      "<extension>",
+      "<127.0.0.1:8995>"
+    ],
+    "H2": "<content type; image type absent; multipart absent>",
+    "H3": "<TypeError + CSP, twice | other>"
+  },
+  "clickAttribution": {
+    "C10b": {
+      "selection": "<exactly one matching tab | ambiguous, n> (parsed URL: http:, 127.0.0.1, port 8975, path /fixture/)",
+      "matchingFixtureTabs": "<n>",
+      "instances": "<n>",
+      "e6Clicks": "<n> (structural constant 0 in a product build)",
+      "firesStarted": "<n>",
+      "firesCompleted": "<n>",
+      "dispatchRequests": "<n>"
+    },
+    "D1clickEvents": "<n>",
+    "declaredOperatorClicksOnSubmit": "<n>",
+    "reconciled": "<true if D1 = firesStarted + declared clicks | false>"
+  },
+  "cTask": {
+    "turn1Verdict": "<CONFIRMED | NOT_CONFIRMED | UNKNOWN | refused:<code>>",
+    "outcome": "<loop outcome code, recorded separately from the verdict>",
+    "secondConsentAppeared": "<false | true, on turn N, answered Deny>"
+  },
+  "turnBudget": {
+    "C": {
+      "maxTurns": "<3>",
+      "turns": "<n>",
+      "confirmedActions": "<n>",
+      "outcome": "<code>",
+      "turnSuffixes": [
+        "<t1>"
+      ],
+      "confirmedActionsRelationHolds": "<true | false>",
+      "reasonerPostLines": "<n>"
+    },
+    "E3": {
+      "maxTurns": "<3>",
+      "turns": "<n>",
+      "confirmedActions": "<n>",
+      "outcome": "<code>",
+      "turnSuffixes": [
+        "<t1>"
+      ],
+      "confirmedActionsRelationHolds": "<true | false>"
+    },
+    "G5": {
+      "turns": "<n>",
+      "reasonerKind": "<code>",
+      "turn1Verdict": "<code>",
+      "outcome": "<code>",
+      "confirmedActions": "<n>"
+    }
+  },
+  "consoleReads": {
+    "C7": {
+      "perception": "<[]>",
+      "perceptionBoot": "<null>",
+      "capabilities": "<each {backend none, tiers_fired [T0, T2]} | other>",
+      "allSourcesDom": "<true per turn | false>"
+    },
+    "C8": "<false | true>",
+    "C9": "<[] | names>"
+  },
+  "gate": {
+    "preconditionsMet": "<true | false>",
+    "c0NetworkSettingsAllReportedBeforeC1": "<true | false>",
+    "c0PositiveControlPassed": "<true | false> (status 200 and manifest.json request visible)",
+    "sameOffscreenDocumentThroughout": "<true | false> (complete instanceId equal at C0 and H0)",
+    "ortRuntimeNeverBooted": "<true | false> (C5a and C5c both [object, true, true, true])",
+    "noModelAssetRequest": "<true | false>",
+    "firstTurnConfirmed": "<true | false>",
+    "outcomeRecordedSeparately": true,
+    "everyClickAccountedFor": "<true | false>",
+    "noUndeclaredPageInteraction": "<true | false>",
+    "consentBeforeEveryRestore": "<true | false>",
+    "denyRestoredAndClickedNothing": "<true | false>",
+    "staleTargetRefusedCode": "<code>",
+    "failedPostconditionNeverConfirmed": "<true | false>",
+    "fallbackLabelledConsentedConfirmedSingleTurn": "<true | false>",
+    "atMostOneReasonerRequestPerTurn": "<true | false>",
+    "freshCounterPerTask": "<true | false>",
+    "cspRefusedOtherLoopback": "<true | false>",
+    "tripwireRefusals": "<0 | n>",
+    "noCaptureT1Tr01OrOcrActivity": "<true | false>",
+    "onlyModelLoadWasPinnedReasonerOutsideBrowser": "<true | false>",
+    "stopConditionsFired": [],
+    "verdict": "<PASSED | NOT PASSED>",
+    "c10bExactlyOneFixtureTab": "<true | false>"
+  },
+  "consoleErrors": [
+    "<the minimum needed, by error name only>"
+  ],
+  "deviations": [
+    "<anything done differently, and why>"
+  ],
+  "screenshots": [],
+  "shutdown": {
+    "chromeClosed": "<true | false>",
+    "fixtureServerStopped": "<true | false>",
+    "reasonerStopped": "<true | false>",
+    "portsFree": "<true | false>",
+    "profileKept": "<true | false>"
+  },
+  "neverRecorded": "stored values, preview or page text, accessible names, full TASK_STATUS output, the page audit's fires list, prompts, model output, tokens, the reasoner's key, full task ids, offscreen instance ids (the complete UUIDs shown at C0 and H0 stay in DevTools), the extension ID, the positive-control request's URL, request URLs and headers beyond the content type, personal data, unredacted local paths",
+  "pageVisibility": {
+    "keptVisibleDuringEveryTask": "<true | false>",
+    "ifNot": "<row ids, and the code shown, e.g. NO_VAULT>"
+  },
+  "preconditions": {
+    "steps1to4": "PASS (re-checked 06:24)",
+    "steps5to9": "PASS (operator-reported; services, their start times, the Chrome version and the new profile confirmed read-only at 06:56, before any of these were recorded)",
+    "reasonerStarted": "06:50",
+    "chromeLaunched": "06:54 (from its process start time and profile folder name; the operator gave no time)",
+    "extensionLoaded": "yes (operator-reported)"
+  },
+  "reportsNotAccepted": [
+    {
+      "rows": "A1–A6, B1–B7",
+      "reportedAt": "06:58",
+      "report": "all matched, not itemised",
+      "why": "a read-only process check at 06:58:56 found no extension process in Chrome for Testing, although B2, B3 and B5 leave the side panel, the offscreen document and the service worker's DevTools in place. No row was graded from this report"
+    }
+  ]
+}

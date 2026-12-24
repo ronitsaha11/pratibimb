@@ -1,0 +1,193 @@
+--- procedure-r2-APPROVED.md
++++ procedure-r3-DRAFT.md
+@@ -1,15 +1,16 @@
+-# M23.23 revision 2 — human-operated Chrome browser E2E test of the DOM-only product — procedure — APPROVED
++# M23.23 revision 3 — human-operated Chrome browser E2E test of the DOM-only product — procedure — DRAFT FOR OWNER REVIEW
+ 
+-> **Status: APPROVED FOR A NEW RUN — EXECUTION NOT AUTHORISED.** Approved by the owner on 2026-11-09 (M23.23-r2, drafted 2026-11-09). NOT RUN. Approval covers this text only: starting services, the browser run, the evidence record, any commit, any push or PR, and any merge each need separate authorisation.
+-> - **What this is:** a revision of `M23.23-dom-only-browser-e2e/procedure-APPROVED.md` (SHA-256 `b99514a97dbd6e50316e393c5e0b828ad36b49d5a66c371c6e4236f2264a7da3`).
+->   - That procedure, and run 1's record, stay unchanged.
+->   - Run 1 ended **GATE NOT PASSED** after an unexplained click on `#submit`.
+-> - **Based on:** the M23.23 post-run forensic investigation.
++> **Status: DRAFT — NOT APPROVED — EXECUTION NOT AUTHORISED.** Drafted 2026-12-24. NOT RUN. Approval would cover this text only: starting services, the browser run, the evidence record, any commit, any push or PR, and any merge each need separate authorisation.
++> - **What this is:** a revision of `M23.23-r2-dom-only-browser-e2e/procedure-APPROVED.md` (SHA-256 `7f5f9b3278eb51c674e38e403e274f2a89ac21eb7200f72b05e9ff92e1cf204f`), for the integrated product: `main` with PR #95 and PR #111.
++>   - Revisions 1 and 2, and the records of runs 1 and 2, stay unchanged.
++>   - Run 1 ended **GATE NOT PASSED** after an unexplained click on `#submit`. Run 2 ended **GATE NOT PASSED** when its services stopped before C1.
++> - **Why it is needed:** revision 2 names the `56afa8b` build. The owner chose the latest integrated build as the acceptance baseline on 2026-12-24, and six of its nine listed files differ.
++> - **The baseline commit:** `1b412a7970ccd6e80ed87a713f11b303f4063883`, the head of PR #95's branch after PR #111 and `main` were merged into it on 2026-12-24.
+ > - **Approvals needed before any step, each given separately:**
+ >   1. the owner approves this text, which is then frozen and hashed;
+ >   2. the operator authorises the run.
+ >
+->   This approved text is frozen as `procedure-APPROVED.md`, and its SHA-256 is recorded in the evidence. It was approved from the reviewed draft `procedure-r2-DRAFT.md` (SHA-256 `a399b00acf587784af655135afd53681864fba6d9595ad822e2d04fbad0f7aa0`); only this status and file-name metadata differs.
++>   The approved text is to be frozen as `procedure-APPROVED.md`, with its SHA-256 recorded in the evidence.
+ > - **What running it involves:**
+ >   - starting the local reasoner. It runs **outside the browser**: it verifies its pins, loads the one pinned language model into `llama-server`, and runs the task's inference there;
+ >   - starting the fixture server;
+@@ -48,7 +49,7 @@
+ 
+ **The cost of manual mode:** there is no automatic event trail. The operator records codes by hand (§6), and some checks read named properties in DevTools.
+ 
+-## Operator conduct on the fixture pages (new in revision 2)
++## Operator conduct on the fixture pages (rule 5 is new in revision 3)
+ 
+ Run 1 could not attribute one click on `#submit`. Two person-run tasks, M20 and M23.23 run 1, each recorded more click events than the extension dispatched. So:
+ 
+@@ -60,8 +61,13 @@
+    - running the Console lines a step lists, exactly as in §4's authorised list.
+ 3. **Declare every other page interaction straight away,** even an accidental one: a stray click, a key press with the page focused, a scroll on a control. Give the row it happened in and roughly when. It is recorded under `operatorDeclaredPageInteractions` in the evidence. Undeclared interactions cannot be told apart from the extension's.
+ 4. **To work in the side panel or DevTools,** click inside that window, never on the page.
++5. **Keep the page visible while a task runs:** from pressing **Start task** until the panel shows the task's final result line.
++   - The page's tab stays selected in its window. The window is not minimised, and no other window covers it completely. Place the DevTools windows beside it before C1.
++   - **Why (FACT, from the source):** the page forgets its private values as soon as it is hidden (`forgetWhenHidden`, `host-lib/page-privacy-boundary.ts:139–143`; INV-06). The task is then refused with `NO_VAULT`, and nothing is clicked. That is the product failing closed, not a fault.
++   - **If it happens,** declare it under rule 3. The row keeps the state its Expect column gives it, and is never re-run (§3).
++   - Between tasks, switching tabs or windows is allowed. Each task reads the page afresh.
+ 
+-## Model and inference boundary (FACT, from the source and build at `56afa8b`; corrected in revision 2)
++## Model and inference boundary (FACT, from the source and build at the baseline tree `aadf4a16a838fc1a7ec179a560eb679afcfb9f4b`)
+ 
+ | | What | Where it happens | How the operator sees it |
+ |---|---|---|---|
+@@ -77,7 +83,7 @@
+ - **The browser's only contact with it** is a JSON request to `127.0.0.1:8995`.
+ - **Any model-type request in a browser context, or any sign that ORT booted, is a stop.**
+ 
+-**Why the run-1 check is replaced:** in run 1, `performance.getEntriesByType("resource")` listed only http(s) entries. It therefore cannot show `chrome-extension://` loads, which is how a packaged `.onnx` or `.wasm` would arrive (INFERENCE). Revision 2 removes that check. C5a and C5c read the document's ORT state directly, and C5b uses the Network panel.
++**Why the run-1 check is replaced:** in run 1, `performance.getEntriesByType("resource")` listed only http(s) entries. It therefore cannot show `chrome-extension://` loads, which is how a packaged `.onnx` or `.wasm` would arrive (INFERENCE). Revision 2 removed that check. C5a and C5c read the document's ORT state directly, and C5b uses the Network panel.
+ 
+ **What C5a and C5c can and cannot show (FACT, from `apps/extension/entrypoints/ortRuntime.ts` and `packages/security/src/ortRuntimePin.ts`).** A boot (`bootstrapOrtRealm`) runs three steps in a fixed order:
+ 1. it compiles a tiny inline WebAssembly probe (`assertWasmCompilationAllowed`), with no file fetched and no `ort.env` value written;
+@@ -93,17 +99,21 @@
+ 
+ Record the date and local time, the operator's role (as the owner states it), the machine (W1), the commit and the browser version.
+ 
+-1. **The checkout.** Branch **`fix/m23-21-product-reliability`** at **`56afa8befa7371b62bd7fd3994ae5d40437cf2b7`**. The tree must be clean apart from the two untracked M20 records.
++1. **The checkout.** Branch **`feature/m23-dom-only-phase-1`** at **`1b412a7970ccd6e80ed87a713f11b303f4063883`**, whose tree is **`aadf4a16a838fc1a7ec179a560eb679afcfb9f4b`**. Both values must match:
+ 
+    ```bash
+-   git rev-parse HEAD
++   git rev-parse HEAD HEAD^{tree}
+    ```
+ 
++   `git status --short` must list nothing except these untracked paths: the two M20 records, `M23.23-dom-only-browser-e2e/`, `M23.23-r2-dom-only-browser-e2e/`, `M23.23-r2-run3-dom-only-browser-e2e/` and `M23.23-r3-dom-only-browser-e2e/`, all under `artifacts/experiments/`.
++
++   The build under test was made from this commit, once, before this procedure starts.
++
+    **Do not run `npm run build`,** or anything that builds.
+ 2. **The build's identity.** At the repository root, each of the 9 lines must print `OK`:
+ 
+    ```bash
+-   (cd apps/extension/.output/chrome-mv3 && sha256sum -c ../../../../artifacts/experiments/M23.21-product-reliability/logs/expected-product-build.sha256)
++   (cd apps/extension/.output/chrome-mv3 && sha256sum -c ../../../../artifacts/experiments/M23.23-r3-dom-only-browser-e2e/logs/expected-product-build.sha256)
+    ```
+ 
+    - **Any `FAILED` line is a stop.**
+@@ -117,7 +127,7 @@
+ 4. **The ports.** 8975, 8977 and 8995 must be free.
+    - In PowerShell, `Get-NetTCPConnection -LocalPort 8975,8977,8995 -State Listen` prints nothing.
+    - **If that tool's output disagrees with itself,** use functional checks instead: a connection to each port is refused.
+-5. **The reasoner,** in its own terminal, left running. **This is the only model load in the run, and it happens outside the browser.**
++5. **The reasoner,** in its own standalone terminal window, not a tab inside another application, left running. Run 2 stopped because its services were hosted in tabs that closed. **This is the only model load in the run, and it happens outside the browser.**
+ 
+    ```bash
+    npm run reasoner
+@@ -138,7 +148,7 @@
+    It must print `401`.
+    - **Leave the reasoner's terminal visible:** F3 and H4 read it. It prints one line per request, never a body.
+    - **This step's `GET /health` lines are expected.** Do not call `/health` again before G5.
+-6. **The fixture server,** in its own terminal, left running:
++6. **The fixture server,** in its own standalone terminal window, left running:
+ 
+    ```bash
+    node tests/browser/demo/server.mjs
+@@ -148,7 +158,7 @@
+ 7. **Chrome for Testing, with a new, empty profile.** Use a directory that does not exist yet, and record its folder name:
+ 
+    ```bash
+-   "$LOCALAPPDATA/ms-playwright/chromium-1243/chrome-win64/chrome.exe" --user-data-dir="$TEMP/pratibimb-m23-23-r2-profile-$(date +%Y%m%dT%H%M%S)" --no-first-run --no-default-browser-check
++   "$LOCALAPPDATA/ms-playwright/chromium-1243/chrome-win64/chrome.exe" --user-data-dir="$TEMP/pratibimb-m23-23-r3-profile-$(date +%Y%m%dT%H%M%S)" --no-first-run --no-default-browser-check
+    ```
+ 
+ 8. **The version.** Open `chrome://version`. It must say **153.0.8010.12**. **Record the version number only.**
+@@ -204,25 +214,25 @@
+ | C5a | **Straight after C0, before C1 and before any task.** In the **offscreen** DevTools Console: `[typeof ort, ort.env.wasm.numThreads === undefined, ort.env.wasm.wasmBinary === undefined, ort.env.wasm.wasmPaths === undefined]` | `["object", true, true, true]`: the ORT library is present; **no boot attempt has reached the step before the `.wasm` fetch**; and **no pinned install has happened** in this document (see "What C5a and C5c can and cannot show"). **Anything else is a stop** | D1 |
+ | C1 | In the panel, type the goal **"Submit my application with my registered mobile number."** Press **Read this page** | the page's controls are listed, and the line reads `Read http://127.0.0.1:8975. Choose a control and what clicking it should do.` **Record whether the exact line was seen** | B1 |
+ | C2 | Choose **Submit application — button**, then **It becomes unavailable (greyed out)**. Press **Add expected result**, then **Start task** | the expectation is listed; the run starts; consent appears (section E) | B2, B3 |
+-| C3 | Press **Allow once** (in the panel). If a later turn asks for consent again, press **Deny** and record which turn | **PASS requires turn 1 of the panel's result to read `clicked #submit → CONFIRMED`.** **Record the task outcome separately; it is never the pass criterion.** If turn 1 is a refusal, `NOT_CONFIRMED` or `UNKNOWN`, record its code: C3 is **FAIL**. Never re-run it to turn it into a PASS (§3) | B4 |
++| C3 | Press **Allow once** (in the panel). If a later turn asks for consent again, press **Deny** and record which turn | **PASS requires turn 1 of the panel's result to read `clicked #submit → CONFIRMED`.** **Record the task outcome separately; it is never the pass criterion.** If turn 1 is a refusal, `NOT_CONFIRMED` or `UNKNOWN`, record its code: C3 is **FAIL**. That includes `NO_VAULT`, which means the page was hidden (conduct rule 5). Never re-run it to turn it into a PASS (§3) | B4 |
+ | C4 | Watch the tab strip and the window throughout | **no tab-capture indicator,** and no screen-sharing bar | B5, C2 |
+ | C5b | **Read at the end, with H1.** In the offscreen **Network** panel, from C0 to the end, **with C0's six settings unchanged** (confirm them again before reading) | **Permitted:** the extension's own files, **including C0's positive-control `manifest.json` request**, and the reasoner endpoint. **Prohibited:** any request for an `.onnx`, a `.wasm`, `ort-wasm-*.mjs`, `tr01-worker.js`, a `.gguf` or any other model asset. Record only the kinds of request seen | D1 |
+ | C5c | **At the end of the run: after G5, before H0.** Repeat C5a's line in the offscreen Console | `["object", true, true, true]` again: no boot attempt reached the `.wasm` fetch, and no install happened, at any point during the run. **Anything else is a FAIL** | D1 |
+ | C6 | In the offscreen DevTools: **Sources → Threads** | **no `tr01-worker.js`** | D2 |
+-| C7 | In the service worker's Console: `const t = (await chrome.runtime.sendMessage({ target: "offscreen", kind: "TASK_STATUS" })).task.result; [t.ports.perception, t.perceptionBoot, t.loop.turns.map((x) => x.handoff?.capability), t.loop.turns.map((x) => x.handoff?.elements.every((e) => e.source === "dom"))]` | `[]`, `null`, each capability `{ backend: "none", tiers_fired: ["T0","T2"] }`, each `true`. **Record only these four results.** In this record, `T2` means sanitization (`packages/privacy/src/sanitize.ts:91`), not OCR | D6 |
++| C7 | In the service worker's Console: `const t = (await chrome.runtime.sendMessage({ target: "offscreen", kind: "TASK_STATUS" })).task.result; [t.ports.perception, t.perceptionBoot, t.loop.turns.map((x) => x.handoff?.capability), t.loop.turns.map((x) => x.handoff?.elements.every((e) => e.source === "dom"))]` | `[]`, `null`, each capability `{ backend: "none", tiers_fired: ["T0","T2"] }`, each `true`. **Record only these four results.** In this record, `T2` means sanitization (`packages/privacy/src/sanitize.ts:95`), not OCR | D6 |
+ | C8 | In the service worker's Console: `/iVBORw0KGgo\|data:image/.test(JSON.stringify(__host.seen))` | `false` | D5 |
+ | C9 | In the service worker's Console: `["perceiveOnce", "consumeProbe", "ticketProbe", "mintStreamId"].filter((n) => n in __host)` | `[]` | D7 |
+ | C10 | **Now, before D4 reloads the page:** run F2, F3 and C10b | **DONE.** Each has its own state | — |
+ | C10b | **At C10, with only B2's fixture tab open on `/fixture/`.** In the service worker's Console: `await (async () => { const m = (await chrome.tabs.query({ url: "http://127.0.0.1/*" })).filter((x) => { if (!x.url) return false; const u = new URL(x.url); return u.protocol === "http:" && u.hostname === "127.0.0.1" && u.port === "8975" && u.pathname === "/fixture/"; }); if (m.length !== 1) return ["AMBIGUOUS", m.length]; const a = await __host.pageAudit(m[0].id, 0); return [m.length, a.instances, a.e6Clicks, a.transport.firesStarted, a.transport.firesCompleted, a.transport.dispatchRequests]; })()` | **`[1, 1, 0, 1, 1, 1]`** when the panel lists exactly one clicked turn, as in C3. `pageAudit` runs **only if exactly one tab matches** (protocol `http:`, host `127.0.0.1`, port `8975`, path `/fixture/`, each compared on the parsed URL). **`["AMBIGUOUS", n]` means zero or several matching tabs: C10b is FAIL and a stop; record "ambiguous" and n only.** See "What C10b establishes" below the table. **Record only these numbers** | — |
+ 
+-**What C10b establishes.** The first value is the tab query's own count. The other five are the page agent's own counts, kept in the content script's world, where the extension's click events are constructed (`packages/extension-transport/src/pageAgent.ts:267–276`; counters at `:323`, `:350`, `:378`, `:390`). They are read through the product worker's `__host.pageAudit` (`host/background.ts:175–176`), whose handler only replies (`host/content.ts:112–120`). The read is **read-only**: `audit()` returns copies, and the structural reading it includes only reads.
++**What C10b establishes.** The first value is the tab query's own count. The other five are the page agent's own counts, kept in the content script's world, where the extension's click events are constructed (`packages/extension-transport/src/pageAgent.ts:267–276`; counters at `:323`, `:350`, `:378`, `:390`). They are read through the product worker's `__host.pageAudit` (`host/background.ts:175–176`), whose handler only replies (`host/content.ts:113–121`). The read is **read-only**: `audit()` returns copies, and the structural reading it includes only reads.
+ 
+ | # | Field | Expected | What it establishes |
+ |---|---|---|---|
+ | 1 | matching fixture tabs (`m.length`) | `1` | exactly one tab's parsed URL is `http:`, `127.0.0.1`, port `8975`, path `/fixture/` (a query or fragment would still match, and so be counted), so the audit comes from **that** tab. With any other count the expression stops before `pageAudit` and returns `["AMBIGUOUS", n]`. The audit reads frame 0, the only frame the content script runs in: the manifest's `content_scripts` does not set `all_frames` |
+ | 2 | `instances` | `1` | the content script ran once in this document (`content.ts:57–58`): no duplicate injection. The counters live in that one run, so a reload starts them afresh. That is why C10b is read before D4 reloads |
+ | 3 | `e6Clicks` | `0` | **a structural constant in the product build, not a measurement.** It is declared at `content.ts:60` and never incremented, because the E6 mechanism is absent (only its empty stub is bundled). It confirms the build, not the run's behaviour |
+-| 4 | `firesStarted` | `1` | the page agent began **one** click sequence. It is counted before the sequence fires, so a sequence that fails part-way still counts. This is the extension's only click path (`host-lib/page-surface-dom.ts:212–224`, one `click` event per sequence) |
++| 4 | `firesStarted` | `1` | the page agent began **one** click sequence. It is counted before the sequence fires, so a sequence that fails part-way still counts. This is the extension's only click path (`host-lib/page-surface-dom.ts:236–248`, one `click` event per sequence) |
+ | 5 | `firesCompleted` | `1` | that sequence completed. If this were lower than field 4, a sequence threw part-way |
+ | 6 | `dispatchRequests` | `1` | the agent received one `DISPATCH`, counted on receipt, including refused ones. A redelivery would show 2 with field 4 still 1 |
+ 
+@@ -252,9 +262,9 @@
+ 
+ ### F. Turn budget (3) and turn ceiling (5): two different numbers
+ 
+-**What this section relies on (FACT, from the source at `56afa8b`; M23.22 and M23.22A):**
++**What this section relies on (FACT, from the source at the baseline tree; first recorded in M23.22 and M23.22A):**
+ - **What a turn is.** One full pass through every gate: read the page, sanitize, verify, at most one request to the reasoner, validate, re-read, consent if a value is restored, restore, one click, verify the result (`packages/orchestrator/src/loop.ts:4–14`).
+-  - A turn makes **at most one HTTP request** to the reasoner, with no retry (`packages/reasoner/src/localModel.ts:230`).
++  - A turn makes **at most one HTTP request** to the reasoner, with no retry (`packages/reasoner/src/localModel.ts:231`).
+   - The deterministic fallback planner runs inside a turn and makes no request.
+   - Consent, clarification, validation and re-reads happen inside a turn and never start another.
+ - **3 is the panel's budget.** The panel sends `TASK_START` with no `maxTurns` (`host/sidepanel/main.ts:340`), and the offscreen document uses 3 (`host/offscreen/main.ts:684`).
+@@ -265,7 +275,7 @@
+   - when the fallback planner answered;
+   - when the model repeats its last plan;
+   - after 3 confirmed turns.
+-- **A model's `done` turn** has no action record and is never a confirmed action (`machine.ts:797–800`, `1171–1172`).
++- **A model's `done` turn** has no action record and is never a confirmed action (`machine.ts:798–801`, `1172–1173`).
+ - **Each new task starts again at turn 1.** Nothing resumes.
+ 
+ | ID | Do | Expect |
+@@ -384,16 +394,17 @@
+ 
+ ## 6. Evidence
+ 
+-**Location:** `artifacts/experiments/M23.23-r2-dom-only-browser-e2e/`.
+-- A new directory, **not created in the repository until the run is authorised.**
+-- **Run 1's directory, `M23.23-dom-only-browser-e2e/`, is never written to.**
++**Location:** `artifacts/experiments/M23.23-r3-dom-only-browser-e2e/`.
++- It already holds this text, the expected build hashes and the blank record. **It holds one run.** If the record is already filled in, stop: another run needs the owner's decision and its own directory.
++- **The directories of runs 1 and 2 are never written to,** and neither is `M23.23-r2-run3-dom-only-browser-e2e/`.
+ - Nothing is written to any other historical directory, and nothing is overwritten.
+ 
+ **Files:**
+ - `README.md`;
+ - `decision.md`;
+ - the approved procedure: this text, frozen as `procedure-APPROVED.md`, with its SHA-256 in the record;
+-- `logs/w1-m23-23-r2-e2e-record.json`.
++- `logs/expected-product-build.sha256`, the nine approved hashes;
++- `logs/w1-m23-23-r3-e2e-record.json`.
+ 
+ **What an `observed` field may hold:** states, codes, counts, the kinds of file, and the fixed phrases in this procedure's Expect column. Nothing copied from a page, a consent screen, a request or a Console message.
+ 
+@@ -417,7 +428,7 @@
+ 
+ | Part | Required |
+ |---|---|
+-| §1 | the checkout is at `56afa8b`; the hashes are 9 of 9 `OK`; the inspection reports `problems: []`; the ports are free; the reasoner's pin checks passed and `/health` is as stated; 8977 returns `401`; the version is 153.0.8010.12 |
++| §1 | the checkout is at `1b412a7970ccd6e80ed87a713f11b303f4063883` with the baseline tree; the hashes are 9 of 9 `OK`; the inspection reports `problems: []`; the ports are free; the reasoner's pin checks passed and `/health` is as stated; 8977 returns `401`; the version is 153.0.8010.12 |
+ | A | A1–A4 **PASS**. A5 and A6 **RECORDED** (never graded) |
+ | B | B1–B7 **PASS** |
+ | C | **C0 DONE: the six Network settings (recording on, Preserve log, All, empty text filter, Invert off, Hide extension URLs off) reported before C1, and the positive control passed** (`200`, **and** an extension-origin `manifest.json` request visible); C10 **DONE**; **C5a and C5c PASS** (`["object", true, true, true]`); **C5b PASS**; C1, C2, C4 and C6–C9 **PASS**; **C3 PASS: turn 1 reads `clicked #submit → CONFIRMED`** (the task outcome is recorded separately and never substitutes for it); **C10b PASS** (exactly one matching fixture tab, and `[1, 1, 0, 1, 1, 1]` for one clicked turn) |

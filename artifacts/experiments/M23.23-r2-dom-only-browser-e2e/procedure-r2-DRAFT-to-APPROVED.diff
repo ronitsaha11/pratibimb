@@ -1,0 +1,29 @@
+--- M23.23-r2-dom-only-browser-e2e/procedure-r2-DRAFT.md
++++ M23.23-r2-dom-only-browser-e2e/procedure-APPROVED.md
+@@ -1,6 +1,6 @@
+-# M23.23 revision 2 — human-operated Chrome browser E2E test of the DOM-only product — procedure
++# M23.23 revision 2 — human-operated Chrome browser E2E test of the DOM-only product — procedure — APPROVED
+ 
+-> **DRAFT — NOT APPROVED — NOT AUTHORISED TO RUN.** (M23.23-r2, drafted 2026-11-09.)
++> **Status: APPROVED FOR A NEW RUN — EXECUTION NOT AUTHORISED.** Approved by the owner on 2026-11-09 (M23.23-r2, drafted 2026-11-09). NOT RUN. Approval covers this text only: starting services, the browser run, the evidence record, any commit, any push or PR, and any merge each need separate authorisation.
+ > - **What this is:** a revision of `M23.23-dom-only-browser-e2e/procedure-APPROVED.md` (SHA-256 `b99514a97dbd6e50316e393c5e0b828ad36b49d5a66c371c6e4236f2264a7da3`).
+ >   - That procedure, and run 1's record, stay unchanged.
+ >   - Run 1 ended **GATE NOT PASSED** after an unexplained click on `#submit`.
+@@ -8,6 +8,8 @@
+ > - **Approvals needed before any step, each given separately:**
+ >   1. the owner approves this text, which is then frozen and hashed;
+ >   2. the operator authorises the run.
++>
++>   This approved text is frozen as `procedure-APPROVED.md`, and its SHA-256 is recorded in the evidence. It was approved from the reviewed draft `procedure-r2-DRAFT.md` (SHA-256 `a399b00acf587784af655135afd53681864fba6d9595ad822e2d04fbad0f7aa0`); only this status and file-name metadata differs.
+ > - **What running it involves:**
+ >   - starting the local reasoner. It runs **outside the browser**: it verifies its pins, loads the one pinned language model into `llama-server`, and runs the task's inference there;
+ >   - starting the fixture server;
+@@ -390,7 +392,7 @@
+ **Files:**
+ - `README.md`;
+ - `decision.md`;
+-- the approved procedure: this text, frozen under the name the owner chooses at approval, with its SHA-256 in the record;
++- the approved procedure: this text, frozen as `procedure-APPROVED.md`, with its SHA-256 in the record;
+ - `logs/w1-m23-23-r2-e2e-record.json`.
+ 
+ **What an `observed` field may hold:** states, codes, counts, the kinds of file, and the fixed phrases in this procedure's Expect column. Nothing copied from a page, a consent screen, a request or a Console message.
