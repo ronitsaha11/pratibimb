@@ -62,8 +62,15 @@ describe("the packaged recogniser", () => {
 });
 
 describe("the worker's part", () => {
-  const page = { frameId: 0, documentId: "doc" };
-  const start = (documentOf: (t: number) => typeof page | null = () => page) => visualWorker({ ensureOffscreen: async () => 1, documentOf });
+  /** A page that answers WHO, as its content script would: Chrome attests the document it is in. */
+  let there: Sender | null = from["page"]!;
+  const start = () => {
+    const w = visualWorker({ ensureOffscreen: async () => 1 });
+    const tabs = chrome.tabs as unknown as { sendMessage: (...a: unknown[]) => Promise<unknown> }; const send = tabs.sendMessage;
+    tabs.sendMessage = async (...a) => { if ((a[1] as { body?: { step?: string } }).body?.step !== "WHO") return send(...a); if (there === null) throw new Error("no receiver"); w.serve({ kind: "VISUAL_HERE" }, there, () => undefined); return { ok: true }; };
+    return w;
+  };
+  const at = (documentId: string): Sender => ({ ...from["page"]!, documentId }) as Sender;
   const LOOK = { kind: "VISUAL_LOOK_REQUEST" };
   it("takes no frame until a person has clicked the toolbar button, and says why", async () => {
     const c = fakeChrome();
@@ -81,8 +88,23 @@ describe("the worker's part", () => {
       expect(await ask(w, LOOK, from["panel"]!)).toMatchObject({ refused: "NO_ACTIVE_TAB_GRANT" });
       expect(c.minted()).toBe(0);
     }
-    fakeChrome(); let doc = "doc"; const w = start(() => ({ frameId: 0, documentId: doc })); w.toolbar({ id: 7 }); await ask(w, LOOK, from["panel"]!); doc = "another";
+    fakeChrome(); const w = start(); w.toolbar({ id: 7 }); await ask(w, LOOK, from["panel"]!); there = at("another");
     expect(await ask(w, LOOK, from["panel"]!)).toMatchObject({ refused: "DOCUMENT_CHANGED" });
+    there = from["page"]!;
+  });
+  it("asks which document is there each time, so a restarted worker needs a click and nothing else", async () => {
+    fakeChrome(); start().toolbar({ id: 7 });
+    // Chrome stopped the worker. A new one starts, knowing nothing.
+    const again = start();
+    expect(await ask(again, LOOK, from["panel"]!)).toEqual({ looked: false, refused: "NO_ACTIVE_TAB_GRANT" });
+    again.toolbar({ id: 7 });
+    expect(await ask(again, LOOK, from["panel"]!)).toEqual({ looked: true });
+  });
+  it("says that a page without our script is not supported, and believes only the page itself", async () => {
+    fakeChrome(); there = null; const w = start(); w.toolbar({ id: 7 });
+    expect(await ask(w, LOOK, from["panel"]!)).toEqual({ looked: false, refused: "PAGE_NOT_SUPPORTED" });
+    for (const s of [from["panel"]!, from["stranger"]!, { ...from["page"]!, frameId: 3 } as Sender]) { there = s; vi.useFakeTimers(); const asked = ask(w, LOOK, from["panel"]!); await vi.advanceTimersByTimeAsync(2_000); vi.useRealTimers(); expect(await asked).toMatchObject({ refused: "PAGE_NOT_SUPPORTED" }); }
+    there = from["page"]!;
   });
   it("answers only the side panel and the offscreen document", async () => {
     const c = fakeChrome(); const w = start(); w.toolbar({ id: 7 });

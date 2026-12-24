@@ -115,13 +115,7 @@ export default defineBackground(() => {
   // ADR-0016: the Phase 2 visual build's part of this worker. In every other build this is `null` and folds away.
   const seeing =
     typeof __PHASE2_VISUAL__ !== "undefined" && __PHASE2_VISUAL__
-      ? visual?.worker({
-          ensureOffscreen,
-          documentOf: (tabId) => {
-            const found = [...hellos].reverse().find((h) => h.identity.tabId === tabId && h.identity.frameId === 0)?.identity;
-            return typeof found?.documentId === "string" ? { frameId: 0, documentId: found.documentId } : null;
-          },
-        })
+      ? visual?.worker({ ensureOffscreen })
       : undefined;
 
   // A test-only control plane: evidence runs call these through the DevTools protocol. They are not

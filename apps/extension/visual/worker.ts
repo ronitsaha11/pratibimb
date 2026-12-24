@@ -6,22 +6,42 @@
  * an opaque handle, and what it relays has no field for text.
  */
 import { createCaptureAuthority } from "../host-lib/capture-authority";
-import { isFromSidePanel } from "../host-lib/messages";
+import { identityOf, isFromContentScript, isFromSidePanel } from "../host-lib/messages";
 import { isFromOffscreenDocument } from "../host-lib/transport-chrome";
 import type { ToPage, VisualBuild } from "./contract";
 
-export const visualWorker: VisualBuild["worker"] = ({ ensureOffscreen, documentOf }) => {
+const ANSWER_MS = 1_500;
+
+export const visualWorker: VisualBuild["worker"] = ({ ensureOffscreen }) => {
   const capture = createCaptureAuthority({ browser: { getMediaStreamId: (o) => chrome.tabCapture.getMediaStreamId(o) }, grantTtlMs: 5 * 60_000 });
   chrome.tabs.onUpdated.addListener((tabId, change) => {
     if (change.status === "loading") capture.revoke(tabId, "NAVIGATION");
   });
   chrome.tabs.onRemoved.addListener((tabId) => capture.revoke(tabId, "TAB_CLOSED"));
 
+  /**
+   * WHICH DOCUMENT IS IN THIS TAB NOW? Asked every time, and answered by the browser: the page's own script sends one
+   * message, and Chrome attests the document it came from. Nothing is remembered, because Chrome stops an idle
+   * worker after half a minute, and a remembered answer would be gone, or old.
+   */
+  const asked = new Map<number, (page: { frameId: number; documentId: string } | null) => void>();
+  const whoIsIn = (tabId: number): Promise<{ frameId: number; documentId: string } | null> =>
+    new Promise((ok) => {
+      const timer = setTimeout(() => done(null), ANSWER_MS);
+      const done = (page: { frameId: number; documentId: string } | null): void => {
+        clearTimeout(timer);
+        asked.delete(tabId);
+        ok(page);
+      };
+      asked.set(tabId, done);
+      chrome.tabs.sendMessage(tabId, { kind: "VISUAL", body: { step: "WHO" } }, { frameId: 0 }).catch(() => done(null));
+    });
+
   /** One look, because a person pressed for it. A refusal is reported and not retried (ADR-0018 §2.1). */
   async function look(): Promise<unknown> {
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
     if (typeof tab?.id !== "number") return { looked: false, refused: "NO_TAB" };
-    const page = documentOf(tab.id);
+    const page = await whoIsIn(tab.id);
     if (page === null) return { looked: false, refused: "PAGE_NOT_SUPPORTED" };
     await ensureOffscreen();
     const ticket = await capture.ticketFor(tab.id, page.documentId);
@@ -41,6 +61,11 @@ export const visualWorker: VisualBuild["worker"] = ({ ensureOffscreen, documentO
         return true;
       };
       if (m?.kind === "VISUAL_LOOK_REQUEST") return isFromSidePanel(sender) ? answer(look()) : (reply({ looked: false, refused: "SENDER_NOT_ACCEPTED" }), true);
+      if (m?.kind === "VISUAL_HERE") {
+        const { tabId, frameId, documentId } = identityOf(sender);
+        if (isFromContentScript(sender) && tabId !== null && frameId === 0 && documentId !== null) asked.get(tabId)?.({ frameId, documentId });
+        return reply(null), true;
+      }
       if (m?.kind === "VISUAL_TO_PAGE") {
         if (!isFromOffscreenDocument(sender) || typeof m.tabId !== "number" || typeof m.documentId !== "string") return reply({ ok: false, refused: "SENDER_NOT_ACCEPTED" }), true;
         // Addressed to the DOCUMENT: a page that has navigated since is not there to answer.

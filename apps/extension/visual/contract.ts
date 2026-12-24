@@ -12,8 +12,9 @@ import type { RevealPlan, RevealWord } from "@pratibimb/privacy";
 type Reply = (response: unknown) => void;
 type Sender = chrome.runtime.MessageSender;
 
-/** Offscreen document → page, relayed by the worker. */
+/** Offscreen document → page, relayed by the worker. `WHO` is the worker's own: "say where you are". */
 export type ToPage =
+  | { readonly step: "WHO" }
   | { readonly step: "BEFORE"; readonly look: string }
   | { readonly step: "AFTER"; readonly look: string }
   /** "A question is waiting for you." The nonce releases nothing by itself. */
@@ -25,6 +26,7 @@ export type FromPage =
   | { readonly ok: true; readonly step: "AFTER"; readonly plan: RevealPlan }
   | { readonly ok: true; readonly step: "ASK"; readonly held: boolean; readonly piiClass: string | null }
   | { readonly ok: true; readonly step: "END" }
+  | { readonly ok: true; readonly step: "WHO" }
   | { readonly ok: false; readonly refused: string };
 
 /** What a person is told about one look. Words of our own list, counts and codes. */
@@ -35,7 +37,7 @@ export type LookReport =
 
 export interface VisualBuild {
   /** Service worker. `toolbar` records a person's click; `serve` answers only this build's own messages. */
-  worker(host: { readonly ensureOffscreen: () => Promise<unknown>; readonly documentOf: (tabId: number) => { readonly frameId: number; readonly documentId: string } | null }): {
+  worker(host: { readonly ensureOffscreen: () => Promise<unknown> }): {
     toolbar(tab: { readonly id?: number | undefined }): void;
     serve(message: unknown, sender: Sender, reply: Reply): boolean;
   };

@@ -43,6 +43,7 @@ export const visualPage: VisualBuild["page"] = () => {
   }
 
   async function answer(m: ToPage): Promise<FromPage> {
+    if (m.step === "WHO") return void chrome.runtime.sendMessage({ kind: "VISUAL_HERE" }), { ok: true, step: "WHO" };
     if (m.step === "BEFORE") return begin(m.look);
     if (now === null || now.look !== m.look) return refuse("NO_SUCH_LOOK");
     if (m.step === "END") return end(), { ok: true, step: "END" };
