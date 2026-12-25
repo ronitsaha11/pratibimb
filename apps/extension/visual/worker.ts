@@ -8,7 +8,7 @@
 import { createCaptureAuthority } from "../host-lib/capture-authority";
 import { identityOf, isFromContentScript, isFromSidePanel } from "../host-lib/messages";
 import { isFromOffscreenDocument } from "../host-lib/transport-chrome";
-import { isApproval, type ToPage, type VisualBuild } from "./contract";
+import { isApproval, isFillAsk, type ToPage, type VisualBuild } from "./contract";
 
 const ANSWER_MS = 1_500;
 
@@ -50,11 +50,11 @@ export const visualWorker: VisualBuild["worker"] = ({ ensureOffscreen }) => {
     if (ticket.route !== "GESTURE_STREAM") return { looked: false, refused: "NOT_THE_GESTURE_ROUTE" };
     return chrome.runtime.sendMessage({ target: "offscreen", kind: "VISUAL_LOOK", tabId: tab.id, ...page, handle: ticket.handle, ...(approve === undefined ? {} : { approve: { look: approve.look, id: approve.id, ...(approve.click === undefined ? {} : { click: approve.click }) } }), ...(read === true ? { read } : {}) });
   }
-  /** What the page keeps of a card, or forget it. No picture, so no permission is asked. */
-  async function card(forget: boolean): Promise<unknown> {
+  /** What the page keeps of a card, or forget it, or fill one field from it. No picture, so no permission is asked. */
+  async function toThePage(body: ToPage): Promise<unknown> {
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
     const page = typeof tab?.id === "number" ? await whoIsIn(tab.id) : null;
-    return page === null ? { ok: false, refused: "PAGE_NOT_SUPPORTED" } : chrome.tabs.sendMessage(tab!.id!, { kind: "VISUAL", body: { step: "CARD", forget } }, { documentId: page.documentId });
+    return page === null ? { ok: false, refused: "PAGE_NOT_SUPPORTED" } : chrome.tabs.sendMessage(tab!.id!, { kind: "VISUAL", body }, { documentId: page.documentId });
   }
 
   return {
@@ -62,13 +62,14 @@ export const visualWorker: VisualBuild["worker"] = ({ ensureOffscreen }) => {
       if (typeof tab.id === "number") capture.grant(tab.id);
     },
     serve(message, sender, reply) {
-      const m = message as { kind?: unknown; tabId?: number; frameId?: number; documentId?: string; body?: ToPage; approve?: unknown; read?: unknown; forget?: unknown };
+      const m = message as { kind?: unknown; tabId?: number; frameId?: number; documentId?: string; body?: ToPage; approve?: unknown; read?: unknown; forget?: unknown; ask?: unknown };
       const answer = (work: Promise<unknown>): true => {
         work.then(reply, () => reply({ ok: false, looked: false, refused: "FAILED" }));
         return true;
       };
       if (m?.kind === "VISUAL_LOOK_REQUEST") return isFromSidePanel(sender) ? answer(look(m.approve, m.read)) : (reply({ looked: false, refused: "SENDER_NOT_ACCEPTED" }), true);
-      if (m?.kind === "VISUAL_CARD_REQUEST") return isFromSidePanel(sender) ? answer(card(m.forget === true)) : (reply({ ok: false, refused: "SENDER_NOT_ACCEPTED" }), true);
+      if (m?.kind === "VISUAL_CARD_REQUEST") return isFromSidePanel(sender) ? answer(toThePage({ step: "CARD", forget: m.forget === true })) : (reply({ ok: false, refused: "SENDER_NOT_ACCEPTED" }), true);
+      if (m?.kind === "VISUAL_FILL_REQUEST") return !isFromSidePanel(sender) ? (reply({ ok: false, refused: "SENDER_NOT_ACCEPTED" }), true) : !isFillAsk(m.ask) ? (reply({ ok: false, refused: "BAD_REQUEST" }), true) : answer(toThePage({ step: "FILL", ask: m.ask }));
       if (m?.kind === "VISUAL_HERE") {
         const { tabId, frameId, documentId } = identityOf(sender);
         if (isFromContentScript(sender) && tabId !== null && frameId === 0 && documentId !== null) asked.get(tabId)?.({ frameId, documentId });

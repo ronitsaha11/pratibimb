@@ -10,7 +10,8 @@
  */
 import { VISUAL_BUILD_NAME } from "../host-lib/build-kind";
 import type { CardClass } from "./card";
-import type { AfterClick, Approval, Buttons, CardReport, ClickReport, Expectation, LookReport, VisualBuild } from "./contract";
+import type { FieldOffer, NoField, Offers } from "./fill";
+import type { AfterClick, Approval, Buttons, CardReport, ClickReport, Expectation, FillAsk, FromPage, LookReport, VisualBuild } from "./contract";
 
 const ABOUT = "Phase 2 development build. When you press the button, it takes one picture of this page, covers everything it cannot prove is safe, and checks the result.";
 const PRIVACY = "Nothing is sent anywhere. The picture stays on this computer and is replaced by the next one.";
@@ -35,12 +36,13 @@ const NOT_THE_SAME: Readonly<Record<string, string>> = {
   PAGE_CHANGED: "The page has changed since you saw it.",
   ANOTHER_ELEMENT: "Something else is in its place.",
   LOOKS_DIFFERENT: "It does not look the same any more.",
+  VALUES_NOT_COMPARED: "First compare the filled fields with the card, below.",
 };
 
 const CALLED: Readonly<Record<CardClass, string>> = { NAME: "name", DOB: "date of birth", PHONE: "mobile number", AADHAAR: "Aadhaar number", PAN: "PAN" };
 const called = (classes: readonly CardClass[]): string => classes.map((c) => CALLED[c]).join(", ");
 function cardSaid({ kept, unsure, paymentCards, pictures }: CardReport): string {
-  if (typeof pictures === "string") return `The pictures on this page could not be read. ${BLOCKED[pictures] ?? ""} Nothing was kept.`;
+  if (typeof pictures === "string") return `The pictures on this page could not be read (${pictures}). ${BLOCKED[pictures] ?? "Try again."} Nothing was kept.`;
   if (pictures === 0) return "There is no picture on this page to read.";
   return [
     kept.length === 0 ? "Nothing was kept." : `Kept privately in this page: ${called(kept.map((k) => k.piiClass))}. The values are not shown here and are not sent. They are forgotten when you leave this tab.`,
@@ -48,6 +50,22 @@ function cardSaid({ kept, unsure, paymentCards, pictures }: CardReport): string 
     paymentCards === 0 ? "" : "A payment card number was seen. It is never kept.",
   ].filter((s) => s !== "").join(" ");
 }
+
+const NO_FIELD: Readonly<Record<NoField, string>> = {
+  NO_FIELD: "no field for it was found",
+  SEVERAL_FIELDS: "there are several fields for it, so please type it yourself",
+  ALREADY_FILLED: "its field is not empty",
+  NOT_VISIBLE: "its field cannot be seen. Scroll to it, then press “Look for fields again”",
+  LOCKED: "its field cannot be changed",
+  LEAVES_THE_SITE: "its form sends to another website",
+};
+const NOT_FILLED: Readonly<Record<string, string>> = {
+  NO_CARD: "The card was forgotten. Read it again.",
+  NOT_OFFERED: "That list is old. Here is a new one.",
+  FIELD_CHANGED: "The field has changed since it was offered.",
+  TOO_LONG_FOR_THE_FIELD: "The value does not fit into the field.",
+  FIELD_DID_NOT_TAKE_IT: "The page did not accept the value.",
+};
 
 const clickSaid = (c: ClickReport): string => {
   if (c.sent === false) return `Refused: ${c.label}. ${NOT_THE_SAME[c.refused] ?? "The last check before the click failed."} Nothing was clicked.`;
@@ -95,16 +113,17 @@ export const visualPanel: VisualBuild["panel"] = () => {
   const forget = make("button", "visual-forget", "Forget the card");
   forget.type = "button";
   forget.hidden = true;
+  const fill = make("div", "visual-fill");
   const choice = make("p", "visual-choice");
   choice.setAttribute("role", "status");
   const list = make("ol", "visual-buttons");
   const act = make("div", "visual-act");
-  box.append(make("legend", "visual-title", "Picture of this page"), button, " ", card, status, kept, forget, choice, act, canvas, list);
+  box.append(make("legend", "visual-title", "Picture of this page"), button, " ", card, status, kept, forget, fill, choice, act, canvas, list);
   document.getElementById("consent")?.before(box);
 
   const busy = (on: boolean): void => {
     button.disabled = card.disabled = forget.disabled = on;
-    for (const b of Array.from(box.querySelectorAll<HTMLButtonElement | HTMLSelectElement>("li button, #visual-act button, #visual-act select"))) b.disabled = on;
+    for (const b of Array.from(box.querySelectorAll<HTMLButtonElement | HTMLSelectElement>("li button, #visual-act button, #visual-act select, #visual-fill button"))) b.disabled = on;
   };
   /** After "still the same": what should it do, and then one press for one click. */
   const offerClick = (look: string, id: string, label: string, drawn: boolean): void => {
@@ -138,31 +157,91 @@ export const visualPanel: VisualBuild["panel"] = () => {
       })
     );
   };
+  /**
+   * ONE QUESTION AT A TIME. An answer that was asked for before a card was read must not be shown after it: the panel would say
+   * "forgotten" of a card that is kept. So each waits for the one before, and none is ever out of date.
+   */
+  let queue: Promise<unknown> = Promise.resolve();
+  const inTurn = (work: () => Promise<void>): void => {
+    queue = queue.then(work, work);
+  };
+
+  /** One line for each field: fill it, then say whether it matches. The page tells only which kinds of value fit. */
+  const askFill = async (ask: FillAsk): Promise<void> => {
+    busy(true);
+    const got = (await chrome.runtime.sendMessage({ kind: "VISUAL_FILL_REQUEST", ask }).catch(() => undefined)) as FromPage | undefined;
+    busy(false);
+    if (got?.ok !== true || got.step !== "FILL") return void fill.replaceChildren(make("p", "visual-fill-said", "The page did not answer. Nothing was filled."));
+    const { outcome, offers } = got;
+    showFields(offers, outcome === null ? "" : outcome.ok ? `Filled: ${CALLED[outcome.filled.piiClass]}. Nothing was submitted.` : `Not filled. ${NOT_FILLED[outcome.refused] ?? (outcome.refused in NO_FIELD ? `For now, ${NO_FIELD[outcome.refused as NoField]}.` : `It was refused (${outcome.refused}).`)}`);
+  };
+  const showFields = (offers: Offers, said: string): void => {
+    const press = (text: string, ask: FillAsk, name: string): HTMLButtonElement => {
+      const b = Object.assign(document.createElement("button"), { type: "button", textContent: text });
+      b.dataset["fill"] = name;
+      b.addEventListener("click", () => {
+        busy(true);
+        inTurn(() => askFill(ask));
+      });
+      return b;
+    };
+    const line = (...parts: (string | Node)[]): HTMLElement => {
+      const p = document.createElement("p");
+      p.append(...parts);
+      return p;
+    };
+    const compare = ({ id, piiClass }: FieldOffer): HTMLElement => line(`Compare the ${CALLED[piiClass]} in the form with the card. Is every character right? `, press("Yes, it matches", { op: "COMPARED", id, matches: true }, `yes-${piiClass}`), " ", press("No, clear it", { op: "COMPARED", id, matches: false }, `no-${piiClass}`));
+    const none = Object.entries(offers.not) as [CardClass, NoField][];
+    fill.replaceChildren(
+      make("p", "visual-fill-said", said),
+      ...offers.unchecked.map(compare),
+      ...offers.fields.map(({ id, piiClass }) => line(press(`Fill the ${CALLED[piiClass]}`, { op: "FILL", offer: offers.offer, id }, `fill-${piiClass}`))),
+      ...(none.length === 0 ? [] : [line(`Not offered: ${none.map(([c, why]) => `${CALLED[c]} (${NO_FIELD[why]})`).join("; ")}.`)]),
+      ...(forget.hidden ? [] : [line(press("Look for fields again", { op: "OFFER" }, "again"))])
+    );
+  };
+
   /** What the page still keeps, in the tab that is in front now. */
   const stillKept = async (ask: boolean): Promise<void> => {
     const got = (await chrome.runtime.sendMessage({ kind: "VISUAL_CARD_REQUEST", forget: ask }).catch(() => undefined)) as { ok?: boolean; kept?: CardReport["kept"] } | undefined;
     if (got?.ok === true && (got.kept?.length ?? 0) > 0) return;
-    if (!forget.hidden) kept.textContent = "The card was forgotten.";
-    forget.hidden = true;
+    if (!forget.hidden) {
+      kept.textContent = "The card was forgotten.";
+      forget.hidden = true;
+    }
   };
-  forget.addEventListener("click", () => void stillKept(true));
-  chrome.tabs?.onActivated?.addListener(() => void stillKept(false));
-  chrome.tabs?.onUpdated?.addListener((_id, change) => void (change.status === "complete" && !forget.hidden && stillKept(false)));
+  /** The lines as the page in front has them now. What was filled still waits to be compared, also after the card is gone. */
+  const refreshFields = async (): Promise<void> => {
+    const got = (await chrome.runtime.sendMessage({ kind: "VISUAL_FILL_REQUEST", ask: { op: "OFFER" } }).catch(() => undefined)) as FromPage | undefined;
+    if (got?.ok === true && got.step === "FILL") showFields(got.offers, "");
+    else fill.replaceChildren();
+  };
+  forget.addEventListener("click", () => {
+    busy(true);
+    inTurn(() => stillKept(true).then(refreshFields).finally(() => busy(false)));
+  });
+  chrome.tabs?.onActivated?.addListener(() => inTurn(() => stillKept(false).then(refreshFields)));
+  chrome.tabs?.onUpdated?.addListener((_id, change) => {
+    if (change.status === "complete") inTurn(() => stillKept(false).then(refreshFields));
+  });
 
   const run = (approve: Approval | null, label: string | null, read = false): void => {
     busy(true);
     choice.textContent = "";
     canvas.hidden = true;
     status.textContent = "Looking…";
-    void (async () => {
+    inTurn(() => (async () => {
       const report = ((await chrome.runtime.sendMessage({ kind: "VISUAL_LOOK_REQUEST", ...(approve === null ? {} : { approve }), ...(read ? { read } : {}) })) ?? { looked: false, refused: "NO_ANSWER" }) as LookReport;
       // The old picture is gone, and its buttons with it.
       list.replaceChildren();
       act.replaceChildren();
       if (!report.looked || report.verdict === "BLOCKED") choice.textContent = (report.looked ? afterSaid(report.after) : "") + (label === null ? "" : `Refused: ${label}. It could not be checked. Nothing was clicked.`);
+      if (report.looked && report.verdict !== "READ") await refreshFields().then(() => busy(true));
       if (report.looked && report.verdict === "READ") {
         kept.textContent = cardSaid(report.card);
         forget.hidden = report.card.kept.length === 0;
+        await refreshFields();
+        busy(true);
         return void (status.textContent = "One picture was read and thrown away. Nothing has been sent.");
       }
       if (report.looked && report.verdict === "ACTED") {
@@ -183,7 +262,7 @@ export const visualPanel: VisualBuild["panel"] = () => {
       status.textContent = `Checked. Only ${report.words.length === 1 ? "this label is" : `these ${report.words.length} labels are`} readable: ${report.words.join(", ")}. Nothing has been sent.`;
     })()
       .catch(() => void (status.textContent = "Something went wrong. Nothing was sent."))
-      .finally(() => busy(false));
+      .finally(() => busy(false)));
   };
   button.addEventListener("click", () => run(null, null));
   card.addEventListener("click", () => run(null, null, true));

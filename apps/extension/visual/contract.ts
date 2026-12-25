@@ -10,6 +10,7 @@
 import type { PageReply, PageRequest } from "@pratibimb/extension-transport";
 import type { Rect, RevealPlan, RevealWord } from "@pratibimb/privacy";
 import type { CardClass } from "./card";
+import type { FillOutcome, Offers } from "./fill";
 import type { StillThereRefusal, VisualTarget } from "./targets";
 
 type Reply = (response: unknown) => void;
@@ -30,7 +31,21 @@ export type ToPage =
   | { readonly step: "STORE"; readonly look: string; readonly nonce: string }
   /** What is kept of a card? And: forget it. Asked for the person, not for a look. */
   | { readonly step: "CARD"; readonly forget: boolean }
+  /** Which fields could take a value of the card; fill one; and what the person saw when they compared it. */
+  | { readonly step: "FILL"; readonly ask: FillAsk }
   | { readonly step: "END"; readonly look: string };
+export type FillAsk =
+  | { readonly op: "OFFER" }
+  | { readonly op: "FILL"; readonly offer: string; readonly id: string }
+  | { readonly op: "COMPARED"; readonly id: string; readonly matches: boolean };
+const only = (o: object, keys: string): boolean => Object.keys(o).sort().join() === keys;
+export const isFillAsk = (a: unknown): a is FillAsk => {
+  if (typeof a !== "object" || a === null) return false;
+  const { op, offer, id, matches } = a as { op?: unknown; offer?: unknown; id?: unknown; matches?: unknown };
+  if (op === "OFFER") return only(a, "op");
+  if (op === "FILL") return only(a, "id,offer,op") && /^[0-9a-f-]{36}$/.test(String(offer)) && /^f[1-9]$/.test(String(id));
+  return op === "COMPARED" && only(a, "id,matches,op") && /^w[1-9]\d{0,2}$/.test(String(id)) && typeof matches === "boolean";
+};
 
 /** Why a word that names an action is not offered as a button. */
 export type NotAButton = "NOT_A_CONTROL" | "DISABLED" | "COVERED" | "HELD_BY_VAULT" | "SAYS_MORE" | "LEAVES_THE_SITE";
@@ -65,6 +80,7 @@ export type FromPage =
   | { readonly ok: true; readonly step: "ASK"; readonly held: boolean; readonly piiClass: string | null }
   | { readonly ok: true; readonly step: "AIM"; readonly buttons: readonly string[]; readonly not: Readonly<Partial<Record<NotAButton, number>>>; readonly same: true | StillThereRefusal | null }
   | { readonly ok: true; readonly step: "STORE" | "CARD"; readonly kept: readonly Kept[] }
+  | { readonly ok: true; readonly step: "FILL"; readonly outcome: FillOutcome | null; readonly offers: Offers }
   | { readonly ok: true; readonly step: "HAND"; readonly origin: string; readonly reply: PageReply | null }
   | { readonly ok: true; readonly step: "END" }
   | { readonly ok: true; readonly step: "WHO" }

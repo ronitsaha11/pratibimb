@@ -20,6 +20,8 @@ import { observedFieldsFromDom } from "../host-lib/page-privacy-boundary";
 import { domPageSurface, roleOf, textWithoutValues } from "../host-lib/page-surface-dom";
 import { readFrame } from "../host-lib/reveal-reading";
 import { isCardEntry, type CardClass } from "./card";
+import { createFilling } from "./fill";
+import { isFillAsk } from "./contract";
 import type { FromPage, Kept, NotAButton, ToPage, VisualBuild } from "./contract";
 import { contains, MAX_SURFACES, overlap, type StillThereRefusal, type VisualTarget } from "./targets";
 
@@ -59,7 +61,9 @@ export const visualPage: VisualBuild["page"] = () => {
     offered = null;
   };
   let card: { readonly vault: Vault; readonly kept: readonly Kept[] } | null = null;
+  const filling = createFilling();
   const forgetCard = (): void => {
+    filling.forget();
     card?.vault.destroy();
     card = null;
   };
@@ -146,6 +150,8 @@ export const visualPage: VisualBuild["page"] = () => {
       if (then === null || element === undefined) same = "NOT_CHECKED";
       else if (!quiet || then.changed + then.changes.takeRecords().length > 0) same = "PAGE_CHANGED";
       else same = elements.get(m.was.now) === element && element.isConnected ? true : "ANOTHER_ELEMENT";
+      // A click may send the form. No value of a card goes with it that the person has not compared.
+      if (same === true && m.was.click && filling.waiting()) same = "VALUES_NOT_COMPARED";
     }
     forget();
     const mine = { look: m.look, elements, changed: 0, changes: watch((n) => { mine.changed += n; }), hand: null as PageAgent | null };
@@ -187,6 +193,13 @@ export const visualPage: VisualBuild["page"] = () => {
     if (m.step === "CARD") {
       if (m.forget) forgetCard();
       return { ok: true, step: "CARD", kept: card?.kept ?? [] };
+    }
+    if (m.step === "FILL") {
+      if (!isFillAsk(m.ask)) return refuse("BAD_REQUEST");
+      if (document.visibilityState !== "visible") return refuse("PAGE_HIDDEN");
+      const outcome = m.ask.op === "FILL" ? filling.fill(card, m.ask.offer, m.ask.id) : null;
+      if (m.ask.op === "COMPARED") filling.checked(m.ask.id, m.ask.matches);
+      return { ok: true, step: "FILL", outcome, offers: filling.offers(card) };
     }
     if (now === null || now.look !== m.look) return refuse("NO_SUCH_LOOK");
     if (m.step === "END") {

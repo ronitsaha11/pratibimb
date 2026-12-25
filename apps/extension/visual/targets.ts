@@ -17,7 +17,7 @@ export interface VisualTarget {
   readonly source: TargetSource;
   readonly rect: Rect;
 }
-export type StillThereRefusal = "GONE" | "MOVED" | "PAGE_CHANGED" | "ANOTHER_ELEMENT" | "LOOKS_DIFFERENT" | "NOT_CHECKED";
+export type StillThereRefusal = "GONE" | "MOVED" | "PAGE_CHANGED" | "ANOTHER_ELEMENT" | "LOOKS_DIFFERENT" | "NOT_CHECKED" | "VALUES_NOT_COMPARED";
 
 export const MAX_TARGETS = 50;
 /** A page with more drawings than this, or a drawing with more lines, is not searched further. */
