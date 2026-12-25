@@ -1,0 +1,47 @@
+{
+ "what": "a person used the visual build, on a made-up page",
+ "at": "2026-12-24T03:18:22.643Z",
+ "summary": {
+  "presses": 3,
+  "everyPressAPersons": true,
+  "firstPictureWorked": true,
+  "secondPictureWithoutANewClick": true,
+  "askedAgainAfterReload": null,
+  "workedAfterANewClick": null
+ },
+ "log": [
+  {
+   "what": "page opened"
+  },
+  {
+   "what": "panel opened"
+  },
+  {
+   "what": "button pressed",
+   "press": "a person's",
+   "said": "Checked. Only these 8 labels are readable: Address, Full name, Mobile number, PAN, Date of birth, State, Submit, Cancel. Nothing has been sent."
+  },
+  {
+   "what": "button pressed",
+   "press": "a person's",
+   "said": "Checked. Only these 8 labels are readable: Address, Full name, Mobile number, PAN, Date of birth, State, Submit, Cancel. Nothing has been sent."
+  },
+  {
+   "what": "button pressed",
+   "press": "a person's",
+   "said": "Checked. Only these 8 labels are readable: Address, Full name, Mobile number, PAN, Date of birth, State, Submit, Cancel. Nothing has been sent."
+  },
+  {
+   "what": "page reloaded"
+  },
+  {
+   "what": "page reloaded"
+  },
+  {
+   "what": "page reloaded"
+  },
+  {
+   "what": "page reloaded"
+  }
+ ]
+}

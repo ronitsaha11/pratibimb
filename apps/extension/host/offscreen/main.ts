@@ -9,6 +9,7 @@ import { observePage, type TransportBinding, type VisualRegionReading } from "@p
 import { serveStructuralProbe } from "#structural-probe";
 import { serveTr01Probe, tr01Seam } from "#tr01-probe";
 import { serveEgressEvidence } from "#egress-evidence-probe";
+import { visual } from "#visual";
 import { checkTurnBudget, prepareDeclarationForm, type GrantDecision, type GrantRequest } from "@pratibimb/orchestrator";
 
 import { bootstrapOrtRealm, createPinnedInferenceSession, resolvePackagedAsset } from "../../entrypoints/ortRuntime";
@@ -363,6 +364,7 @@ async function runTask(request: ExtensionRunRequest, startedInThePanel = false):
 
 installTransportControlPlane();
 
+const seeing = typeof __PHASE2_VISUAL__ !== "undefined" && __PHASE2_VISUAL__ ? visual?.realm() : undefined;
 chrome.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
   const msg = raw as ToOffscreen | { target: "offscreen"; kind: "E6_ARM"; tabId: number; frameId: number; documentId: string; ref: string; selector: string; ttlMs: number } | { target: "offscreen"; kind: "E6_RELEASE"; nonce: string; target2: string }
     | { target: "offscreen"; kind: "TRANSPORT_OBSERVE"; tabId: number; frameId: number }
@@ -383,6 +385,7 @@ chrome.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
     | { target: "offscreen"; kind: "PERCEIVE_ONCE"; tabId: number; frameId: number }
 ;
   if (msg?.target !== "offscreen") return false;
+  if (typeof __PHASE2_VISUAL__ !== "undefined" && __PHASE2_VISUAL__ && seeing?.serve(raw, sender, sendResponse)) return true;
   if (!isFromThisExtension(sender)) {
     sendResponse({ refused: "SENDER_NOT_ACCEPTED" });
     return false;

@@ -1,0 +1,235 @@
+{
+ "check": "Phase 2 visual build: one look",
+ "at": "2026-12-25T03:44:38.549Z",
+ "results": {
+  "withoutAClick": {
+   "how": "no click",
+   "animations": 0,
+   "report": {
+    "looked": false,
+    "refused": "NO_ACTIVE_TAB_GRANT"
+   },
+   "took": 45,
+   "pixels": null,
+   "magentaOnThePage": 4361
+  },
+  "form": {
+   "how": "dispatched (Extensions.triggerAction: Action can only be triggered on a )",
+   "animations": 0,
+   "report": {
+    "looked": true,
+    "verdict": "VERIFIED",
+    "words": [
+     "Address",
+     "Mobile number",
+     "Full name",
+     "PAN",
+     "Date of birth",
+     "Submit",
+     "Next"
+    ],
+    "buttons": {
+     "look": "65adef92-cfb2-4d9b-9ef0-1e8f2bd1e0a1",
+     "viewport": {
+      "w": 1264,
+      "h": 765
+     },
+     "targets": [
+      {
+       "id": "v1",
+       "label": "Submit",
+       "source": "label",
+       "rect": {
+        "x": 46,
+        "y": 330,
+        "w": 49,
+        "h": 16
+       }
+      },
+      {
+       "id": "v2",
+       "label": "Next",
+       "source": "label",
+       "rect": {
+        "x": 146,
+        "y": 330,
+        "w": 32,
+        "h": 16
+       }
+      }
+     ],
+     "not": {},
+     "drawings": 2,
+     "approved": null,
+     "clicked": null
+    },
+    "after": null,
+    "attempts": 1,
+    "shownShare": 0.0087,
+    "bytes": 5090,
+    "ms": {
+     "reader": 753,
+     "before": 27,
+     "capture": 288,
+     "after": 5,
+     "drawings": 1068,
+     "verify": 403,
+     "aim": 1
+    }
+   },
+   "took": 2556,
+   "pixels": {
+    "width": 1262,
+    "height": 764,
+    "magenta": 0,
+    "litShare": 0.0083
+   },
+   "magentaOnThePage": 4361
+  },
+  "again": {
+   "how": "dispatched (Extensions.triggerAction: Action can only be triggered on a )",
+   "animations": 0,
+   "report": {
+    "looked": true,
+    "verdict": "VERIFIED",
+    "words": [
+     "Address",
+     "Mobile number",
+     "Full name",
+     "PAN",
+     "Date of birth",
+     "Submit",
+     "Next"
+    ],
+    "buttons": {
+     "look": "85cdade7-7918-4ca6-901f-2f67c2798954",
+     "viewport": {
+      "w": 1264,
+      "h": 765
+     },
+     "targets": [
+      {
+       "id": "v1",
+       "label": "Submit",
+       "source": "label",
+       "rect": {
+        "x": 46,
+        "y": 330,
+        "w": 49,
+        "h": 16
+       }
+      },
+      {
+       "id": "v2",
+       "label": "Next",
+       "source": "label",
+       "rect": {
+        "x": 146,
+        "y": 330,
+        "w": 32,
+        "h": 16
+       }
+      }
+     ],
+     "not": {},
+     "drawings": 2,
+     "approved": null,
+     "clicked": null
+    },
+    "after": null,
+    "attempts": 1,
+    "shownShare": 0.0087,
+    "bytes": 5090,
+    "ms": {
+     "reader": 0,
+     "before": 5,
+     "capture": 94,
+     "after": 3,
+     "drawings": 450,
+     "verify": 295,
+     "aim": 1
+    }
+   },
+   "took": 852,
+   "pixels": {
+    "width": 1262,
+    "height": 764,
+    "magenta": 0,
+    "litShare": 0.0083
+   },
+   "magentaOnThePage": 4361
+  },
+  "unmeasurable": {
+   "how": "dispatched (Extensions.triggerAction: Action can only be triggered on a )",
+   "animations": 0,
+   "report": {
+    "looked": true,
+    "verdict": "BLOCKED",
+    "reason": "UNMEASURABLE",
+    "after": null,
+    "attempts": 0,
+    "ms": {
+     "reader": 0,
+     "before": 6,
+     "capture": 88,
+     "after": 3
+    }
+   },
+   "took": 102,
+   "pixels": null,
+   "magentaOnThePage": null
+  },
+  "moving": {
+   "how": "dispatched (Extensions.triggerAction: Action can only be triggered on a )",
+   "animations": 1,
+   "report": {
+    "looked": true,
+    "verdict": "BLOCKED",
+    "reason": "UNMEASURABLE",
+    "after": null,
+    "attempts": 0,
+    "ms": {
+     "reader": 0,
+     "before": 12,
+     "capture": 39,
+     "after": 4
+    }
+   },
+   "took": 62,
+   "pixels": null,
+   "magentaOnThePage": null
+  },
+  "afterTheWorkerStopped": {
+   "how": "dispatched (Extensions.triggerAction: Action can only be triggered on a )",
+   "animations": 0,
+   "report": {
+    "looked": false,
+    "refused": "NO_ACTIVE_TAB_GRANT"
+   },
+   "took": 3,
+   "pixels": null,
+   "magentaOnThePage": 4361
+  }
+ },
+ "chrome": "Chrome/159.0.8154.113",
+ "workerSaw": {
+  "characters": 13484,
+  "privateText": []
+ },
+ "requestsToThePagesServer": [
+  "/form",
+  "/favicon.ico",
+  "/unmeasurable",
+  "/moving"
+ ],
+ "marks": {
+  "refusesWithoutAClick": true,
+  "showsTheLabels": true,
+  "noPrivatePixel": true,
+  "blocksWhatItCannotMeasure": true,
+  "blocksWhatMoves": true,
+  "asksForAClickAfterTheWorkerStopped": true,
+  "workerSawNoText": true
+ },
+ "verdict": "PASS"
+}

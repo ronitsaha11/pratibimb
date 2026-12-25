@@ -68,6 +68,18 @@ pixels, never over a revealed label, and the verifier knows it as it knows its o
 
 Any mismatch, overlay suspicion or unknown refuses. Nothing is retargeted.
 
+**Amendment, 2026-12-25 (P2-MS07c), with the code that does it.**
+
+- **Step 3 for a drawn button is a comparison of pixels, and the click follows at once.** No script can see a canvas being
+  redrawn. With the full check in between, a button redrawn as another word was clicked: about 1.3 s had passed. So
+  the approved word's own pixels are kept in the offscreen document, compared as soon as the new frame arrives, and that
+  frame is dropped and shown to nobody. It is still one frame for one press.
+- **Step 6 for a drawn button is the next picture.** A canvas has no state a page could report, so the only result a person can
+  declare is that the button goes away. The click ends as "look again", never as confirmed. The next press of **Look again**
+  answers it, and answers *unknown* when the page, the view or the reading of the drawing is not comparable.
+- **A page's own button may be chosen the same way,** when its whole visible text is the listed word. A link to another site
+  is not offered.
+
 **Text that says *Submit* is not evidence of a control.** Steps 2 and 6 are what make acting on it
 acceptable.
 

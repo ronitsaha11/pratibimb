@@ -150,6 +150,8 @@ describe("a product build", () => {
   it("resolves every probe alias to its empty stub", async () => {
     expect((await loadConfig()).alias).toEqual({
       "#e6-probe": "e6/absent.ts",
+      // ADR-0016: the Phase 2 visual build. A product has the empty stub, as with every probe.
+      "#visual": "visual/absent.ts",
       "#structural-probe": "probe/structural-absent.ts",
       "#tr01-probe": "probe/tr01-absent.ts",
       "#tr01-instrument": "probe/tr01-instrument-absent.ts",

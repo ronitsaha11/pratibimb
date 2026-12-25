@@ -1,0 +1,1055 @@
+{
+ "check": "Phase 2 visual build: reading a card",
+ "set": "dev",
+ "at": "2026-12-25T19:00:43.818Z",
+ "cards": [
+  {
+   "i": 0,
+   "layout": "rows",
+   "font": "Arial",
+   "size": 15,
+   "scale": 1.2,
+   "tilt": 0,
+   "noise": 10,
+   "quality": 0.6,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 507,
+    "before": 3,
+    "capture": 296,
+    "after": 2,
+    "drawings": 1594,
+    "store": 3
+   }
+  },
+  {
+   "i": 1,
+   "layout": "stacked",
+   "font": "Arial",
+   "size": 17,
+   "scale": 1.2,
+   "tilt": 0,
+   "noise": 10,
+   "quality": 0.95,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 82,
+    "after": 2,
+    "drawings": 928,
+    "store": 1
+   }
+  },
+  {
+   "i": 2,
+   "layout": "identity",
+   "font": "Arial",
+   "size": 17,
+   "scale": 1,
+   "tilt": 0,
+   "noise": 10,
+   "quality": 0.6,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "AADHAAR",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 85,
+    "after": 2,
+    "drawings": 869,
+    "store": 2
+   }
+  },
+  {
+   "i": 3,
+   "layout": "rows",
+   "font": "Times New Roman",
+   "size": 15,
+   "scale": 0.9,
+   "tilt": -0.9,
+   "noise": 0,
+   "quality": 0.95,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "NOT_KEPT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [
+    "PHONE"
+   ],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 87,
+    "after": 2,
+    "drawings": 1195,
+    "store": 2
+   }
+  },
+  {
+   "i": 4,
+   "layout": "stacked",
+   "font": "Times New Roman",
+   "size": 20,
+   "scale": 0.9,
+   "tilt": 0,
+   "noise": 0,
+   "quality": 0.95,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 79,
+    "after": 2,
+    "drawings": 1058,
+    "store": 3
+   }
+  },
+  {
+   "i": 5,
+   "layout": "identity",
+   "font": "Times New Roman",
+   "size": 20,
+   "scale": 1.2,
+   "tilt": 0,
+   "noise": 0,
+   "quality": 0.95,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "AADHAAR",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 82,
+    "after": 1,
+    "drawings": 1017,
+    "store": 2
+   }
+  },
+  {
+   "i": 6,
+   "layout": "rows",
+   "font": "Verdana",
+   "size": 17,
+   "scale": 1,
+   "tilt": 0,
+   "noise": 0,
+   "quality": 0.8,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 84,
+    "after": 4,
+    "drawings": 1279,
+    "store": 2
+   }
+  },
+  {
+   "i": 7,
+   "layout": "stacked",
+   "font": "Verdana",
+   "size": 20,
+   "scale": 0.9,
+   "tilt": 0.9,
+   "noise": 0,
+   "quality": 0.6,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 88,
+    "after": 2,
+    "drawings": 1059,
+    "store": 2
+   }
+  },
+  {
+   "i": 8,
+   "layout": "identity",
+   "font": "Verdana",
+   "size": 17,
+   "scale": 1,
+   "tilt": 0,
+   "noise": 10,
+   "quality": 0.95,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "AADHAAR",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 88,
+    "after": 1,
+    "drawings": 1155,
+    "store": 1
+   }
+  },
+  {
+   "i": 9,
+   "layout": "rows",
+   "font": "Courier New",
+   "size": 17,
+   "scale": 1,
+   "tilt": 0,
+   "noise": 0,
+   "quality": 0.6,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 84,
+    "after": 1,
+    "drawings": 1565,
+    "store": 2
+   }
+  },
+  {
+   "i": 10,
+   "layout": "stacked",
+   "font": "Courier New",
+   "size": 20,
+   "scale": 1.2,
+   "tilt": 0,
+   "noise": 0,
+   "quality": 0.6,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 1,
+   "paymentShown": true,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 92,
+    "after": 3,
+    "drawings": 1340,
+    "store": 2
+   }
+  },
+  {
+   "i": 11,
+   "layout": "identity",
+   "font": "Courier New",
+   "size": 15,
+   "scale": 1,
+   "tilt": 0.9,
+   "noise": 0,
+   "quality": 0.6,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "AADHAAR",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 1,
+   "paymentShown": true,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 93,
+    "after": 1,
+    "drawings": 1126,
+    "store": 2
+   }
+  },
+  {
+   "i": 12,
+   "layout": "rows",
+   "font": "Arial",
+   "size": 17,
+   "scale": 0.9,
+   "tilt": 0,
+   "noise": 10,
+   "quality": 0.95,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 97,
+    "after": 2,
+    "drawings": 1315,
+    "store": 2
+   }
+  },
+  {
+   "i": 13,
+   "layout": "stacked",
+   "font": "Arial",
+   "size": 15,
+   "scale": 0.9,
+   "tilt": 0,
+   "noise": 0,
+   "quality": 0.6,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 86,
+    "after": 1,
+    "drawings": 963,
+    "store": 1
+   }
+  },
+  {
+   "i": 14,
+   "layout": "identity",
+   "font": "Arial",
+   "size": 15,
+   "scale": 1.2,
+   "tilt": 0,
+   "noise": 10,
+   "quality": 0.6,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "AADHAAR",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 84,
+    "after": 3,
+    "drawings": 1052,
+    "store": 2
+   }
+  },
+  {
+   "i": 15,
+   "layout": "rows",
+   "font": "Times New Roman",
+   "size": 15,
+   "scale": 0.9,
+   "tilt": -0.9,
+   "noise": 10,
+   "quality": 0.6,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "NOT_KEPT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [
+    "NAME"
+   ],
+   "paymentCards": 0,
+   "paymentShown": true,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 90,
+    "after": 2,
+    "drawings": 1270,
+    "store": 1
+   }
+  },
+  {
+   "i": 16,
+   "layout": "stacked",
+   "font": "Times New Roman",
+   "size": 17,
+   "scale": 1,
+   "tilt": 0,
+   "noise": 10,
+   "quality": 0.8,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 1,
+   "paymentShown": true,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 86,
+    "after": 2,
+    "drawings": 1055,
+    "store": 1
+   }
+  },
+  {
+   "i": 17,
+   "layout": "identity",
+   "font": "Times New Roman",
+   "size": 17,
+   "scale": 1,
+   "tilt": 0,
+   "noise": 0,
+   "quality": 0.8,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "AADHAAR",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 1,
+   "paymentShown": true,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 89,
+    "after": 10,
+    "drawings": 1110,
+    "store": 7
+   }
+  },
+  {
+   "i": 18,
+   "layout": "rows",
+   "font": "Verdana",
+   "size": 15,
+   "scale": 1,
+   "tilt": 0,
+   "noise": 0,
+   "quality": 0.6,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 87,
+    "after": 2,
+    "drawings": 1525,
+    "store": 2
+   }
+  },
+  {
+   "i": 19,
+   "layout": "stacked",
+   "font": "Verdana",
+   "size": 17,
+   "scale": 1,
+   "tilt": 0.9,
+   "noise": 10,
+   "quality": 0.95,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 101,
+    "after": 5,
+    "drawings": 1116,
+    "store": 5
+   }
+  },
+  {
+   "i": 20,
+   "layout": "identity",
+   "font": "Verdana",
+   "size": 17,
+   "scale": 0.9,
+   "tilt": 0,
+   "noise": 10,
+   "quality": 0.8,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "AADHAAR",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 1,
+   "paymentShown": true,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 89,
+    "after": 2,
+    "drawings": 1179,
+    "store": 1
+   }
+  },
+  {
+   "i": 21,
+   "layout": "rows",
+   "font": "Courier New",
+   "size": 15,
+   "scale": 1.2,
+   "tilt": 0,
+   "noise": 0,
+   "quality": 0.95,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "NOT_KEPT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [
+    "DOB"
+   ],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 90,
+    "after": 3,
+    "drawings": 1770,
+    "store": 3
+   }
+  },
+  {
+   "i": 22,
+   "layout": "stacked",
+   "font": "Courier New",
+   "size": 17,
+   "scale": 0.9,
+   "tilt": 0,
+   "noise": 10,
+   "quality": 0.8,
+   "pattern": false,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PAN",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 2,
+    "capture": 87,
+    "after": 2,
+    "drawings": 1455,
+    "store": 2
+   }
+  },
+  {
+   "i": 23,
+   "layout": "identity",
+   "font": "Courier New",
+   "size": 20,
+   "scale": 1,
+   "tilt": 0.9,
+   "noise": 10,
+   "quality": 0.95,
+   "pattern": true,
+   "fields": [
+    {
+     "piiClass": "NAME",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "DOB",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "PHONE",
+     "outcome": "RIGHT"
+    },
+    {
+     "piiClass": "AADHAAR",
+     "outcome": "RIGHT"
+    }
+   ],
+   "extra": [],
+   "unsure": [],
+   "paymentCards": 0,
+   "paymentShown": false,
+   "refsMatch": true,
+   "ms": {
+    "reader": 0,
+    "before": 2,
+    "capture": 100,
+    "after": 4,
+    "drawings": 1398,
+    "store": 2
+   }
+  }
+ ],
+ "life": {
+  "kept": 4,
+  "afterAnotherLook": 4,
+  "forgotten": 0,
+  "afterReadingAnEmptyPicture": 0,
+  "inAnotherTab": 0,
+  "afterLeavingTheTab": 0,
+  "afterAReload": 0,
+  "homeBefore": true,
+  "homiKept": 1,
+  "homeWhileKept": false,
+  "addressWhileKept": true,
+  "homeAfterForgetting": true
+ },
+ "chrome": "Chrome/159.0.8154.113",
+ "leaks": {
+  "worker": {
+   "characters": 56565,
+   "values": 0
+  },
+  "consoles": {
+   "characters": 2,
+   "values": 0
+  },
+  "panel": {
+   "characters": 595,
+   "values": 0
+  },
+  "storage": {
+   "characters": 7,
+   "values": 0
+  }
+ },
+ "result": {
+  "fields": 88,
+  "right": 85,
+  "wrong": 0,
+  "notKept": 3,
+  "extra": 0,
+  "byClass": {
+   "NAME": "23/24",
+   "DOB": "23/24",
+   "PHONE": "15/16",
+   "PAN": "16/16",
+   "AADHAAR": "8/8"
+  },
+  "byLayout": {
+   "rows": "29/32",
+   "stacked": "24/24",
+   "identity": "32/32"
+  },
+  "byTilt": {
+   "straight": "65/66",
+   "tilted": "20/22"
+  },
+  "bySize": {
+   "14": "9/11",
+   "15": "19/19",
+   "17": "26/26",
+   "18": "17/18",
+   "20": "7/7",
+   "24": "7/7"
+  },
+  "paymentSeen": "5/6",
+  "ms": 1272
+ }
+}

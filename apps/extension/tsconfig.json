@@ -20,8 +20,9 @@
       "#structural-probe": ["apps/extension/probe/structural.ts"],
       "#tr01-probe": ["apps/extension/probe/tr01.ts"],
       "#tr01-instrument": ["apps/extension/probe/tr01-instrument.ts"],
-      "#egress-evidence-probe": ["apps/extension/probe/egress-evidence.ts"]
+      "#egress-evidence-probe": ["apps/extension/probe/egress-evidence.ts"],
+      "#visual": ["apps/extension/visual/present.ts"]
     }
   },
-  "include": ["types/**/*.d.ts", "host-lib/**/*.ts", "host/**/*.ts", "e6/**/*.ts", "probe/**/*.ts", "entrypoints/**/*.ts", "test/**/*.ts"]
+  "include": ["types/**/*.d.ts", "host-lib/**/*.ts", "host/**/*.ts", "e6/**/*.ts", "probe/**/*.ts", "visual/**/*.ts", "entrypoints/**/*.ts", "test/**/*.ts"]
 }

@@ -24,6 +24,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      "#visual": new URL("./apps/extension/visual/absent.ts", import.meta.url).pathname,
       "@pratibimb/security": new URL("./packages/security/src/index.ts", import.meta.url).pathname,
       "@pratibimb/perception": new URL("./packages/perception/src/index.ts", import.meta.url).pathname,
       "@pratibimb/evaluation": new URL("./packages/evaluation/src/index.ts", import.meta.url).pathname,

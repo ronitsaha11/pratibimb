@@ -34,7 +34,7 @@ const walk = (dir: string): string[] =>
   });
 
 const PRODUCT_SOURCES = [
-  ...["host", "host-lib", "entrypoints", "e6", "probe"].flatMap((d) => walk(`apps/extension/${d}`)),
+  ...["host", "host-lib", "entrypoints", "e6", "probe", "visual"].flatMap((d) => walk(`apps/extension/${d}`)),
   ...readdirSync(join(ROOT, "packages")).flatMap((p) => walk(`packages/${p}/src`)),
   ...walk("apps/demo/src"),
 ];
@@ -50,6 +50,8 @@ const ALLOWED: Record<string, { readonly reason: Reason; readonly matches: reado
   "packages/egress/src/readBackSend.ts": { reason: "EGRESS_AUTHORITY", matches: ["fetch("] },
   "apps/extension/host/offscreen/main.ts": { reason: "PACKAGED_RESOURCE", matches: ["fetch(", "fetch("] },
   "apps/extension/host/tr01-worker.ts": { reason: "PACKAGED_RESOURCE", matches: ["importScripts", "importScripts"] },
+  // ADR-0016: in the Phase 2 visual build only. The same packaged runtime, loaded the same way.
+  "apps/extension/host/visual-reader.ts": { reason: "PACKAGED_RESOURCE", matches: ["importScripts", "importScripts"] },
   "packages/security/src/modelPin.ts": { reason: "PINNED_LOADER", matches: [".fetch"] },
   "packages/security/src/ortRuntimePin.ts": { reason: "PINNED_LOADER", matches: [".fetch"] },
   "apps/extension/probe/egress-evidence.ts": { reason: "TEST_BUILD_ONLY", wholeFile: true },

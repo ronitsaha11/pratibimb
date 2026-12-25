@@ -43,6 +43,7 @@ const ROOT = join(EXTENSION, "..", "..");
 const EXERCISED_BY_TESTS = [
   "e6/absent.ts",
   "host-lib/boundary-protocol.ts",
+  "host-lib/build-kind.ts",
   "host-lib/capture-authority.ts",
   "host-lib/clarification-desk.ts",
   "host-lib/clarification-panel.ts",
@@ -60,6 +61,7 @@ const EXERCISED_BY_TESTS = [
   "host-lib/task-perception.ts",
   "host-lib/text-perception.ts",
   "host-lib/text-reader.ts",
+  "host-lib/text-reader-pin.ts",
   "host-lib/tr01-host.ts",
   "host-lib/tr01-pin.ts",
   "host-lib/tr01-protocol.ts",
@@ -97,6 +99,8 @@ const EXERCISED_ONLY_IN_A_BROWSER = [
   // M10.4: the TR-01 worker entry — ORT, the packaged model and a real worker scope. Its logic is
   // `tr01-worker-core.ts` (tested); this glue runs in `run-tr01-worker.mjs`.
   "host/tr01-worker.ts",
+  // ADR-0016: the visual build's recogniser worker. Runs in `run-visual-look.mjs`.
+  "host/visual-reader.ts",
 ];
 
 function sourceFiles(relative: string): string[] {

@@ -1,0 +1,925 @@
+{
+ "check": "Phase 2 visual build: finding a button",
+ "at": "2026-12-25T03:40:25.006Z",
+ "cases": [
+  {
+   "name": "nothing changed, drawn",
+   "expect": true,
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 2020,
+    "before": 124,
+    "capture": 1727,
+    "after": 61,
+    "drawings": 1281,
+    "verify": 419,
+    "aim": 3
+   },
+   "verdict": "VERIFIED",
+   "approved": {
+    "ok": true,
+    "id": "v7"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 2,
+    "capture": 89,
+    "after": 6,
+    "drawings": 538,
+    "verify": 230,
+    "aim": 1
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "rects": [
+    {
+     "x": 78,
+     "y": 200,
+     "w": 78,
+     "h": 28
+    },
+    {
+     "x": 78,
+     "y": 200,
+     "w": 78,
+     "h": 28
+    }
+   ],
+   "clicksOnThePage": 0,
+   "got": true,
+   "pass": true
+  },
+  {
+   "name": "drawn 12 px further",
+   "expect": "MOVED",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 3,
+    "capture": 88,
+    "after": 2,
+    "drawings": 1537,
+    "verify": 303,
+    "aim": 3
+   },
+   "verdict": "VERIFIED",
+   "approved": {
+    "ok": false,
+    "refused": "MOVED"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 1,
+    "capture": 83,
+    "after": 3,
+    "drawings": 565,
+    "verify": 325,
+    "aim": 1
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "MOVED",
+   "pass": true
+  },
+  {
+   "name": "one letter other, click",
+   "expect": "LOOKS_DIFFERENT",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 3,
+    "capture": 165,
+    "after": 3,
+    "drawings": 1577,
+    "verify": 275,
+    "aim": 3
+   },
+   "verdict": "ACTED",
+   "approved": {
+    "ok": false,
+    "refused": "LOOKS_DIFFERENT"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 1,
+    "capture": 86,
+    "after": 2
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "LOOKS_DIFFERENT",
+   "pass": true
+  },
+  {
+   "name": "another word, click",
+   "expect": "LOOKS_DIFFERENT",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 7,
+    "capture": 99,
+    "after": 5,
+    "drawings": 682,
+    "verify": 276,
+    "aim": 3
+   },
+   "verdict": "ACTED",
+   "approved": {
+    "ok": false,
+    "refused": "LOOKS_DIFFERENT"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 1,
+    "capture": 90,
+    "after": 5
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "LOOKS_DIFFERENT",
+   "pass": true
+  },
+  {
+   "name": "moved by a style sheet",
+   "expect": "MOVED",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 6,
+    "capture": 99,
+    "after": 6,
+    "drawings": 748,
+    "verify": 215,
+    "aim": 3
+   },
+   "verdict": "VERIFIED",
+   "approved": {
+    "ok": false,
+    "refused": "MOVED"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 2,
+    "capture": 90,
+    "after": 4,
+    "drawings": 621,
+    "verify": 204,
+    "aim": 1
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "MOVED",
+   "pass": true
+  },
+  {
+   "name": "replaced by a twin",
+   "expect": "PAGE_CHANGED",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 3,
+    "capture": 86,
+    "after": 7,
+    "drawings": 565,
+    "verify": 243,
+    "aim": 3
+   },
+   "verdict": "VERIFIED",
+   "approved": {
+    "ok": false,
+    "refused": "PAGE_CHANGED"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 66,
+    "capture": 97,
+    "after": 12,
+    "drawings": 758,
+    "verify": 242,
+    "aim": 1
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "PAGE_CHANGED",
+   "pass": true
+  },
+  {
+   "name": "an unseen sheet, click",
+   "expect": "ANOTHER_ELEMENT",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 28,
+    "capture": 86,
+    "after": 3,
+    "drawings": 685,
+    "verify": 236,
+    "aim": 2
+   },
+   "verdict": "ACTED",
+   "approved": {
+    "ok": false,
+    "refused": "ANOTHER_ELEMENT"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 3,
+    "capture": 91,
+    "after": 2,
+    "aim": 2
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "ANOTHER_ELEMENT",
+   "pass": true
+  },
+  {
+   "name": "disabled without a word",
+   "expect": "PAGE_CHANGED",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 5,
+    "capture": 87,
+    "after": 4,
+    "drawings": 650,
+    "verify": 307,
+    "aim": 2
+   },
+   "verdict": "VERIFIED",
+   "approved": {
+    "ok": false,
+    "refused": "PAGE_CHANGED"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 1,
+    "capture": 149,
+    "after": 4,
+    "drawings": 563,
+    "verify": 209,
+    "aim": 2
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "PAGE_CHANGED",
+   "pass": true
+  },
+  {
+   "name": "nothing changed, page",
+   "expect": true,
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 690,
+    "before": 6,
+    "capture": 209,
+    "after": 3,
+    "drawings": 1221,
+    "verify": 286,
+    "aim": 2
+   },
+   "verdict": "VERIFIED",
+   "approved": {
+    "ok": true,
+    "id": "v4"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 1,
+    "capture": 90,
+    "after": 4,
+    "drawings": 577,
+    "verify": 248,
+    "aim": 1
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": true,
+   "pass": true
+  },
+  {
+   "name": "drawn 1 px further, click",
+   "expect": "LOOKS_DIFFERENT",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 3,
+    "capture": 86,
+    "after": 2,
+    "drawings": 1323,
+    "verify": 224,
+    "aim": 1
+   },
+   "verdict": "ACTED",
+   "approved": {
+    "ok": false,
+    "refused": "LOOKS_DIFFERENT"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 1,
+    "capture": 82,
+    "after": 2
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "LOOKS_DIFFERENT",
+   "pass": true
+  },
+  {
+   "name": "drawn with another word",
+   "expect": "GONE",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 3,
+    "capture": 84,
+    "after": 4,
+    "drawings": 515,
+    "verify": 211,
+    "aim": 1
+   },
+   "verdict": "VERIFIED",
+   "approved": {
+    "ok": false,
+    "refused": "GONE"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 2,
+    "capture": 92,
+    "after": 5,
+    "drawings": 665,
+    "verify": 251,
+    "aim": 2
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "GONE",
+   "pass": true
+  },
+  {
+   "name": "drawn with no button",
+   "expect": "GONE",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 8,
+    "capture": 97,
+    "after": 6,
+    "drawings": 800,
+    "verify": 273,
+    "aim": 2
+   },
+   "verdict": "VERIFIED",
+   "approved": {
+    "ok": false,
+    "refused": "GONE"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 1,
+    "capture": 89,
+    "after": 5,
+    "drawings": 566,
+    "verify": 283,
+    "aim": 1
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "GONE",
+   "pass": true
+  },
+  {
+   "name": "scrolled",
+   "expect": "LOOKS_DIFFERENT",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 4,
+    "capture": 92,
+    "after": 4,
+    "drawings": 752,
+    "verify": 262,
+    "aim": 3
+   },
+   "verdict": "ACTED",
+   "approved": {
+    "ok": false,
+    "refused": "LOOKS_DIFFERENT"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 2,
+    "capture": 102,
+    "after": 5
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "LOOKS_DIFFERENT",
+   "pass": true
+  },
+  {
+   "name": "covered by a notice",
+   "expect": "BLOCKED",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 4,
+    "capture": 110,
+    "after": 5,
+    "drawings": 1577,
+    "verify": 443,
+    "aim": 3
+   },
+   "verdict": "BLOCKED",
+   "approved": null,
+   "msAgain": {
+    "reader": 0,
+    "before": 2,
+    "capture": 91,
+    "after": 6,
+    "drawings": 554,
+    "verify": 4
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "BLOCKED",
+   "pass": true
+  },
+  {
+   "name": "covered by a style sheet",
+   "expect": "ANOTHER_ELEMENT",
+   "offered": [
+    "Home/label",
+    "Next/label",
+    "Submit/drawn",
+    "Cancel/drawn"
+   ],
+   "drawings": 2,
+   "not": {
+    "NOT_A_CONTROL": 1,
+    "LEAVES_THE_SITE": 1,
+    "DISABLED": 1,
+    "SAYS_MORE": 1,
+    "COVERED": 1
+   },
+   "ms": {
+    "reader": 0,
+    "before": 5,
+    "capture": 100,
+    "after": 8,
+    "drawings": 925,
+    "verify": 326,
+    "aim": 2
+   },
+   "verdict": "VERIFIED",
+   "approved": {
+    "ok": false,
+    "refused": "ANOTHER_ELEMENT"
+   },
+   "msAgain": {
+    "reader": 0,
+    "before": 1,
+    "capture": 113,
+    "after": 7,
+    "drawings": 925,
+    "verify": 232,
+    "aim": 1
+   },
+   "replay": "UNKNOWN_BUTTON",
+   "clicksOnThePage": 0,
+   "got": "ANOTHER_ELEMENT",
+   "pass": true
+  }
+ ],
+ "chrome": "Chrome/159.0.8154.113",
+ "clicks": [
+  {
+   "name": "a page's button that greys out",
+   "expect": "CONFIRMED",
+   "got": "CONFIRMED",
+   "replay": "UNKNOWN_BUTTON",
+   "page": {
+    "clicks": 1,
+    "downs": 1,
+    "where": [
+     "next",
+     62,
+     98
+    ]
+   },
+   "ms": {
+    "reader": 0,
+    "before": 2,
+    "capture": 100,
+    "after": 4,
+    "drawings": 789,
+    "verify": 296,
+    "aim": 2,
+    "click": 8
+   },
+   "pass": true
+  },
+  {
+   "name": "a page's button that does nothing",
+   "expect": "NOT_CONFIRMED",
+   "got": "NOT_CONFIRMED",
+   "replay": "UNKNOWN_BUTTON",
+   "page": {
+    "clicks": 1,
+    "downs": 1,
+    "where": [
+     "next",
+     62,
+     98
+    ]
+   },
+   "ms": {
+    "reader": 0,
+    "before": 2,
+    "capture": 92,
+    "after": 4,
+    "drawings": 643,
+    "verify": 227,
+    "aim": 1,
+    "click": 5
+   },
+   "pass": true
+  },
+  {
+   "name": "a drawn button that goes away",
+   "expect": "LOOK_AGAIN",
+   "got": "LOOK_AGAIN",
+   "then": "CONFIRMED",
+   "later": "CONFIRMED",
+   "replay": "UNKNOWN_BUTTON",
+   "page": {
+    "clicks": 1,
+    "downs": 1,
+    "where": [
+     "c",
+     117,
+     214
+    ]
+   },
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 92,
+    "after": 4,
+    "aim": 2,
+    "click": 6
+   },
+   "pass": true
+  },
+  {
+   "name": "a drawn button that does nothing",
+   "expect": "LOOK_AGAIN",
+   "got": "LOOK_AGAIN",
+   "then": "NOT_CONFIRMED",
+   "later": "NOT_CONFIRMED",
+   "replay": "UNKNOWN_BUTTON",
+   "page": {
+    "clicks": 1,
+    "downs": 1,
+    "where": [
+     "c",
+     117,
+     214
+    ]
+   },
+   "ms": {
+    "reader": 0,
+    "before": 3,
+    "capture": 99,
+    "after": 5,
+    "aim": 3,
+    "click": 7
+   },
+   "pass": true
+  },
+  {
+   "name": "scrolled before the next picture",
+   "expect": "LOOK_AGAIN",
+   "got": "LOOK_AGAIN",
+   "then": "UNKNOWN",
+   "later": "UNKNOWN",
+   "replay": "UNKNOWN_BUTTON",
+   "page": {
+    "clicks": 1,
+    "downs": 1,
+    "where": [
+     "c",
+     117,
+     214
+    ]
+   },
+   "ms": {
+    "reader": 0,
+    "before": 1,
+    "capture": 89,
+    "after": 5,
+    "aim": 1,
+    "click": 5
+   },
+   "pass": true
+  },
+  {
+   "name": "a drawn button, asked to grey out",
+   "expect": "BAD_REQUEST",
+   "got": "BAD_REQUEST",
+   "replay": "UNKNOWN_BUTTON",
+   "page": {
+    "clicks": 0,
+    "downs": 0,
+    "where": null
+   },
+   "pass": true
+  }
+ ],
+ "race": [
+  {
+   "redrawnAfterMs": 60,
+   "got": "LOOK_AGAIN",
+   "clicks": 1,
+   "clickedMsAfterRedraw": 95,
+   "ms": {
+    "reader": 0,
+    "before": 2,
+    "capture": 98,
+    "after": 10,
+    "aim": 2,
+    "click": 50
+   }
+  },
+  {
+   "redrawnAfterMs": 110,
+   "got": "LOOK_AGAIN",
+   "clicks": 1,
+   "clickedMsAfterRedraw": 1,
+   "ms": {
+    "reader": 0,
+    "before": 2,
+    "capture": 93,
+    "after": 3,
+    "aim": 2,
+    "click": 6
+   }
+  },
+  {
+   "redrawnAfterMs": 160,
+   "got": "LOOK_AGAIN",
+   "clicks": 1,
+   "clickedMsAfterRedraw": null,
+   "ms": {
+    "reader": 0,
+    "before": 2,
+    "capture": 90,
+    "after": 4,
+    "aim": 2,
+    "click": 6
+   }
+  },
+  {
+   "redrawnAfterMs": 260,
+   "got": "LOOK_AGAIN",
+   "clicks": 1,
+   "clickedMsAfterRedraw": null,
+   "ms": {
+    "reader": 0,
+    "before": 102,
+    "capture": 101,
+    "after": 2,
+    "aim": 1,
+    "click": 4
+   }
+  }
+ ],
+ "panel": {
+  "found": {
+   "choice": "Whether the click on Submit worked could not be established. 4 buttons were found. Choose one to check that it is still there.",
+   "list": [
+    [
+     2,
+     "Home",
+     "v2"
+    ],
+    [
+     4,
+     "Next",
+     "v4"
+    ],
+    [
+     7,
+     "Submit (drawn in a picture)",
+     "v7"
+    ],
+    [
+     8,
+     "Cancel (drawn in a picture)",
+     "v8"
+    ]
+   ]
+  },
+  "same": "Submit is still the same button, in the same place. Nothing was clicked yet.",
+  "moved": "Refused: Submit. It has moved. Nothing was clicked.",
+  "clicked": "Clicked Submit once. To see whether it is gone, press “Show what would be shared”.",
+  "gone": "Submit is gone, as you expected. 3 buttons were found. Choose one to check that it is still there.",
+  "clicksOnThePage": 1
+ },
+ "workerSaw": {
+  "characters": 59523,
+  "privateText": []
+ },
+ "marks": {
+  "offersExactlyTheButtons": true,
+  "leavesOutTheRestForTheRightReason": true,
+  "everyCase": true,
+  "thePanel": true,
+  "everyClickIsOne": true,
+  "noTextOfTheDrawing": true
+ },
+ "verdict": "PASS"
+}
