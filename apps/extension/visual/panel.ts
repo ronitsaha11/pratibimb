@@ -9,7 +9,8 @@
  * says first what it should do. That press takes its own new picture, and clicks at most once.
  */
 import { VISUAL_BUILD_NAME } from "../host-lib/build-kind";
-import type { AfterClick, Approval, Buttons, ClickReport, Expectation, LookReport, VisualBuild } from "./contract";
+import type { CardClass } from "./card";
+import type { AfterClick, Approval, Buttons, CardReport, ClickReport, Expectation, LookReport, VisualBuild } from "./contract";
 
 const ABOUT = "Phase 2 development build. When you press the button, it takes one picture of this page, covers everything it cannot prove is safe, and checks the result.";
 const PRIVACY = "Nothing is sent anywhere. The picture stays on this computer and is replaced by the next one.";
@@ -35,6 +36,18 @@ const NOT_THE_SAME: Readonly<Record<string, string>> = {
   ANOTHER_ELEMENT: "Something else is in its place.",
   LOOKS_DIFFERENT: "It does not look the same any more.",
 };
+
+const CALLED: Readonly<Record<CardClass, string>> = { NAME: "name", DOB: "date of birth", PHONE: "mobile number", AADHAAR: "Aadhaar number", PAN: "PAN" };
+const called = (classes: readonly CardClass[]): string => classes.map((c) => CALLED[c]).join(", ");
+function cardSaid({ kept, unsure, paymentCards, pictures }: CardReport): string {
+  if (typeof pictures === "string") return `The pictures on this page could not be read. ${BLOCKED[pictures] ?? ""} Nothing was kept.`;
+  if (pictures === 0) return "There is no picture on this page to read.";
+  return [
+    kept.length === 0 ? "Nothing was kept." : `Kept privately in this page: ${called(kept.map((k) => k.piiClass))}. The values are not shown here and are not sent. They are forgotten when you leave this tab.`,
+    unsure.length === 0 ? "" : `Seen, but not read for certain, so not kept: ${called(unsure)}.`,
+    paymentCards === 0 ? "" : "A payment card number was seen. It is never kept.",
+  ].filter((s) => s !== "").join(" ");
+}
 
 const clickSaid = (c: ClickReport): string => {
   if (c.sent === false) return `Refused: ${c.label}. ${NOT_THE_SAME[c.refused] ?? "The last check before the click failed."} Nothing was clicked.`;
@@ -75,15 +88,22 @@ export const visualPanel: VisualBuild["panel"] = () => {
   canvas.hidden = true;
   canvas.style.width = "100%";
   canvas.setAttribute("role", "img");
+  const card = make("button", "visual-card", "Read a card on this page");
+  card.type = "button";
+  const kept = make("p", "visual-kept");
+  kept.setAttribute("role", "status");
+  const forget = make("button", "visual-forget", "Forget the card");
+  forget.type = "button";
+  forget.hidden = true;
   const choice = make("p", "visual-choice");
   choice.setAttribute("role", "status");
   const list = make("ol", "visual-buttons");
   const act = make("div", "visual-act");
-  box.append(make("legend", "visual-title", "Picture of this page"), button, status, choice, act, canvas, list);
+  box.append(make("legend", "visual-title", "Picture of this page"), button, " ", card, status, kept, forget, choice, act, canvas, list);
   document.getElementById("consent")?.before(box);
 
   const busy = (on: boolean): void => {
-    button.disabled = on;
+    button.disabled = card.disabled = forget.disabled = on;
     for (const b of Array.from(box.querySelectorAll<HTMLButtonElement | HTMLSelectElement>("li button, #visual-act button, #visual-act select"))) b.disabled = on;
   };
   /** After "still the same": what should it do, and then one press for one click. */
@@ -118,17 +138,33 @@ export const visualPanel: VisualBuild["panel"] = () => {
       })
     );
   };
-  const run = (approve: Approval | null, label: string | null): void => {
+  /** What the page still keeps, in the tab that is in front now. */
+  const stillKept = async (ask: boolean): Promise<void> => {
+    const got = (await chrome.runtime.sendMessage({ kind: "VISUAL_CARD_REQUEST", forget: ask }).catch(() => undefined)) as { ok?: boolean; kept?: CardReport["kept"] } | undefined;
+    if (got?.ok === true && (got.kept?.length ?? 0) > 0) return;
+    if (!forget.hidden) kept.textContent = "The card was forgotten.";
+    forget.hidden = true;
+  };
+  forget.addEventListener("click", () => void stillKept(true));
+  chrome.tabs?.onActivated?.addListener(() => void stillKept(false));
+  chrome.tabs?.onUpdated?.addListener((_id, change) => void (change.status === "complete" && !forget.hidden && stillKept(false)));
+
+  const run = (approve: Approval | null, label: string | null, read = false): void => {
     busy(true);
     choice.textContent = "";
     canvas.hidden = true;
     status.textContent = "Looking…";
     void (async () => {
-      const report = ((await chrome.runtime.sendMessage({ kind: "VISUAL_LOOK_REQUEST", ...(approve === null ? {} : { approve }) })) ?? { looked: false, refused: "NO_ANSWER" }) as LookReport;
+      const report = ((await chrome.runtime.sendMessage({ kind: "VISUAL_LOOK_REQUEST", ...(approve === null ? {} : { approve }), ...(read ? { read } : {}) })) ?? { looked: false, refused: "NO_ANSWER" }) as LookReport;
       // The old picture is gone, and its buttons with it.
       list.replaceChildren();
       act.replaceChildren();
       if (!report.looked || report.verdict === "BLOCKED") choice.textContent = (report.looked ? afterSaid(report.after) : "") + (label === null ? "" : `Refused: ${label}. It could not be checked. Nothing was clicked.`);
+      if (report.looked && report.verdict === "READ") {
+        kept.textContent = cardSaid(report.card);
+        forget.hidden = report.card.kept.length === 0;
+        return void (status.textContent = "One picture was read and thrown away. Nothing has been sent.");
+      }
       if (report.looked && report.verdict === "ACTED") {
         choice.textContent = afterSaid(report.after) + clickSaid(report.clicked);
         return void (status.textContent = "One new picture was compared with the last one and thrown away. Nothing has been sent.");
@@ -150,4 +186,5 @@ export const visualPanel: VisualBuild["panel"] = () => {
       .finally(() => busy(false));
   };
   button.addEventListener("click", () => run(null, null));
+  card.addEventListener("click", () => run(null, null, true));
 };

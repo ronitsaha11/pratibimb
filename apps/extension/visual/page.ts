@@ -8,6 +8,9 @@
  * THE BUTTONS A PERSON CAN CHOOSE FROM are remembered here as elements, never as text, until the next look or until the
  * person leaves the tab. Only this realm can say that a button is the very same element as before (ADR-0020 §2.4).
  *
+ * WHAT WAS READ OFF A CARD HAS A SECOND VAULT, because it must outlive the look that read it. It ends with the document, when
+ * the person leaves the tab, asks to forget it, or reads another card. Every later look asks both vaults what may show.
+ *
  * WHAT GOES OUT is listed words, rectangles, ids, a boolean and a class. The text it is asked about comes in as a reply
  * to its own question, and is never repeated.
  */
@@ -16,7 +19,8 @@ import { classifyObserved, createVault, planReveals, revealWordFor, type FrameRe
 import { observedFieldsFromDom } from "../host-lib/page-privacy-boundary";
 import { domPageSurface, roleOf, textWithoutValues } from "../host-lib/page-surface-dom";
 import { readFrame } from "../host-lib/reveal-reading";
-import type { FromPage, NotAButton, ToPage, VisualBuild } from "./contract";
+import { isCardEntry, type CardClass } from "./card";
+import type { FromPage, Kept, NotAButton, ToPage, VisualBuild } from "./contract";
 import { contains, MAX_SURFACES, overlap, type StillThereRefusal, type VisualTarget } from "./targets";
 
 /** The attributes that can move or show something. As in `page-surface-dom.ts`, plus what a field shows. */
@@ -54,13 +58,24 @@ export const visualPage: VisualBuild["page"] = () => {
     offered?.changes.disconnect();
     offered = null;
   };
+  let card: { readonly vault: Vault; readonly kept: readonly Kept[] } | null = null;
+  const forgetCard = (): void => {
+    card?.vault.destroy();
+    card = null;
+  };
+  /** Both vaults, asked as one. */
+  const eitherHolds = (vault: Vault, how: "holdsLiteral" | "holdsSurvivor", text: string): ReturnType<Vault["holdsLiteral"]> => {
+    const own = vault[how](text);
+    return own.held || card === null ? own : card.vault[how](text);
+  };
+  const oracle = (vault: Vault): { holdsLiteral: Vault["holdsLiteral"] } => ({ holdsLiteral: (text) => eitherHolds(vault, "holdsLiteral", text) });
   const end = (): void => {
     now?.vault.destroy();
     now?.changes.disconnect();
     now = null;
   };
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") end(), forget();
+    if (document.visibilityState === "hidden") end(), forget(), forgetCard();
   });
   const refuse = (refused: string): FromPage => ({ ok: false, refused });
 
@@ -72,7 +87,7 @@ export const visualPage: VisualBuild["page"] = () => {
 
   /** Is this a place a click would reach as one control, or as one drawing with nothing of the page over it? */
   function buttonAt(t: VisualTarget, reading: FrameReading, vault: Vault): Element | NotAButton {
-    if (vault.holdsLiteral(t.label).held) return "HELD_BY_VAULT";
+    if (eitherHolds(vault, "holdsLiteral", t.label).held) return "HELD_BY_VAULT";
     const element = elementAt(t.rect, t.source === "label" ? CONTROLS : DRAWINGS);
     if (element === null) return "NOT_A_CONTROL";
     if (element.closest(":disabled,[aria-disabled=true],[inert]") !== null) return "DISABLED";
@@ -153,9 +168,26 @@ export const visualPage: VisualBuild["page"] = () => {
     return { ok: true, step: "BEFORE", viewport: { w, h, dpr, scrollX, scrollY } };
   }
 
+  /** Checked again here, by the realm that keeps them. One that is not exactly an entry means that none is kept. */
+  function keep(look: string, entries: unknown): FromPage {
+    forgetCard();
+    if (!Array.isArray(entries) || !entries.every(isCardEntry) || new Set(entries.map((e) => e.piiClass)).size !== entries.length) return refuse("NOT_CARD_ENTRIES");
+    const vault = createVault({ sessionId: `card-${look}`, origin: location.origin });
+    const kept = entries.flatMap((e) => {
+      const stored = vault.store(e);
+      return stored.issued ? [{ ref: stored.ref, piiClass: stored.piiClass as CardClass }] : [];
+    });
+    card = { vault, kept };
+    return { ok: true, step: "STORE", kept };
+  }
+
   async function answer(m: ToPage): Promise<FromPage> {
     if (m.step === "WHO") return void chrome.runtime.sendMessage({ kind: "VISUAL_HERE" }), { ok: true, step: "WHO" };
     if (m.step === "BEFORE") return begin(m.look);
+    if (m.step === "CARD") {
+      if (m.forget) forgetCard();
+      return { ok: true, step: "CARD", kept: card?.kept ?? [] };
+    }
     if (now === null || now.look !== m.look) return refuse("NO_SUCH_LOOK");
     if (m.step === "END") {
       if (offered !== null) offered.hand = null;
@@ -168,14 +200,15 @@ export const visualPage: VisualBuild["page"] = () => {
       // A drawing counts only where both readings found it, as a label does.
       const again = drawings();
       const surfaces = now.surfaces.filter((s) => again.some((r) => sameBox(r, s)));
-      return { ok: true, step: "AFTER", plan: planReveals({ before: now.before, after: now.after, vault: now.vault }), surfaces };
+      return { ok: true, step: "AFTER", plan: planReveals({ before: now.before, after: now.after, vault: oracle(now.vault) }), surfaces };
     }
     if (m.step === "AIM") return aim(m, now);
-    const got = (await chrome.runtime.sendMessage({ target: "offscreen", kind: "VISUAL_COLLECT", look: m.look, nonce: m.nonce })) as { released?: boolean; text?: string } | undefined;
+    const got = (await chrome.runtime.sendMessage({ target: "offscreen", kind: "VISUAL_COLLECT", look: m.step === "STORE" ? `${m.look}/store` : m.look, nonce: m.nonce })) as { released?: boolean; text?: string; entries?: unknown } | undefined;
+    if (m.step === "STORE") return got?.released === true && now?.look === m.look && document.visibilityState === "visible" ? keep(m.look, got.entries) : refuse("NOT_RELEASED");
     if (got?.released !== true || typeof got.text !== "string") return refuse("NOT_RELEASED");
     // The look may have ended while the question was on its way. Then there is no vault to ask.
     if (now === null || now.look !== m.look) return refuse("NO_SUCH_LOOK");
-    const held = now.vault.holdsSurvivor(got.text);
+    const held = eitherHolds(now.vault, "holdsSurvivor", got.text);
     return { ok: true, step: "ASK", held: held.held, piiClass: held.held ? held.piiClass : null };
   }
 

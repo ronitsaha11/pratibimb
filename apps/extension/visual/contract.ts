@@ -9,6 +9,7 @@
  */
 import type { PageReply, PageRequest } from "@pratibimb/extension-transport";
 import type { Rect, RevealPlan, RevealWord } from "@pratibimb/privacy";
+import type { CardClass } from "./card";
 import type { StillThereRefusal, VisualTarget } from "./targets";
 
 type Reply = (response: unknown) => void;
@@ -25,10 +26,29 @@ export type ToPage =
   | { readonly step: "AIM"; readonly look: string; readonly targets: readonly VisualTarget[]; readonly was: { readonly look: string; readonly id: string; readonly now: string; readonly click: boolean } | null }
   /** One question of the click gate, for the one element that was just found to be the same. */
   | { readonly step: "HAND"; readonly look: string; readonly body: PageRequest }
+  /** "Values off a card are waiting for you." As with a question, the nonce releases nothing by itself. */
+  | { readonly step: "STORE"; readonly look: string; readonly nonce: string }
+  /** What is kept of a card? And: forget it. Asked for the person, not for a look. */
+  | { readonly step: "CARD"; readonly forget: boolean }
   | { readonly step: "END"; readonly look: string };
 
 /** Why a word that names an action is not offered as a button. */
 export type NotAButton = "NOT_A_CONTROL" | "DISABLED" | "COVERED" | "HELD_BY_VAULT" | "SAYS_MORE" | "LEAVES_THE_SITE";
+
+/** A value in the page's vault, by its reference and class. Never the value. */
+export interface Kept {
+  readonly ref: string;
+  readonly piiClass: CardClass;
+}
+/** What came of reading a card. */
+export interface CardReport {
+  readonly kept: readonly Kept[];
+  /** Seen, and not certain enough to keep. */
+  readonly unsure: readonly CardClass[];
+  readonly paymentCards: number;
+  /** How many pictures of the page were read, or why none could be. */
+  readonly pictures: number | string;
+}
 
 /** The window, and where in the page it is. */
 export interface View {
@@ -44,6 +64,7 @@ export type FromPage =
   | { readonly ok: true; readonly step: "AFTER"; readonly plan: RevealPlan; readonly surfaces: readonly Rect[] }
   | { readonly ok: true; readonly step: "ASK"; readonly held: boolean; readonly piiClass: string | null }
   | { readonly ok: true; readonly step: "AIM"; readonly buttons: readonly string[]; readonly not: Readonly<Partial<Record<NotAButton, number>>>; readonly same: true | StillThereRefusal | null }
+  | { readonly ok: true; readonly step: "STORE" | "CARD"; readonly kept: readonly Kept[] }
   | { readonly ok: true; readonly step: "HAND"; readonly origin: string; readonly reply: PageReply | null }
   | { readonly ok: true; readonly step: "END" }
   | { readonly ok: true; readonly step: "WHO" }
@@ -89,6 +110,8 @@ export type LookReport =
   | { readonly looked: true; readonly verdict: "BLOCKED"; readonly reason: string; readonly after: AfterClick | null; readonly attempts: number; readonly ms: Readonly<Record<string, number>> }
   /** A click on a drawn button was asked for. Its picture is compared and thrown away, and none is shown. */
   | { readonly looked: true; readonly verdict: "ACTED"; readonly clicked: ClickReport; readonly after: AfterClick | null; readonly ms: Readonly<Record<string, number>> }
+  /** A card was read. Its picture is wiped, and none is shown. */
+  | { readonly looked: true; readonly verdict: "READ"; readonly card: CardReport; readonly ms: Readonly<Record<string, number>> }
   | { readonly looked: false; readonly refused: string };
 
 export interface VisualBuild {

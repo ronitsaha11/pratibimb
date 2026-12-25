@@ -49,7 +49,7 @@ describe("what a product bundle has of it", () => {
     }
   });
   it("has no way to send a frame, in any of its files", () => {
-    for (const f of ["contract", "present", "worker", "realm", "page", "panel", "targets", "click"]) expect(read(`../visual/${f}.ts`), f).not.toMatch(/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|readBackSend|@pratibimb\/egress|chrome\.storage|localStorage|indexedDB|console\./);
+    for (const f of ["contract", "present", "worker", "realm", "page", "panel", "targets", "click", "card"]) expect(read(`../visual/${f}.ts`), f).not.toMatch(/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|readBackSend|@pratibimb\/egress|chrome\.storage|localStorage|indexedDB|console\./);
   });
 });
 

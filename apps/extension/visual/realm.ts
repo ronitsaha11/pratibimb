@@ -12,6 +12,9 @@
  * own pixels are kept from the picture the person chose it in. They are compared as soon as the new frame is there, and the
  * click follows at once. That frame is shown to nobody.
  *
+ * READING A CARD is the one time that text off a picture is kept (ADR-0017 §2.3), and only because the person pressed for it.
+ * It goes to the page's vault as a reply, and is dropped here. That frame is wiped, and shown to nobody.
+ *
  * WHAT A DRAWING SAYS is compared with our word list here and dropped. A drawn word stays covered in the picture.
  * The verified picture is kept only so that the person can see what would be
  * shared, until the next look. Its bytes go to the side panel as a reply and to no one else.
@@ -25,8 +28,9 @@ import { identityOf, isFromContentScript, isFromSidePanel, isFromThisExtension }
 import { TEXT_READER_WORKER_SCRIPT } from "../host-lib/text-reader-pin";
 import { createTr01Host, spawnTr01Worker } from "../host-lib/tr01-host";
 import { createReleaseAuthority } from "../host-lib/value-release";
+import { agree, readCardLines, type CardEntry, type CardReading } from "./card";
 import { clickOnce } from "./click";
-import { isApproval, type AfterClick, type Approval, type ClickReport, type FromPage, type LookReport, type ToPage, type View, type VisualBuild } from "./contract";
+import { isApproval, type AfterClick, type Approval, type CardReport, type ClickReport, type FromPage, type LookReport, type ToPage, type View, type VisualBuild } from "./contract";
 import { cropOf, findAgain, goneAfter, inFrame, looksTheSame, MAX_LINES, onlySurfaces, targetsOf, type VisualTarget } from "./targets";
 
 interface Page {
@@ -35,6 +39,8 @@ interface Page {
   readonly documentId: string;
 }
 const ASK_TTL_MS = 5_000;
+/** Up to a hundred lines, each read twice. */
+const CARD_READ_MS = 15_000;
 const READER_START_MS = 20_000;
 
 const inTime = <T>(work: Promise<T>, ms: number, what: string): Promise<T> => {
@@ -121,7 +127,7 @@ async function encode(frame: RgbaFrame): Promise<{ bytes: Uint8Array; decoded: R
 }
 
 export const visualRealm: VisualBuild["realm"] = () => {
-  const questions = createReleaseAuthority<string>();
+  const questions = createReleaseAuthority<string | readonly CardEntry[]>();
   const reader = createReader();
   const lines = createTr01Host({ spawn: spawnTr01Worker });
   let looking = false;
@@ -152,7 +158,32 @@ export const visualRealm: VisualBuild["realm"] = () => {
     }
   }
 
-  async function look(page: Page, handle: string, approve: Approval | null): Promise<LookReport> {
+  /** What the pictures of the page say about a card's holder. Text lives in this function, and an entry in its answer. */
+  async function readCard(frame: RgbaFrame, surfaces: readonly Rect[], scale: number): Promise<{ readonly reading: CardReading; readonly pictures: number | string }> {
+    const nothing = (pictures: number | string) => ({ reading: { entries: [], unsure: [], paymentCards: 0 }, pictures });
+    const places = surfaces.map((s) => inFrame(s, scale, frame)).filter((s): s is PixelRect => s !== null);
+    if (places.length === 0) return nothing(0);
+    const only = onlySurfaces(frame, places);
+    try {
+      const found = await lines.detect(only);
+      if (!found.ok) return nothing(found.code);
+      if (found.detections.length > MAX_LINES) return nothing("TOO_MANY_LINES");
+      const rects = found.detections.map((d) => inFrame(d, 1, frame)).filter((r): r is PixelRect => r !== null);
+      if (rects.length === 0) return nothing(places.length);
+      // A second crop, a little wider. A value that depends on where the crop was cut is not certain.
+      const wider = rects.map((r) => inFrame({ x: r.x - 3, y: r.y - 2, w: r.w + 6, h: r.h + 4 }, 1, frame)!);
+      const texts = await inTime(reader.read(only, [...rects, ...wider]), CARD_READ_MS, "READER_TIMEOUT");
+      const at = (r: PixelRect): number => places.findIndex((p) => r.x + r.w / 2 >= p.x && r.x + r.w / 2 < p.x + p.w && r.y + r.h / 2 >= p.y && r.y + r.h / 2 < p.y + p.h);
+      const [first, second] = [0, rects.length].map((from) => readCardLines(rects.map((rect, i) => ({ rect, picture: at(rect), text: texts[from + i] ?? "" }))));
+      return { reading: agree(first!, second!), pictures: places.length };
+    } catch {
+      return nothing("DRAWINGS_NOT_READ");
+    } finally {
+      only.rgba.fill(0);
+    }
+  }
+
+  async function look(page: Page, handle: string, approve: Approval | null, read: boolean): Promise<LookReport> {
     const id = crypto.randomUUID();
     // Spent here, whatever happens next (ADR-0018 §2.3).
     const was = approve !== null && offered?.look === approve.look && offered.documentId === page.documentId ? (offered.targets.find((t) => t.id === approve.id) ?? null) : null;
@@ -161,7 +192,7 @@ export const visualRealm: VisualBuild["realm"] = () => {
     if (approve !== null && was === null) return { looked: false, refused: "UNKNOWN_BUTTON" };
     if (approve?.click === "UNAVAILABLE" && was?.source === "drawn") return { looked: false, refused: "BAD_REQUEST" };
     const pending = clicked;
-    clicked = null;
+    if (!read) clicked = null;
     const unseen: AfterClick | null = pending === null ? null : { label: pending.target.label, result: "UNKNOWN" };
     const ms: Record<string, number> = {};
     const timed = async <T>(name: string, work: () => Promise<T> | T): Promise<T> => {
@@ -183,6 +214,18 @@ export const visualRealm: VisualBuild["realm"] = () => {
       const frame = await timed("capture", () => takeFrame(handle, viewport));
       const after = await timed("after", () => ask({ step: "AFTER", look: id }));
       const plan: RevealPlan = after.ok && after.step === "AFTER" ? after.plan : { reveals: [], viewport, nothing: "CHECK_FAILED", withheld: {} };
+      if (read) {
+        const seen = after.ok && after.step === "AFTER" && plan.nothing === null ? await timed("drawings", () => readCard(frame, after.surfaces, viewport.dpr)) : { reading: { entries: [], unsure: [], paymentCards: 0 }, pictures: plan.nothing ?? "CHECK_FAILED" };
+        wipeFrame(frame);
+        const { entries, unsure, paymentCards } = seen.reading;
+        const store = async (): Promise<CardReport["kept"]> => {
+          const got = await ask({ step: "STORE", look: id, nonce: questions.arm(page, `${id}/store`, entries, ASK_TTL_MS) });
+          if (!got.ok || got.step !== "STORE") throw new Error("VAULT_DID_NOT_ANSWER");
+          return got.kept;
+        };
+        // Also when nothing was read: what the last card left behind is not this card's.
+        return { looked: true, verdict: "READ", card: { kept: await timed("store", store), unsure, paymentCards, pictures: seen.pictures }, ms };
+      }
       if (approve?.click !== undefined && was?.source === "drawn") {
         const no = (refused: string): ClickReport => ({ label: was.label, sent: false, refused });
         const same = plan.nothing === null && pixels !== undefined && looksTheSame(pixels.crop, frame, pixels.rect);
@@ -234,14 +277,14 @@ export const visualRealm: VisualBuild["realm"] = () => {
 
   return {
     serve(message, sender, reply) {
-      const m = message as { kind?: unknown; tabId?: number; frameId?: number; documentId?: string; handle?: string; look?: string; nonce?: string; approve?: unknown };
+      const m = message as { kind?: unknown; tabId?: number; frameId?: number; documentId?: string; handle?: string; look?: string; nonce?: string; approve?: unknown; read?: unknown };
       if (m?.kind === "VISUAL_LOOK") {
         // Only the service worker: this extension, no tab, and not one of its pages.
         if (!isFromThisExtension(sender) || sender.tab || isFromSidePanel(sender)) return reply({ looked: false, refused: "SENDER_NOT_ACCEPTED" }), true;
         if (m.approve !== undefined && !isApproval(m.approve)) return reply({ looked: false, refused: "BAD_REQUEST" }), true;
         if (looking) return reply({ looked: false, refused: "ALREADY_LOOKING" }), true;
         looking = true;
-        look({ tabId: m.tabId!, frameId: m.frameId!, documentId: m.documentId! }, m.handle!, isApproval(m.approve) ? m.approve : null)
+        look({ tabId: m.tabId!, frameId: m.frameId!, documentId: m.documentId! }, m.handle!, isApproval(m.approve) ? m.approve : null, m.read === true)
           .catch((e: unknown): LookReport => ({ looked: false, refused: e instanceof Error && /^[A-Z_]{3,40}$/.test(e.message) ? e.message : "CAPTURE_FAILED" }))
           .then((report) => {
             looking = false;
@@ -252,7 +295,7 @@ export const visualRealm: VisualBuild["realm"] = () => {
       if (m?.kind === "VISUAL_COLLECT") {
         const { tabId, frameId, documentId } = identityOf(sender);
         const got = isFromContentScript(sender) ? questions.redeem(m.nonce ?? "", m.look ?? "", { tabId, frameId, documentId }) : null;
-        return reply(got?.released ? { released: true, text: got.payload } : { released: false }), true;
+        return reply(!got?.released ? { released: false } : typeof got.payload === "string" ? { released: true, text: got.payload } : { released: true, entries: got.payload }), true;
       }
       if (m?.kind === "VISUAL_PICTURE") {
         if (!isFromSidePanel(sender) || last === null) return reply(null), true;
