@@ -1,0 +1,220 @@
+{
+ "check": "ADR-0023 egress interception",
+ "at": "2026-12-23T22:48:24.520Z",
+ "environment": {
+  "platform": "win32 10.0.26300",
+  "node": "v26.13.1",
+  "hostedRunner": false
+ },
+ "chrome": "Chrome/159.0.8154.113",
+ "marks": {
+  "everyFailureSendsNothing": true,
+  "onePermittedFrameArrivesOnceUnchanged": true,
+  "thatRunIsClean": true,
+  "everyStartIsStopped": true,
+  "aBlindWatchIsCaught": true,
+  "aLateWatchIsCaught": true
+ },
+ "main": {
+  "chrome": "Chrome/159.0.8154.113",
+  "cases": [
+   {
+    "name": "the reader crashes",
+    "verdict": "BLOCKED",
+    "cause": "READ_FAILED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the reader times out",
+    "verdict": "BLOCKED",
+    "cause": "READ_FAILED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the reader answers in another shape",
+    "verdict": "BLOCKED",
+    "cause": "READ_FAILED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the reader is blind",
+    "verdict": "BLOCKED",
+    "cause": "NOTHING_LEFT",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "a private value is read in every region, three times",
+    "verdict": "BLOCKED",
+    "cause": "NOTHING_LEFT",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the value check throws",
+    "verdict": "BLOCKED",
+    "cause": "VALUE_CHECK_FAILED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the value check recognises every region",
+    "verdict": "BLOCKED",
+    "cause": "NOTHING_LEFT",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the encoder returns nothing",
+    "verdict": "BLOCKED",
+    "cause": "ENCODE_FAILED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the encoder throws",
+    "verdict": "BLOCKED",
+    "cause": "ENCODE_FAILED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the encoder returns another format",
+    "verdict": "BLOCKED",
+    "cause": "ENCODE_FAILED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the encoder keeps metadata",
+    "verdict": "BLOCKED",
+    "cause": "ENCODE_FAILED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the frame was never covered",
+    "verdict": "BLOCKED",
+    "cause": "COVER_NOT_HELD",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "a perfect copy of a verified frame",
+    "verdict": "REFUSED",
+    "cause": "FRAME_NOT_READ_BACK",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "one byte changed after verification",
+    "verdict": "REFUSED",
+    "cause": "FRAME_CHANGED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "a copy of a verified handoff",
+    "verdict": "REFUSED",
+    "cause": "HANDOFF_NOT_VERIFIED",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the vault recognises something in the body",
+    "verdict": "REFUSED",
+    "cause": "VAULT_VALUE_IN_BODY",
+    "requests": 0,
+    "arrivals": 0
+   },
+   {
+    "name": "the vault cannot answer about the body",
+    "verdict": "REFUSED",
+    "cause": "VALUE_CHECK_FAILED",
+    "requests": 0,
+    "arrivals": 0
+   }
+  ],
+  "permitted": {
+   "verdict": "SENT",
+   "second": "ALREADY_SENT",
+   "arrivals": 1,
+   "hashEqual": true,
+   "holdsAValue": false
+  },
+  "parts": [
+   "other",
+   "service_worker",
+   "service_worker",
+   "service_worker",
+   "service_worker",
+   "service_worker",
+   "worker"
+  ],
+  "expected": [
+   "11ecd0b3412a490937b45a9b782c719206e23ec0669cc92cff9d444166f7aa03"
+  ],
+  "verdict": {
+   "clean": true,
+   "reasons": []
+  }
+ },
+ "starts": {
+  "chrome": "Chrome/159.0.8154.113",
+  "rounds": [
+   "offscreen BLOCKED, worker BLOCKED",
+   "offscreen BLOCKED, worker BLOCKED",
+   "offscreen BLOCKED, worker BLOCKED",
+   "offscreen BLOCKED, worker BLOCKED",
+   "offscreen BLOCKED, worker BLOCKED",
+   "offscreen BLOCKED, worker BLOCKED",
+   "offscreen BLOCKED, worker BLOCKED",
+   "offscreen BLOCKED, worker BLOCKED",
+   "offscreen BLOCKED, worker BLOCKED",
+   "offscreen BLOCKED, worker BLOCKED"
+  ],
+  "serviceWorker": [
+   "BLOCKED"
+  ],
+  "verdict": {
+   "clean": true,
+   "reasons": []
+  }
+ },
+ "bad": {
+  "unfiltered": {
+   "chrome": "Chrome/159.0.8154.113",
+   "startupArrivals": 3,
+   "startupSeen": 0,
+   "verdict": {
+    "clean": false,
+    "reasons": [
+     "7 request(s) reached another origin: POST /startup/service-worker, POST /startup/offscreen, POST /startup/worker, GET /canary/<part>",
+     "service_worker: no blocking filter",
+     "service_worker: the filter was not proven",
+     "other: no blocking filter",
+     "other: the filter was not proven",
+     "worker: no blocking filter",
+     "worker: the filter was not proven"
+    ]
+   }
+  },
+  "late": {
+   "chrome": "Chrome/159.0.8154.113",
+   "startupArrivals": 3,
+   "startupSeen": 0,
+   "verdict": {
+    "clean": false,
+    "reasons": [
+     "3 request(s) reached another origin: POST /startup/service-worker, POST /startup/offscreen, POST /startup/worker",
+     "service_worker: attached after it had started",
+     "background_page: attached after it had started"
+    ]
+   }
+  }
+ },
+ "verdict": "PASS"
+}
