@@ -1,0 +1,276 @@
+{
+ "check": "Phase 2 visual build: filling a form from a card",
+ "at": "2026-12-25T21:39:08.336Z",
+ "full": {
+  "readSaid": "Kept privately in this page: name, date of birth, mobile number, Aadhaar number, PAN. The values are not shown here and are not sent. They are forgotten when you leave this tab.",
+  "offered": [
+   "fill-NAME",
+   "fill-DOB",
+   "fill-PHONE",
+   "fill-AADHAAR",
+   "fill-PAN",
+   "again"
+  ],
+  "beforeAnyPress": 0,
+  "afterEach": [
+   [
+    "NAME",
+    "Filled: name. Nothing was submitted.",
+    1
+   ],
+   [
+    "DOB",
+    "Filled: date of birth. Nothing was submitted.",
+    2
+   ],
+   [
+    "PHONE",
+    "Filled: mobile number. Nothing was submitted.",
+    3
+   ],
+   [
+    "AADHAAR",
+    "Filled: Aadhaar number. Nothing was submitted.",
+    4
+   ],
+   [
+    "PAN",
+    "Filled: PAN. Nothing was submitted.",
+    5
+   ]
+  ],
+  "values": {
+   "n": "Ramesh Kumar",
+   "f": "",
+   "d": "12/04/1998",
+   "m": "9000000002",
+   "a": "999941057058",
+   "p": "ABCPE1234F",
+   "o": "",
+   "k": ""
+  },
+  "got": {
+   "submits": 0,
+   "clicks": 0,
+   "events": {
+    "n:input": 1,
+    "n:change": 1,
+    "d:input": 1,
+    "d:change": 1,
+    "m:input": 1,
+    "m:change": 1,
+    "a:input": 1,
+    "a:change": 1,
+    "p:input": 1,
+    "p:change": 1
+   }
+  },
+  "panelHasAValue": false,
+  "clickWhileWaiting": {
+   "approved": {
+    "ok": false,
+    "refused": "VALUES_NOT_COMPARED"
+   },
+   "sent": false,
+   "clicks": 0,
+   "submits": 0
+  },
+  "afterNo": "",
+  "typedStays": true,
+  "waitingAfter": 0,
+  "clickAfterwards": {
+   "approved": {
+    "ok": true,
+    "id": "v1"
+   },
+   "sent": true,
+   "clicks": 1,
+   "submits": 1
+  },
+  "dateField": "1998-04-12",
+  "autoSubmitSaid": "Filled: mobile number. Nothing was submitted.",
+  "autoSubmit": {
+   "value": "9000000002",
+   "submits": 0
+  },
+  "slowAnswer": {
+   "panel": "Kept privately",
+   "page": 5
+  }
+ },
+ "notOffered": [
+  {
+   "name": "not empty",
+   "expect": "ALREADY_FILLED",
+   "got": "ALREADY_FILLED",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "display none",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "see-through",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "outside the window",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "one pixel big",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "under a sheet",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "read only",
+   "expect": "LOCKED",
+   "got": "LOCKED",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "disabled",
+   "expect": "LOCKED",
+   "got": "LOCKED",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "two of them",
+   "expect": "SEVERAL_FIELDS",
+   "got": "SEVERAL_FIELDS",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "another person's",
+   "expect": "NO_FIELD",
+   "got": "NO_FIELD",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "a form for another site",
+   "expect": "LEAVES_THE_SITE",
+   "got": "LEAVES_THE_SITE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  }
+ ],
+ "changed": [
+  {
+   "name": "it became another field",
+   "expect": "FIELD_CHANGED",
+   "got": "FIELD_CHANGED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "replaced by a twin",
+   "expect": "FIELD_CHANGED",
+   "got": "FIELD_CHANGED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "the person typed in it",
+   "expect": "ALREADY_FILLED",
+   "got": "ALREADY_FILLED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "covered",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "the form was turned to another site",
+   "expect": "LEAVES_THE_SITE",
+   "got": "LEAVES_THE_SITE",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "it takes only five letters now",
+   "expect": "TOO_LONG_FOR_THE_FIELD",
+   "got": "TOO_LONG_FOR_THE_FIELD",
+   "same": true,
+   "pass": true
+  }
+ ],
+ "misuse": {
+  "offered": 1,
+  "anotherOffer": "NOT_OFFERED",
+  "anOldOffer": "NOT_OFFERED",
+  "stillEmpty": true,
+  "malformed": "BAD_REQUEST",
+  "first": true,
+  "theSameTwice": "NOT_OFFERED",
+  "offeredAgain": 0,
+  "emptyAfterTwice": true,
+  "afterAnotherTab": "NO_CARD",
+  "emptyAfterAnotherTab": true,
+  "linesInAnotherTab": 0,
+  "stillWaits": [
+   "yes-PHONE",
+   "no-PHONE"
+  ]
+ },
+ "emptyReads": [],
+ "chrome": "Chrome/159.0.8154.113",
+ "leaks": [],
+ "marks": {
+  "offersExactlyFive": true,
+  "nothingWithoutAPress": true,
+  "onePressOneField": true,
+  "everyValueRight": true,
+  "oneInputOneChangeEach": true,
+  "nothingSubmittedOrClicked": true,
+  "noClickWhileWaiting": true,
+  "noClears": true,
+  "clickAfterComparing": true,
+  "dateFieldGetsItsForm": true,
+  "aFormThatSubmitsItselfIsStopped": true,
+  "anOldAnswerIsNotShown": true,
+  "notOffered": true,
+  "changed": true,
+  "misuse": true,
+  "waitsAfterAnotherTab": true,
+  "noValueElsewhere": true
+ },
+ "verdict": "PASS"
+}

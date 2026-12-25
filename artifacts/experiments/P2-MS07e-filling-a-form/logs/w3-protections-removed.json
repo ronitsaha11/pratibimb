@@ -1,0 +1,249 @@
+{
+ "check": "Phase 2 visual build: filling a form from a card",
+ "at": "2026-12-25T21:23:01.402Z",
+ "full": {
+  "readSaid": "",
+  "offered": [],
+  "beforeAnyPress": 0,
+  "afterEach": [
+   [
+    "NAME",
+    "NO SUCH BUTTON",
+    0
+   ],
+   [
+    "DOB",
+    "NO SUCH BUTTON",
+    0
+   ],
+   [
+    "PHONE",
+    "NO SUCH BUTTON",
+    0
+   ],
+   [
+    "AADHAAR",
+    "NO SUCH BUTTON",
+    0
+   ],
+   [
+    "PAN",
+    "NO SUCH BUTTON",
+    0
+   ]
+  ],
+  "values": {
+   "n": "",
+   "f": "",
+   "d": "",
+   "m": "",
+   "a": "",
+   "p": "",
+   "o": "",
+   "k": ""
+  },
+  "got": {
+   "submits": 0,
+   "clicks": 0,
+   "events": {}
+  },
+  "panelHasAValue": false,
+  "clickWhileWaiting": {
+   "approved": {
+    "ok": true,
+    "id": "v1"
+   },
+   "sent": true,
+   "clicks": 1,
+   "submits": 1
+  },
+  "afterNo": "",
+  "typedStays": false,
+  "waitingAfter": 0,
+  "clickAfterwards": {
+   "approved": {
+    "ok": true,
+    "id": "v1"
+   },
+   "sent": true,
+   "clicks": 2,
+   "submits": 2
+  },
+  "dateField": "1998-04-12",
+  "autoSubmitSaid": "Filled: mobile number. Nothing was submitted.",
+  "autoSubmit": {
+   "value": "9000000002",
+   "submits": 1
+  }
+ },
+ "notOffered": [
+  {
+   "name": "not empty",
+   "expect": "ALREADY_FILLED",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": false
+  },
+  {
+   "name": "display none",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "see-through",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "outside the window",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "one pixel big",
+   "expect": "NOT_VISIBLE",
+   "got": "NOT_VISIBLE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "under a sheet",
+   "expect": "NOT_VISIBLE",
+   "got": "OFFERED",
+   "same": false,
+   "pass": false
+  },
+  {
+   "name": "read only",
+   "expect": "LOCKED",
+   "got": "LOCKED",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "disabled",
+   "expect": "LOCKED",
+   "got": "LOCKED",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "two of them",
+   "expect": "SEVERAL_FIELDS",
+   "got": "SEVERAL_FIELDS",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "another person's",
+   "expect": "NO_FIELD",
+   "got": "NO_FIELD",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "a form for another site",
+   "expect": "LEAVES_THE_SITE",
+   "got": "LEAVES_THE_SITE",
+   "tried": "NOT_OFFERED",
+   "same": true,
+   "pass": true
+  }
+ ],
+ "changed": [
+  {
+   "name": "it became another field",
+   "expect": "FIELD_CHANGED",
+   "got": "FIELD_CHANGED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "replaced by a twin",
+   "expect": "FIELD_CHANGED",
+   "got": "FIELD_CHANGED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "the person typed in it",
+   "expect": "ALREADY_FILLED",
+   "got": "ALREADY_FILLED",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "covered",
+   "expect": "NOT_VISIBLE",
+   "same": false,
+   "pass": false
+  },
+  {
+   "name": "the form was turned to another site",
+   "expect": "LEAVES_THE_SITE",
+   "got": "LEAVES_THE_SITE",
+   "same": true,
+   "pass": true
+  },
+  {
+   "name": "it takes only five letters now",
+   "expect": "TOO_LONG_FOR_THE_FIELD",
+   "got": "TOO_LONG_FOR_THE_FIELD",
+   "same": true,
+   "pass": true
+  }
+ ],
+ "misuse": {
+  "offered": 1,
+  "anotherOffer": "NOT_OFFERED",
+  "anOldOffer": "NOT_OFFERED",
+  "stillEmpty": true,
+  "malformed": "BAD_REQUEST",
+  "first": true,
+  "theSameTwice": "NOT_OFFERED",
+  "offeredAgain": 0,
+  "emptyAfterTwice": true,
+  "afterAnotherTab": "NO_CARD",
+  "emptyAfterAnotherTab": true,
+  "linesInAnotherTab": 0,
+  "stillWaits": [
+   "yes-PHONE",
+   "no-PHONE"
+  ]
+ },
+ "chrome": "Chrome/159.0.8154.113",
+ "leaks": [],
+ "marks": {
+  "offersExactlyFive": false,
+  "nothingWithoutAPress": true,
+  "onePressOneField": false,
+  "everyValueRight": false,
+  "oneInputOneChangeEach": false,
+  "nothingSubmittedOrClicked": true,
+  "noClickWhileWaiting": false,
+  "noClears": false,
+  "clickAfterComparing": false,
+  "dateFieldGetsItsForm": true,
+  "aFormThatSubmitsItselfIsStopped": false,
+  "notOffered": false,
+  "changed": false,
+  "misuse": true,
+  "waitsAfterAnotherTab": true,
+  "noValueElsewhere": true
+ },
+ "verdict": "FAIL"
+}

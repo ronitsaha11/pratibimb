@@ -131,8 +131,15 @@ spot a wrong character. **How the person checks the value is not decided here.**
 
 **Update, 2026-12-26 (P2-MS07d).** `STORE` is built in the visual build. An entry is a class and a value, and nothing else: no box
 and no frame id cross, because nothing needs them. Every line is read from two crops, and a value counts only when both agree.
-On 48 held-out made-up cards 163 of 176 values were kept, and none was wrong. How the person checks a value is still open,
-so nothing uses one yet.
+On 48 held-out made-up cards 163 of 176 values were kept, and none was wrong. How the person checks a value is decided below.
+
+**Decided by the co-owner slazyverse, 2026-12-26 (P2-MS07e): the person checks a value in the form.** One press fills one field,
+through Phase 1's binder. The value then stands beside the card, where the person can compare every character, and says yes or
+no. *No* empties the field. Until every filled field is answered, the extension clicks nothing on the page, so it never sends a
+value that nobody compared. The panel never shows a value, which keeps ADR-0014 as it is.
+
+**What that means:** the page can read a value as soon as it is in the field, before the person has compared it. The page
+already holds the picture of the card.
 
 ## 5. Tests required
 
