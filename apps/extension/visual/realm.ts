@@ -5,8 +5,12 @@
  *     → cover everything but the proven labels (ADR-0019)
  *     → encode, read every label back, ask the vault, cover more or block (ADR-0024) → keep the result for the panel
  *
- * AND THEN IT STOPS. Nothing is sent, and nothing is clicked. A person may choose one button, and then all of this runs
- * once more to see whether that button is still the same one.
+ * NOTHING IS SENT. A person may choose one button, and then all of this runs once more to see whether that button is still
+ * the same one. If the person also asked for a click, it gets exactly one, through the gate (`click.ts`).
+ *
+ * A CLICK ON A DRAWN BUTTON CANNOT WAIT FOR ALL THAT. A canvas can be redrawn, and no script can see it happen. So the word's
+ * own pixels are kept from the picture the person chose it in. They are compared as soon as the new frame is there, and the
+ * click follows at once. That frame is shown to nobody.
  *
  * WHAT A DRAWING SAYS is compared with our word list here and dropped. A drawn word stays covered in the picture.
  * The verified picture is kept only so that the person can see what would be
@@ -15,14 +19,15 @@
  * THE RAW FRAME IS ONE BUFFER, covered in place. The canvas it was drawn on is emptied at once, and the track is
  * stopped whatever happens.
  */
-import { WEBP_QUALITY, plainWebp, verifyByReadingBack, type HeldLiteral, type PixelRect, type ReadBackFrame, type Rect, type RevealPlan, type RgbaFrame, type ShownRegion } from "@pratibimb/privacy";
+import { WEBP_QUALITY, plainWebp, verifyByReadingBack, type HeldLiteral, type PixelRect, type ReadBackFrame, type Rect, isActionWord, revealWordFor, wipeFrame, type RevealPlan, type RgbaFrame, type ShownRegion } from "@pratibimb/privacy";
 import { coverFrame } from "../host-lib/default-mask";
 import { identityOf, isFromContentScript, isFromSidePanel, isFromThisExtension } from "../host-lib/messages";
 import { TEXT_READER_WORKER_SCRIPT } from "../host-lib/text-reader-pin";
 import { createTr01Host, spawnTr01Worker } from "../host-lib/tr01-host";
 import { createReleaseAuthority } from "../host-lib/value-release";
-import { isApproval, type Approval, type FromPage, type LookReport, type ToPage, type VisualBuild } from "./contract";
-import { findAgain, inFrame, MAX_LINES, onlySurfaces, targetsOf, type VisualTarget } from "./targets";
+import { clickOnce } from "./click";
+import { isApproval, type AfterClick, type Approval, type ClickReport, type FromPage, type LookReport, type ToPage, type View, type VisualBuild } from "./contract";
+import { cropOf, findAgain, goneAfter, inFrame, looksTheSame, MAX_LINES, onlySurfaces, targetsOf, type VisualTarget } from "./targets";
 
 interface Page {
   readonly tabId: number;
@@ -122,10 +127,13 @@ export const visualRealm: VisualBuild["realm"] = () => {
   let looking = false;
   let last: ReadBackFrame | null = null;
   /** The buttons of the last picture. Gone as soon as another look starts, so an approval works once. */
-  let offered: { readonly look: string; readonly documentId: string; readonly targets: readonly VisualTarget[] } | null = null;
+  let offered: { readonly look: string; readonly documentId: string; readonly targets: readonly VisualTarget[]; readonly pixels: ReadonlyMap<string, { readonly rect: PixelRect; readonly crop: RgbaFrame }> } | null = null;
+
+  /** A click whose result only a picture can show. The next look answers it, and it is asked once. */
+  let clicked: { readonly target: VisualTarget; readonly documentId: string; readonly view: View } | null = null;
 
   /** The words drawn in the page's canvases and images. A failure finds no button. It never uncovers or blocks anything. */
-  async function readDrawings(frame: RgbaFrame, surfaces: readonly Rect[], scale: number): Promise<{ readonly drawn: readonly { text: string; rect: PixelRect }[]; readonly drawings: number | string }> {
+  async function readDrawings(frame: RgbaFrame, surfaces: readonly Rect[], scale: number): Promise<{ readonly drawn: readonly { text: string; rect: PixelRect; crop?: RgbaFrame }[]; readonly drawings: number | string }> {
     const places = surfaces.map((s) => inFrame(s, scale, frame)).filter((s): s is PixelRect => s !== null);
     if (places.length === 0) return { drawn: [], drawings: 0 };
     const only = onlySurfaces(frame, places);
@@ -135,7 +143,8 @@ export const visualRealm: VisualBuild["realm"] = () => {
       if (found.detections.length > MAX_LINES) return { drawn: [], drawings: "TOO_MANY_LINES" };
       const rects = found.detections.map((d) => inFrame(d, 1, frame)).filter((r): r is PixelRect => r !== null);
       const texts = rects.length === 0 ? [] : await inTime(reader.read(only, rects), ASK_TTL_MS, "READER_TIMEOUT");
-      return { drawn: rects.map((rect, i) => ({ rect, text: texts[i] ?? "" })), drawings: places.length };
+      // Only the pixels of a word of our own list are kept.
+      return { drawn: rects.map((rect, i) => ({ rect, text: texts[i] ?? "", ...(isActionWord(revealWordFor(texts[i] ?? "")) ? { crop: cropOf(frame, rect) } : {}) })), drawings: places.length };
     } catch {
       return { drawn: [], drawings: "DRAWINGS_NOT_READ" };
     } finally {
@@ -147,8 +156,13 @@ export const visualRealm: VisualBuild["realm"] = () => {
     const id = crypto.randomUUID();
     // Spent here, whatever happens next (ADR-0018 §2.3).
     const was = approve !== null && offered?.look === approve.look && offered.documentId === page.documentId ? (offered.targets.find((t) => t.id === approve.id) ?? null) : null;
+    const pixels = was === null ? undefined : offered?.pixels.get(was.id);
     offered = null;
     if (approve !== null && was === null) return { looked: false, refused: "UNKNOWN_BUTTON" };
+    if (approve?.click === "UNAVAILABLE" && was?.source === "drawn") return { looked: false, refused: "BAD_REQUEST" };
+    const pending = clicked;
+    clicked = null;
+    const unseen: AfterClick | null = pending === null ? null : { label: pending.target.label, result: "UNKNOWN" };
     const ms: Record<string, number> = {};
     const timed = async <T>(name: string, work: () => Promise<T> | T): Promise<T> => {
       const t = performance.now();
@@ -169,11 +183,26 @@ export const visualRealm: VisualBuild["realm"] = () => {
       const frame = await timed("capture", () => takeFrame(handle, viewport));
       const after = await timed("after", () => ask({ step: "AFTER", look: id }));
       const plan: RevealPlan = after.ok && after.step === "AFTER" ? after.plan : { reveals: [], viewport, nothing: "CHECK_FAILED", withheld: {} };
+      if (approve?.click !== undefined && was?.source === "drawn") {
+        const no = (refused: string): ClickReport => ({ label: was.label, sent: false, refused });
+        const same = plan.nothing === null && pixels !== undefined && looksTheSame(pixels.crop, frame, pixels.rect);
+        wipeFrame(frame);
+        const click = async (): Promise<ClickReport> => {
+          if (plan.nothing !== null) return no(plan.nothing);
+          if (!same) return no("LOOKS_DIFFERENT");
+          const aimed = await timed("aim", () => ask({ step: "AIM", look: id, targets: [was], was: { look: approve.look, id: was.id, now: was.id, click: true } }));
+          if (!aimed.ok || aimed.step !== "AIM" || aimed.same !== true) return no(aimed.ok && aimed.step === "AIM" ? (aimed.same as string | null) ?? "NOT_CHECKED" : "NOT_CHECKED");
+          return timed("click", () => clickOnce({ ask, page, look: id, target: was, expect: "GONE" }));
+        };
+        const report = await click();
+        if (report.sent !== false) clicked = { target: was, documentId: page.documentId, view: viewport };
+        return { looked: true, verdict: "ACTED", clicked: report, after: unseen, ms };
+      }
       // While the frame still has its pixels, and only when the page could be measured at all.
       const { drawn, drawings } = after.ok && after.step === "AFTER" && plan.nothing === null ? await timed("drawings", () => readDrawings(frame, after.surfaces, viewport.dpr)) : { drawn: [], drawings: 0 };
       const covered = coverFrame({ frame, plan, geometry: { dpr: viewport.dpr, zoom: 1, viewportCss: { w: viewport.w, h: viewport.h }, captureSize: { w: frame.width, h: frame.height }, scroll: { x: 0, y: 0 }, origin: "" } });
-      if (covered.outcome === "REFUSED") return { looked: true, verdict: "BLOCKED", reason: covered.code, attempts: 0, ms };
-      if (covered.nothing !== null) return { looked: true, verdict: "BLOCKED", reason: covered.nothing, attempts: 0, ms };
+      if (covered.outcome === "REFUSED") return { looked: true, verdict: "BLOCKED", reason: covered.code, after: unseen, attempts: 0, ms };
+      if (covered.nothing !== null) return { looked: true, verdict: "BLOCKED", reason: covered.nothing, after: unseen, attempts: 0, ms };
       const shown: ShownRegion[] = covered.regions.flatMap((r) => r.pixelRects.map((rect) => ({ word: r.word, rect, ...(r.pixelRects.length > 1 ? { partial: true } : {}) })));
       const holdsSurvivor = async (text: string): Promise<HeldLiteral> => {
         const nonce = questions.arm(page, id, text, ASK_TTL_MS);
@@ -182,17 +211,21 @@ export const visualRealm: VisualBuild["realm"] = () => {
         return got.held ? { held: true, piiClass: got.piiClass as never } : { held: false };
       };
       const out = await timed("verify", () => verifyByReadingBack({ frame, shown, ports: { encode, read: (f, rects) => reader.read(f, rects), holdsSurvivor } }));
-      if (out.verdict === "BLOCKED") return { looked: true, verdict: "BLOCKED", reason: out.reason, attempts: out.report.attempts, ms };
+      if (out.verdict === "BLOCKED") return { looked: true, verdict: "BLOCKED", reason: out.reason, after: unseen, attempts: out.report.attempts, ms };
       const found = targetsOf({ shown: out.frame.shown, drawn, scale: viewport.dpr });
       const again = was === null ? null : findAgain(was, found);
-      const aimed = await timed("aim", () => ask({ step: "AIM", look: id, targets: found, was: approve !== null && again?.ok ? { ...approve, now: again.target.id } : null }));
+      const aimed = await timed("aim", () => ask({ step: "AIM", look: id, targets: found, was: approve !== null && again?.ok ? { look: approve.look, id: approve.id, now: again.target.id, click: approve.click !== undefined } : null }));
       const targets = aimed.ok && aimed.step === "AIM" ? found.filter((t) => aimed.buttons.includes(t.id)) : [];
       const same = again === null ? null : !again.ok ? again.refused : aimed.ok && aimed.step === "AIM" ? (aimed.same ?? "NOT_CHECKED") : "NOT_CHECKED";
       const approved = same === null ? null : same === true && again?.ok ? ({ ok: true, id: again.target.id } as const) : ({ ok: false, refused: same === true ? "NOT_CHECKED" : same } as const);
-      offered = { look: id, documentId: page.documentId, targets };
+      const gone = pending === null ? null : { label: pending.target.label, result: goneAfter(pending, { documentId: page.documentId, view: viewport, targets: found, drawings }) };
+      const expect = approve?.click;
+      const click = expect !== undefined && approved?.ok && again?.ok ? await timed("click", () => clickOnce({ ask, page, look: id, target: again.target, expect })) : null;
+      if (click !== null && click.sent !== false && expect === "GONE") clicked = { target: again!.ok ? again!.target : was!, documentId: page.documentId, view: viewport };
+      offered = { look: id, documentId: page.documentId, targets, pixels: new Map(targets.flatMap((t) => drawn.flatMap((d) => (t.source === "drawn" && d.crop && d.rect.x === Math.round(t.rect.x * viewport.dpr) && d.rect.y === Math.round(t.rect.y * viewport.dpr) ? [[t.id, { rect: d.rect, crop: d.crop }] as const] : [])))) };
       last = out.frame;
       const area = out.frame.shown.reduce((n, s) => n + s.rect.w * s.rect.h, 0);
-      return { looked: true, verdict: "VERIFIED", words: out.frame.shown.map((s) => s.word), buttons: { look: id, viewport: { w: viewport.w, h: viewport.h }, targets, not: aimed.ok && aimed.step === "AIM" ? aimed.not : {}, drawings, approved }, attempts: out.report.attempts, shownShare: +(area / (frame.width * frame.height)).toFixed(4), bytes: out.frame.bytes.length, ms };
+      return { looked: true, verdict: "VERIFIED", words: out.frame.shown.map((s) => s.word), buttons: { look: id, viewport: { w: viewport.w, h: viewport.h }, targets, not: aimed.ok && aimed.step === "AIM" ? aimed.not : {}, drawings, approved, clicked: click }, after: gone, attempts: out.report.attempts, shownShare: +(area / (frame.width * frame.height)).toFixed(4), bytes: out.frame.bytes.length, ms };
     } finally {
       questions.revokeAll();
       void ask({ step: "END", look: id }).catch(() => undefined);

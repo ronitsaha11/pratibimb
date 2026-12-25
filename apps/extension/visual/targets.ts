@@ -17,7 +17,7 @@ export interface VisualTarget {
   readonly source: TargetSource;
   readonly rect: Rect;
 }
-export type StillThereRefusal = "GONE" | "MOVED" | "PAGE_CHANGED" | "ANOTHER_ELEMENT" | "NOT_CHECKED";
+export type StillThereRefusal = "GONE" | "MOVED" | "PAGE_CHANGED" | "ANOTHER_ELEMENT" | "LOOKS_DIFFERENT" | "NOT_CHECKED";
 
 export const MAX_TARGETS = 50;
 /** A page with more drawings than this, or a drawing with more lines, is not searched further. */
@@ -25,6 +25,26 @@ export const MAX_SURFACES = 20;
 export const MAX_LINES = 100;
 /** ADR-0005's tolerances, as ADR-0018 §2.3 names them. */
 export const SAME_PLACE = Object.freeze({ centreShiftPx: 2, iou: 0.8 });
+
+/** Everything about a view that moves words without a click. */
+export interface Placed {
+  readonly w: number;
+  readonly h: number;
+  readonly dpr: number;
+  readonly scrollX: number;
+  readonly scrollY: number;
+}
+/**
+ * Is the clicked button gone? Only a picture of the same document, of the same view, in which such a button COULD have been
+ * read, can say so. A word that is elsewhere now is not gone.
+ */
+export function goneAfter(was: { readonly target: VisualTarget; readonly documentId: string; readonly view: Placed }, now: { readonly documentId: string; readonly view: Placed; readonly targets: readonly VisualTarget[]; readonly drawings: number | string }): "CONFIRMED" | "NOT_CONFIRMED" | "UNKNOWN" {
+  const still = (["w", "h", "dpr", "scrollX", "scrollY"] as const).every((k) => was.view[k] === now.view[k]);
+  if (was.documentId !== now.documentId || !still) return "UNKNOWN";
+  if (was.target.source === "drawn" && !(typeof now.drawings === "number" && now.drawings > 0)) return "UNKNOWN";
+  const again = findAgain(was.target, now.targets);
+  return !again.ok && again.refused === "GONE" ? "CONFIRMED" : "NOT_CONFIRMED";
+}
 
 export const overlap = (a: Rect, b: Rect): number => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 export const contains = (outer: Rect, inner: Rect, slack = 0): boolean => inner.x >= outer.x - slack && inner.y >= outer.y - slack && inner.x + inner.w <= outer.x + outer.w + slack && inner.y + inner.h <= outer.y + outer.h + slack;
@@ -44,6 +64,21 @@ export function onlySurfaces(frame: RgbaFrame, surfaces: readonly PixelRect[]): 
     rgba.set(frame.rgba.subarray(from, from + s.w * 4), from);
   }
   return { width: frame.width, height: frame.height, rgba };
+}
+
+/** The pixels of one word, copied out of a frame. */
+export function cropOf(frame: RgbaFrame, r: PixelRect): RgbaFrame {
+  const rgba = new Uint8ClampedArray(r.w * r.h * 4);
+  for (let y = 0; y < r.h; y += 1) rgba.set(frame.rgba.subarray(((r.y + y) * frame.width + r.x) * 4, ((r.y + y) * frame.width + r.x + r.w) * 4), y * r.w * 4);
+  return { width: r.w, height: r.h, rgba };
+}
+/** How far one colour of one pixel may be off. Not one pixel may be further: an "l" for an "i" is a handful of pixels. */
+export const SAME_PIXEL = 48;
+/** Does this place look exactly as it did when the person chose it? Quick, so that a click can follow at once. */
+export function looksTheSame(was: RgbaFrame, frame: RgbaFrame, r: PixelRect): boolean {
+  if (r.x < 0 || r.y < 0 || r.x + r.w > frame.width || r.y + r.h > frame.height || was.width !== r.w || was.height !== r.h) return false;
+  const now = cropOf(frame, r).rgba;
+  return now.length > 0 && now.every((v, i) => Math.abs(v - was.rgba[i]!) <= SAME_PIXEL);
 }
 
 /** A box of the page, in whole pixels of the frame, or `null` when nothing of it is inside. */

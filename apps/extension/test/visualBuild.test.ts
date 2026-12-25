@@ -49,7 +49,7 @@ describe("what a product bundle has of it", () => {
     }
   });
   it("has no way to send a frame, in any of its files", () => {
-    for (const f of ["contract", "present", "worker", "realm", "page", "panel", "targets"]) expect(read(`../visual/${f}.ts`), f).not.toMatch(/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|readBackSend|@pratibimb\/egress|chrome\.storage|localStorage|indexedDB|console\./);
+    for (const f of ["contract", "present", "worker", "realm", "page", "panel", "targets", "click"]) expect(read(`../visual/${f}.ts`), f).not.toMatch(/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|readBackSend|@pratibimb\/egress|chrome\.storage|localStorage|indexedDB|console\./);
   });
 });
 
@@ -168,6 +168,7 @@ describe("an approval", () => {
   const look = "12345678-1234-1234-1234-123456789abc";
   it("is a look and an id, and nothing that could name anything else", async () => {
     expect(isApproval({ look, id: "v3" })).toBe(true);
+    expect([isApproval({ look, id: "v3", click: "GONE" }), isApproval({ look, id: "v3", click: "UNAVAILABLE" }), isApproval({ look, id: "v3", click: true }), isApproval({ look, id: "v3", click: "CONFIRMED" })]).toEqual([true, true, false, false]);
     for (const a of [null, "v3", {}, { look }, { look, id: "e3" }, { look, id: "v0" }, { look, id: "v100" }, { look: "Submit", id: "v1" }, { look, id: "#submit" }]) expect(isApproval(a), JSON.stringify(a)).toBe(false);
   });
   it("asks for no picture when it is malformed, and passes on only its two fields", async () => {

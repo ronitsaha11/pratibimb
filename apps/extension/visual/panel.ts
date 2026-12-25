@@ -5,10 +5,11 @@
  * policy lets no page load an image from anywhere. The text here is ours. Page text has no way into it.
  *
  * THE BUTTONS FOUND are outlined and numbered HERE, on the panel's own copy. The verified bytes stay as they were. Choosing
- * one asks for one new picture and an answer: still the same button, or not. NOTHING IS CLICKED.
+ * one asks for one new picture and an answer: still the same button, or not. Only then can the person ask for a click, and
+ * says first what it should do. That press takes its own new picture, and clicks at most once.
  */
 import { VISUAL_BUILD_NAME } from "../host-lib/build-kind";
-import type { Approval, Buttons, LookReport, VisualBuild } from "./contract";
+import type { AfterClick, Approval, Buttons, ClickReport, Expectation, LookReport, VisualBuild } from "./contract";
 
 const ABOUT = "Phase 2 development build. When you press the button, it takes one picture of this page, covers everything it cannot prove is safe, and checks the result.";
 const PRIVACY = "Nothing is sent anywhere. The picture stays on this computer and is replaced by the next one.";
@@ -32,7 +33,16 @@ const NOT_THE_SAME: Readonly<Record<string, string>> = {
   MOVED: "It has moved.",
   PAGE_CHANGED: "The page has changed since you saw it.",
   ANOTHER_ELEMENT: "Something else is in its place.",
+  LOOKS_DIFFERENT: "It does not look the same any more.",
 };
+
+const clickSaid = (c: ClickReport): string => {
+  if (c.sent === false) return `Refused: ${c.label}. ${NOT_THE_SAME[c.refused] ?? "The last check before the click failed."} Nothing was clicked.`;
+  if (c.sent === "UNKNOWN") return `${c.label} may have been clicked. The page did not answer.`;
+  return `Clicked ${c.label} once. ${{ CONFIRMED: "It became unavailable, as you expected.", NOT_CONFIRMED: "It did not become unavailable, so the expected result did not happen.", UNKNOWN: "Whether it worked could not be established.", LOOK_AGAIN: "To see whether it is gone, press “Show what would be shared”." }[c.result]}`;
+};
+const afterSaid = (a: AfterClick | null): string =>
+  a === null ? "" : `${{ CONFIRMED: `${a.label} is gone, as you expected.`, NOT_CONFIRMED: `${a.label} is still there, so the expected result did not happen.`, UNKNOWN: `Whether the click on ${a.label} worked could not be established.` }[a.result]} `;
 
 /** Outlines and numbers, over the panel's copy of the picture. */
 function outline(canvas: HTMLCanvasElement, { targets, viewport }: Buttons, chosen: string | null): void {
@@ -68,18 +78,33 @@ export const visualPanel: VisualBuild["panel"] = () => {
   const choice = make("p", "visual-choice");
   choice.setAttribute("role", "status");
   const list = make("ol", "visual-buttons");
-  box.append(make("legend", "visual-title", "Picture of this page"), button, status, choice, canvas, list);
+  const act = make("div", "visual-act");
+  box.append(make("legend", "visual-title", "Picture of this page"), button, status, choice, act, canvas, list);
   document.getElementById("consent")?.before(box);
 
   const busy = (on: boolean): void => {
     button.disabled = on;
-    for (const b of Array.from(list.querySelectorAll("button"))) b.disabled = on;
+    for (const b of Array.from(box.querySelectorAll<HTMLButtonElement | HTMLSelectElement>("li button, #visual-act button, #visual-act select"))) b.disabled = on;
   };
-  const offer = ({ look, targets, approved }: Buttons, label: string | null): void => {
-    choice.textContent =
-      approved === null
+  /** After "still the same": what should it do, and then one press for one click. */
+  const offerClick = (look: string, id: string, label: string, drawn: boolean): void => {
+    const should = make("select", "visual-expect");
+    const options: readonly (readonly [Expectation, string])[] = [...(drawn ? [] : [["UNAVAILABLE", "It becomes unavailable (greyed out)"] as const]), ["GONE", "It goes away"]];
+    should.append(...options.map(([value, text]) => Object.assign(document.createElement("option"), { value, textContent: text })));
+    const ask = make("label", "visual-expect-label", "What should clicking it do? ");
+    ask.append(should);
+    const once = make("button", "visual-click", `Click ${label} once`);
+    once.type = "button";
+    once.addEventListener("click", () => run({ look, id, click: should.value as Expectation }, label));
+    act.replaceChildren(ask, once);
+  };
+  const offer = ({ look, targets, approved, clicked }: Buttons, after: AfterClick | null, label: string | null): void => {
+    if (approved?.ok && clicked === null) offerClick(look, approved.id, label ?? "", targets.some((t) => t.id === approved.id && t.source === "drawn"));
+    choice.textContent = afterSaid(after) + (
+      clicked !== null ? clickSaid(clicked)
+      : approved === null
         ? targets.length === 0 ? "No button was found." : `${targets.length === 1 ? "One button was" : `${targets.length} buttons were`} found. Choose one to check that it is still there.`
-        : approved.ok ? `${label} is still the same button, in the same place. This build stops here: nothing was clicked.` : `Refused: ${label}. ${NOT_THE_SAME[approved.refused] ?? "It could not be checked."} Nothing was clicked.`;
+        : approved.ok ? `${label} is still the same button, in the same place. Nothing was clicked yet.` : `Refused: ${label}. ${NOT_THE_SAME[approved.refused] ?? "It could not be checked."} Nothing was clicked.`);
     list.replaceChildren(
       ...targets.map((t) => {
         const item = document.createElement("li");
@@ -102,7 +127,12 @@ export const visualPanel: VisualBuild["panel"] = () => {
       const report = ((await chrome.runtime.sendMessage({ kind: "VISUAL_LOOK_REQUEST", ...(approve === null ? {} : { approve }) })) ?? { looked: false, refused: "NO_ANSWER" }) as LookReport;
       // The old picture is gone, and its buttons with it.
       list.replaceChildren();
-      if (!report.looked || report.verdict === "BLOCKED") choice.textContent = label === null ? "" : `Refused: ${label}. It could not be checked. Nothing was clicked.`;
+      act.replaceChildren();
+      if (!report.looked || report.verdict === "BLOCKED") choice.textContent = (report.looked ? afterSaid(report.after) : "") + (label === null ? "" : `Refused: ${label}. It could not be checked. Nothing was clicked.`);
+      if (report.looked && report.verdict === "ACTED") {
+        choice.textContent = afterSaid(report.after) + clickSaid(report.clicked);
+        return void (status.textContent = "One new picture was compared with the last one and thrown away. Nothing has been sent.");
+      }
       if (!report.looked) return void (status.textContent = REFUSED[report.refused] ?? `Could not take a picture (${report.refused}).`);
       if (report.verdict === "BLOCKED") return void (status.textContent = `${BLOCKED[report.reason] ?? `The check stopped it (${report.reason}).`} Nothing would be shared.`);
       const picture = (await chrome.runtime.sendMessage({ target: "offscreen", kind: "VISUAL_PICTURE" })) as { webp: string; width: number; height: number } | null;
@@ -112,7 +142,7 @@ export const visualPanel: VisualBuild["panel"] = () => {
       canvas.getContext("2d")!.drawImage(bitmap, 0, 0);
       bitmap.close();
       outline(canvas, report.buttons, report.buttons.approved?.ok ? report.buttons.approved.id : null);
-      offer(report.buttons, label);
+      offer(report.buttons, report.after, label);
       canvas.setAttribute("aria-label", `The covered page. Readable: ${report.words.join(", ")}.`);
       status.textContent = `Checked. Only ${report.words.length === 1 ? "this label is" : `these ${report.words.length} labels are`} readable: ${report.words.join(", ")}. Nothing has been sent.`;
     })()

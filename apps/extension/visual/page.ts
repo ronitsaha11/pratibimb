@@ -11,8 +11,10 @@
  * WHAT GOES OUT is listed words, rectangles, ids, a boolean and a class. The text it is asked about comes in as a reply
  * to its own question, and is never repeated.
  */
-import { classifyObserved, createVault, planReveals, type FrameReading, type Rect, type Vault } from "@pratibimb/privacy";
+import { createPageAgent, type PageAgent } from "@pratibimb/extension-transport";
+import { classifyObserved, createVault, planReveals, revealWordFor, type FrameReading, type Rect, type Vault } from "@pratibimb/privacy";
 import { observedFieldsFromDom } from "../host-lib/page-privacy-boundary";
+import { domPageSurface, roleOf, textWithoutValues } from "../host-lib/page-surface-dom";
 import { readFrame } from "../host-lib/reveal-reading";
 import type { FromPage, NotAButton, ToPage, VisualBuild } from "./contract";
 import { contains, MAX_SURFACES, overlap, type StillThereRefusal, type VisualTarget } from "./targets";
@@ -22,6 +24,7 @@ const WATCHED = ["class", "style", "hidden", "disabled", "open", "src", "value",
 
 const CONTROLS = "button,a[href],summary,input:is([type=submit],[type=button],[type=reset],[type=image]),[role=button],[role=link],[role=menuitem],[role=tab]";
 const DRAWINGS = "canvas,img";
+const ROLES = ["button", "link", "menuitem", "tab"];
 const boxOf = (e: Element): Rect => {
   const { x, y, width: w, height: h } = e.getBoundingClientRect();
   return { x, y, w, h };
@@ -46,7 +49,7 @@ function elementAt(r: Rect, wanted: string): Element | null {
 
 export const visualPage: VisualBuild["page"] = () => {
   let now: { readonly look: string; readonly vault: Vault; readonly before: FrameReading; readonly surfaces: readonly Rect[]; after: FrameReading | null; readonly changes: MutationObserver; changed: number } | null = null;
-  let offered: { readonly look: string; readonly elements: ReadonlyMap<string, Element>; readonly changes: MutationObserver; changed: number } | null = null;
+  let offered: { readonly look: string; readonly elements: ReadonlyMap<string, Element>; readonly changes: MutationObserver; changed: number; hand: PageAgent | null } | null = null;
   const forget = (): void => {
     offered?.changes.disconnect();
     offered = null;
@@ -73,6 +76,10 @@ export const visualPage: VisualBuild["page"] = () => {
     const element = elementAt(t.rect, t.source === "label" ? CONTROLS : DRAWINGS);
     if (element === null) return "NOT_A_CONTROL";
     if (element.closest(":disabled,[aria-disabled=true],[inert]") !== null) return "DISABLED";
+    // The person sees one word of it, and would approve all of it.
+    if (t.source === "label" && revealWordFor(textWithoutValues(element)) !== t.label) return "SAYS_MORE";
+    const link = element.closest("a[href]");
+    if (link instanceof HTMLAnchorElement && link.origin !== location.origin) return "LEAVES_THE_SITE";
     if (t.source === "drawn") {
       // An overlay that ignores the pointer is not in a hit test, and is in the picture. So the word must be the drawing's own.
       const own = boxOf(element);
@@ -80,6 +87,32 @@ export const visualPage: VisualBuild["page"] = () => {
       if (!contains(own, t.rect, 1) || others.some((b) => overlap(b, t.rect) > 0)) return "COVERED";
     }
     return element;
+  }
+
+  /**
+   * THE ONLY HAND THIS BUILD HAS: Phase 1's page agent, over ONE element. It tells of that element a word of our list, a
+   * role, a box and whether it is enabled, and of anything else that it is something else.
+   */
+  function handFor(element: Element, t: VisualTarget): PageAgent {
+    const role = t.source === "drawn" ? element.tagName.toLowerCase() : ROLES.find((r) => r === roleOf(element)) ?? "generic";
+    const own = (e: Element): boolean => e === element || (element.contains(e) && e.closest(CONTROLS) === element);
+    const name = (): string => (t.source === "drawn" || revealWordFor(textWithoutValues(element)) === t.label ? t.label : "");
+    return createPageAgent<Element>({
+      now: domPageSurface.now,
+      viewport: domPageSurface.viewport,
+      elementAt: domPageSurface.elementAt,
+      prepareClick: domPageSurface.prepareClick,
+      describe: (e) => (own(e) ? { selector: "#target", role, name: name(), box: boxOf(element) } : { selector: "#other", role: "generic", name: "", box: boxOf(e) }),
+      measure: () => ({
+        measurements: element.isConnected ? [{ selector: "#target", role, name: name(), rect: boxOf(element), enabled: element.closest(":disabled,[aria-disabled=true],[inert]") === null, cssHidden: !element.checkVisibility({ visibilityProperty: true }), parentIndex: -1 }] : [],
+        focus: { state: "UNESTABLISHED" },
+      }),
+      visualRegions: () => [],
+      watchStructure: (changed) => {
+        const observer = watch(() => changed({ nodes: true, attributes: false, text: false, resized: false }));
+        return () => observer.disconnect();
+      },
+    });
   }
 
   function aim(m: Extract<ToPage, { step: "AIM" }>, look: NonNullable<typeof now>): FromPage {
@@ -100,7 +133,9 @@ export const visualPage: VisualBuild["page"] = () => {
       else same = elements.get(m.was.now) === element && element.isConnected ? true : "ANOTHER_ELEMENT";
     }
     forget();
-    const mine = { look: m.look, elements, changed: 0, changes: watch((n) => { mine.changed += n; }) };
+    const mine = { look: m.look, elements, changed: 0, changes: watch((n) => { mine.changed += n; }), hand: null as PageAgent | null };
+    const chosen = m.was?.click === true && same === true ? m.targets.find((t) => t.id === m.was!.now) : undefined;
+    if (chosen !== undefined) mine.hand = handFor(elements.get(chosen.id)!, chosen);
     offered = mine;
     return { ok: true, step: "AIM", buttons: [...elements.keys()], not, same };
   }
@@ -114,15 +149,19 @@ export const visualPage: VisualBuild["page"] = () => {
       if (now !== null) now.changed += n;
     });
     now = { look, vault, before: readFrame(0), surfaces: drawings(), after: null, changes, changed: 0 };
-    const { w, h, dpr } = now.before.viewport;
-    return { ok: true, step: "BEFORE", viewport: { w, h, dpr } };
+    const { w, h, dpr, scrollX, scrollY } = now.before.viewport;
+    return { ok: true, step: "BEFORE", viewport: { w, h, dpr, scrollX, scrollY } };
   }
 
   async function answer(m: ToPage): Promise<FromPage> {
     if (m.step === "WHO") return void chrome.runtime.sendMessage({ kind: "VISUAL_HERE" }), { ok: true, step: "WHO" };
     if (m.step === "BEFORE") return begin(m.look);
     if (now === null || now.look !== m.look) return refuse("NO_SUCH_LOOK");
-    if (m.step === "END") return end(), { ok: true, step: "END" };
+    if (m.step === "END") {
+      if (offered !== null) offered.hand = null;
+      return end(), { ok: true, step: "END" };
+    }
+    if (m.step === "HAND") return offered?.look === m.look && offered.hand !== null ? { ok: true, step: "HAND", origin: location.origin, reply: offered.hand.handle(m.body) } : refuse("NOTHING_APPROVED");
     if (m.step === "AFTER") {
       const changed = now.changed + now.changes.takeRecords().length;
       now.after = readFrame(changed);

@@ -48,7 +48,7 @@ export const visualWorker: VisualBuild["worker"] = ({ ensureOffscreen }) => {
     const ticket = await capture.ticketFor(tab.id, page.documentId);
     if (!ticket.ok) return { looked: false, refused: ticket.refused };
     if (ticket.route !== "GESTURE_STREAM") return { looked: false, refused: "NOT_THE_GESTURE_ROUTE" };
-    return chrome.runtime.sendMessage({ target: "offscreen", kind: "VISUAL_LOOK", tabId: tab.id, ...page, handle: ticket.handle, ...(approve === undefined ? {} : { approve: { look: approve.look, id: approve.id } }) });
+    return chrome.runtime.sendMessage({ target: "offscreen", kind: "VISUAL_LOOK", tabId: tab.id, ...page, handle: ticket.handle, ...(approve === undefined ? {} : { approve: { look: approve.look, id: approve.id, ...(approve.click === undefined ? {} : { click: approve.click }) } }) });
   }
 
   return {
