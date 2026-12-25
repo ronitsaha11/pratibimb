@@ -36,6 +36,7 @@ path:** a build that includes it is not the `56afa8b` build Phase 1 acceptance n
 | **The Phase 2 visual build exists** (`PHASE2_VISUAL=1`) and shows the person what would be shared: 0 private pixels of 4,361. It sends nothing. The Phase 1 product built from the same tree is byte-identical, 9 of 9 files. A person clicked it: one toolbar click, then three pictures from the panel. No press after a reload is recorded | FACT, measured | `artifacts/experiments/P2-MS03b-visual-build/` |
 | **The visual build finds buttons,** also those drawn on a canvas, and refuses one that moved, changed or was covered: 11 of 11 cases on one synthetic page. | FACT, measured | `artifacts/experiments/P2-MS07b-finding-a-button/` |
 | **The visual build makes one approved click,** through the Phase 1 gate: 21 of 21 cases on one synthetic page, each click exactly once. A drawn button redrawn in the last 0.1 s or so before the click would still be clicked, and no script can see that | FACT, measured | `artifacts/experiments/P2-MS07c-one-approved-click/` |
+| **The visual build reads a card** into the page's own vault: 163 of 176 values of 48 held-out made-up cards kept, none wrong, none seen anywhere else. No real card was tried, and nothing uses a value yet | FACT, measured, marks fixed before the run | `artifacts/experiments/P2-MS07d-reading-a-card/` |
 
 **Next:** the last MS02 questions: the verifier's memory (needs the TR-01 artifact) and recapture from the panel (needs a person).
 

@@ -1,7 +1,8 @@
 ---
 id: P2-MS07d
 title: "Can the visual build read a made-up card into the page's vault, and never keep a wrong value?"
-status: PRE-REGISTERED
+status: recorded
+verdict: ACCEPT, for a development build on made-up cards
 date: 2026-12-26
 related_adr: ["ADR-0016", "ADR-0017", "ADR-0019"]
 ---
@@ -56,3 +57,52 @@ ACCEPT. K1 is the least certain: a phone number, a date and a name have no check
 ## Environment
 
 Workstation 3, Windows 11, Chrome 159, Node 26.13.1, ONNX Runtime Web 1.29.0 (WASM, one thread).
+2026-12-26. The registered text and the reader are commit `4311eb5`. The held-out cards were run once, at that commit.
+
+## Actual result — measured
+
+| # | Mark | Result | |
+|---|---|---|---|
+| K1 | kept and wrong: 0 | **0**, of 163 values kept. No value of a class the card does not have | met |
+| K2 | kept and right ≥ 85% | **163 of 176 (92.6%)** | met |
+| K3 | no value anywhere else | **0** in the service worker's record, the consoles, the panel and the storage | met |
+| K4 | how long it lives | full after another look. Empty after "forget", an empty picture, another tab and a reload | met |
+| K5 | a later look knows it | *Home* is covered while a card of "Homi" is kept, and shown before and after | met |
+| K6 | median ≤ 3 s | **1.6 s** | met |
+
+| Kept and right | |
+|---|---|
+| Aadhaar | 16 of 16 |
+| mobile number | 32 of 32 |
+| name | 46 of 48 |
+| date of birth | 44 of 48 |
+| PAN | 25 of 32 |
+
+The slowest cards took much longer than the median: p95 5.3 s, and 6.1 s at most (n = 48). Why is UNKNOWN.
+
+Straight cards 125 of 132, tilted ones 38 of 44. A payment card was recognised on 13 of the 15 cards that show one. None
+was kept, because no entry can be one.
+
+## Conclusion
+
+**ACCEPT, by the registered rule,** for a development build. **PAN is again the weakest,** as in P2-MS02d. A doubtful one is
+named as doubtful and not kept.
+
+## Limits
+
+- **Made-up cards, drawn by a computer.** No photograph, glare, shadow, fold, hand, hologram or real layout. A real card will be
+  read less well, and **how much less is UNKNOWN**.
+- **0 wrong of 163 does not mean never.** The true rate could still be up to about 2% (95% confidence). A phone number, a date
+  and a name have no check digit. ADR-0017 §4 therefore asks the person to check a value before it is first used, and that step
+  is not built.
+- **Nothing is filled in.** The values are kept, and nothing uses them yet.
+- A name is kept only beside its label. Many real cards print it without one.
+- Five classes, English letters and digits. One Chrome, one computer, one display scale.
+- The recogniser is packaged in this build and is not adopted.
+
+## Reproducibility
+
+```
+(cd apps/extension && PHASE2_VISUAL=1 npm run build)
+node tests/browser/extension/run-visual-card.mjs --set=heldout --n=48
+```

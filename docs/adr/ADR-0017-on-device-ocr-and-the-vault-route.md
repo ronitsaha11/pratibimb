@@ -129,6 +129,11 @@ misreadings, and the person confirms it before its first use, because the valida
 one misread PAN of four still passed as a PAN. ADR-0014 shows only a masked preview, which is not enough to
 spot a wrong character. **How the person checks the value is not decided here.**
 
+**Update, 2026-12-26 (P2-MS07d).** `STORE` is built in the visual build. An entry is a class and a value, and nothing else: no box
+and no frame id cross, because nothing needs them. Every line is read from two crops, and a value counts only when both agree.
+On 48 held-out made-up cards 163 of 176 values were kept, and none was wrong. How the person checks a value is still open,
+so nothing uses one yet.
+
 ## 5. Tests required
 
 - `STORE` stores nothing after: reuse, expiry, wrong tab, wrong frame, wrong document, document change
